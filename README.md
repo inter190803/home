@@ -12,3 +12,4 @@
 ## 公開ページ
 
 - トップ: https://inter190803.github.io/home/
+- 投資検証レポート 2026-12-06: https://inter190803.github.io/home/investment/2026-12-06.html

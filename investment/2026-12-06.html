@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>投資検証レポート 2026-12-06｜ぱふぇっと×メリー統合</title>
+  <style>
+    @layer reset, tokens, base, components, utilities;
+
+    @layer reset {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+      }
+      h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure {
+        margin: 0;
+      }
+      ul, ol {
+        padding: 0;
+        list-style: none;
+      }
+      table {
+        border-collapse: collapse;
+        border-spacing: 0;
+      }
+      a {
+        color: inherit;
+      }
+    }
+
+    @layer tokens {
+      :root {
+        --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+        /* Base palette (WCAG AA >= 4.5:1) */
+        --bg-page: #F8FAFC;
+        --bg-card: #FFFFFF;
+        --bg-subtle: #F1F5F9;
+        --border: #E2E8F0;
+        --border-strong: #CBD5E1;
+        --text-main: #0F172A;
+        --text-sub: #475569;
+
+        /* Bull / Positive */
+        --bull-text: #065F46;
+        --bull-bg: #ECFDF5;
+        --bull-border: #A7F3D0;
+
+        /* Bear / Negative / KS Warning */
+        --bear-text: #991B1B;
+        --bear-bg: #FEF2F2;
+        --bear-border: #FECACA;
+
+        /* Caution / Event / Deadline */
+        --warn-text: #92400E;
+        --warn-bg: #FFFBEB;
+        --warn-border: #FDE68A;
+
+        /* Neutral / Info / Lens Accent */
+        --info-text: #1E40AF;
+        --info-bg: #EFF6FF;
+        --info-border: #BFDBFE;
+
+        /* Shadows & Radii */
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+        --shadow-sticky: rgba(15, 23, 42, 0.08);
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --radius-pill: 9999px;
+
+        /* Typography */
+        --fs-body: 1rem;       /* 16px */
+        --fs-sm: 0.875rem;     /* 14px */
+        --fs-xs: 0.8125rem;    /* 13px minimum */
+        --fs-kpi: 1.25rem;     /* 20px */
+        --lh-body: 1.7;
+        --lh-tight: 1.4;
+
+        /* Layout */
+        --container-max: 45rem; /* 720px */
+        --prose-max: 40rem;     /* 640px */
+        --nav-height: 44px;
+      }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-sans);
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
+        color: var(--text-main);
+        background-color: var(--bg-page);
+        line-break: strict;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--info-text);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      h1 {
+        font-size: 1.375rem;
+        line-height: 1.35;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 1.1875rem;
+        line-height: 1.4;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+      h3 {
+        font-size: 1.0625rem;
+        line-height: 1.45;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+      h4 {
+        font-size: 1rem;
+        line-height: 1.45;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+      h5 {
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+      p {
+        max-width: var(--prose-max);
+      }
+      strong {
+        font-weight: 700;
+      }
+      section,
+      article,
+      footer,
+      .c-subblock {
+        scroll-margin-top: 3.5rem;
+      }
+    }
+
+    @layer components {
+      /* Layout container */
+      .l-container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+
+      /* S0: Header & Disclaimer Microbar */
+      .c-header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding-block: 1rem 0.75rem;
+      }
+      .c-header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .c-header-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem 0.875rem;
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        margin-top: 0.375rem;
+      }
+      .c-disclaimer-bar {
+        background: var(--warn-bg);
+        border-bottom: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        font-size: var(--fs-xs);
+        line-height: 1.4;
+        font-weight: 600;
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        padding-block: 0.375rem;
+      }
+
+      /* Sticky Chip Navigation (non-expanding, 44px fixed height) */
+      .c-sticky-nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: var(--nav-height);
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+      }
+      .c-sticky-nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .c-sticky-nav-inner::-webkit-scrollbar {
+        display: none;
+      }
+      .c-nav-chip {
+        display: inline-flex;
+        align-items: center;
+        height: 30px;
+        padding-inline: 0.625rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border);
+        background: var(--bg-page);
+        color: var(--text-main);
+        font-size: var(--fs-xs);
+        font-weight: 600;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .c-nav-chip:hover,
+      .c-nav-chip:focus-visible {
+        background: var(--info-bg);
+        border-color: var(--info-border);
+        color: var(--info-text);
+      }
+
+      /* Non-sticky TOC container */
+      .c-toc-wrap {
+        padding-top: 0.75rem;
+      }
+      .c-toc-list {
+        display: grid;
+        gap: 0.375rem;
+        padding-top: 0.5rem;
+        font-size: var(--fs-sm);
+      }
+      .c-toc-list a {
+        text-decoration: none;
+      }
+      .c-toc-list a:hover {
+        text-decoration: underline;
+      }
+
+      /* Section Shell */
+      .c-section {
+        margin-top: 1.75rem;
+      }
+      .c-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--border-strong);
+        margin-bottom: 1rem;
+      }
+      .c-section-eyebrow {
+        display: inline-block;
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        color: var(--info-text);
+        background: var(--info-bg);
+        border: 1px solid var(--info-border);
+        border-radius: var(--radius-sm);
+        padding: 0.125rem 0.5rem;
+        margin-bottom: 0.25rem;
+      }
+      .c-back-top {
+        display: inline-flex;
+        justify-content: flex-end;
+        width: 100%;
+        margin-top: 1rem;
+        font-size: var(--fs-xs);
+      }
+      .c-back-top a {
+        color: var(--text-sub);
+        text-decoration: none;
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-sm);
+      }
+      .c-back-top a:hover {
+        background: var(--bg-subtle);
+        color: var(--text-main);
+      }
+
+      /* Badges & Info Tags */
+      .c-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0.125rem 0.5rem;
+        border-radius: var(--radius-pill);
+        font-size: var(--fs-xs);
+        line-height: 1.35;
+        font-weight: 700;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .c-badge--bull {
+        color: var(--bull-text);
+        background: var(--bull-bg);
+        border-color: var(--bull-border);
+      }
+      .c-badge--bear {
+        color: var(--bear-text);
+        background: var(--bear-bg);
+        border-color: var(--bear-border);
+      }
+      .c-badge--warn {
+        color: var(--warn-text);
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
+      }
+      .c-badge--info {
+        color: var(--info-text);
+        background: var(--info-bg);
+        border-color: var(--info-border);
+      }
+      .c-badge--neutral {
+        color: var(--text-sub);
+        background: var(--bg-subtle);
+        border-color: var(--border-strong);
+      }
+      /* Outlined Rule/State badges */
+      .c-badge--rule-stop {
+        color: var(--bear-text);
+        background: var(--bg-card);
+        border-color: var(--bear-border);
+      }
+      .c-badge--rule-ok {
+        color: var(--bull-text);
+        background: var(--bg-card);
+        border-color: var(--bull-border);
+      }
+      .c-badge--rule-warn {
+        color: var(--warn-text);
+        background: var(--bg-card);
+        border-color: var(--warn-border);
+      }
+      .c-badge--rule-info {
+        color: var(--info-text);
+        background: var(--bg-card);
+        border-color: var(--info-border);
+      }
+      .c-badge--rule-muted {
+        color: var(--text-sub);
+        background: var(--bg-card);
+        border-color: var(--border-strong);
+      }
+      /* Proxy pill in table col 1 */
+      .c-badge--proxy {
+        color: var(--warn-text);
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
+        border-radius: var(--radius-sm);
+        padding: 0.0625rem 0.375rem;
+        font-size: var(--fs-xs);
+        font-weight: 700;
+      }
+      /* Monospace Info-Classification Tags */
+      .c-tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        line-height: 1.3;
+        font-weight: 600;
+        padding: 0.0625rem 0.375rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--text-main);
+        vertical-align: baseline;
+        margin-right: 0.25rem;
+      }
+      .c-tag--fact {
+        background: var(--info-bg);
+        border-color: var(--info-border);
+        color: var(--info-text);
+      }
+      .c-tag--infer {
+        background: var(--bg-subtle);
+        border-color: var(--border-strong);
+        color: var(--text-sub);
+      }
+      .c-tag--warn {
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
+        color: var(--warn-text);
+      }
+      .c-tag--rule {
+        background: var(--bull-bg);
+        border-color: var(--bull-border);
+        color: var(--bull-text);
+      }
+
+      /* S1: Summary Band */
+      .c-summary-band {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--warn-text);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-summary-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.625rem;
+      }
+      .c-event-banner {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem 0.75rem;
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+      }
+      .c-summary-lead {
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
+        margin-bottom: 0.875rem;
+      }
+      .c-priority-list {
+        display: grid;
+        gap: 0.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 0.75rem;
+      }
+      .c-priority-list li {
+        font-size: var(--fs-sm);
+        line-height: 1.55;
+        padding-left: 1.35rem;
+        position: relative;
+      }
+      .c-priority-list li::before {
+        content: attr(data-step);
+        position: absolute;
+        left: 0;
+        top: 0.1rem;
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        color: var(--info-text);
+      }
+
+      /* S1: KPI Grid (2x2 on mobile, 4-col on >=768px) */
+      .c-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+        margin-top: 0.875rem;
+      }
+      @media (min-width: 48rem) {
+        .c-kpi-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .c-kpi-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+      }
+      .c-kpi-label {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .c-kpi-val {
+        font-size: var(--fs-kpi);
+        font-weight: 700;
+        line-height: 1.25;
+        font-variant-numeric: tabular-nums;
+      }
+      .c-kpi-sub {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        line-height: 1.4;
+      }
+
+      /* S2: Overview Table (sticky left column + horizontal scroll) */
+      .c-table-wrap {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-data-table {
+        width: 100%;
+        min-width: 39rem;
+        font-size: var(--fs-xs);
+        line-height: 1.45;
+      }
+      .c-data-table th,
+      .c-data-table td {
+        padding: 0.5625rem 0.625rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      .c-data-table thead th {
+        background: var(--bg-subtle);
+        color: var(--text-sub);
+        font-weight: 700;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .c-data-table thead th.u-num {
+        text-align: right;
+      }
+      .c-data-table tbody tr:last-child th,
+      .c-data-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .c-data-table th[scope="row"] {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        max-width: 7.5rem;
+        min-width: 6.5rem;
+        text-align: left;
+        font-weight: 700;
+        box-shadow: 2px 0 6px -2px var(--shadow-sticky);
+      }
+      .c-data-table thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--bg-subtle);
+        box-shadow: 2px 0 6px -2px var(--shadow-sticky);
+      }
+      .c-asset-link {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        text-decoration: none;
+        color: var(--text-main);
+        min-height: 38px;
+        justify-content: center;
+      }
+      .c-asset-link:hover .c-asset-name {
+        color: var(--info-text);
+        text-decoration: underline;
+      }
+      .c-asset-name {
+        font-weight: 700;
+      }
+      .c-asset-sub {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        font-weight: 400;
+      }
+      .c-group-row td {
+        background: var(--bg-subtle);
+        color: var(--text-sub);
+        font-weight: 700;
+        font-size: var(--fs-xs);
+        padding-block: 0.375rem;
+      }
+      .c-judge-cell {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+        align-items: center;
+      }
+      .c-legend {
+        margin-top: 0.5rem;
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        line-height: 1.55;
+      }
+
+      /* S3: Macro Prose Cards */
+      .c-prose-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.125rem;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 1rem;
+      }
+      .c-prose-card h3 {
+        padding-bottom: 0.375rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.75rem;
+      }
+      .c-prose-card p + p {
+        margin-top: 0.75rem;
+      }
+      .c-callout {
+        background: var(--bg-subtle);
+        border-left: 3px solid var(--info-text);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        padding: 0.625rem 0.875rem;
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+        margin-top: 0.75rem;
+      }
+      .c-callout--warn {
+        background: var(--warn-bg);
+        border-left-color: var(--warn-text);
+        color: var(--warn-text);
+      }
+      .c-spillover-grid {
+        display: grid;
+        gap: 0.625rem;
+        margin-top: 0.875rem;
+      }
+      .c-spillover-item {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        font-size: var(--fs-sm);
+        line-height: 1.65;
+      }
+      .c-spillover-title {
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem;
+      }
+      .c-class-grid {
+        display: grid;
+        gap: 0.625rem;
+        margin-top: 0.75rem;
+      }
+      @media (min-width: 48rem) {
+        .c-class-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .c-class-item {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .c-class-item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.375rem;
+        font-weight: 700;
+      }
+
+      /* S4: Fixed Note & Environment Strip */
+      .c-method-note {
+        background: var(--info-bg);
+        border: 1px solid var(--info-border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1rem;
+        font-size: var(--fs-sm);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+      .c-env-strip {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.875rem 1rem;
+        margin-bottom: 1.25rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-env-strip-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.625rem;
+      }
+      .c-env-grid {
+        display: grid;
+        gap: 0.75rem;
+      }
+      @media (min-width: 40rem) {
+        .c-env-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .c-env-box {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .c-env-box-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.375rem;
+      }
+      .c-env-num {
+        font-size: 1.125rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .c-group-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 1.5rem 0 0.75rem;
+        padding: 0.375rem 0.75rem;
+        background: var(--bg-subtle);
+        border-left: 4px solid var(--info-text);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      }
+
+      /* S4: Asset Card (9-field unified structure) */
+      .c-asset-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: var(--shadow-sm);
+      }
+      /* 1. Card Header */
+      .c-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.625rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-card-title-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem;
+      }
+      .c-card-ticker {
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+      }
+      .c-card-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+      }
+      /* 2. Price & Returns Strip */
+      .c-price-strip {
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-price-main {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .c-price-now {
+        font-size: 1.375rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .c-price-jpy {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--text-sub);
+        font-variant-numeric: tabular-nums;
+      }
+      .c-price-date {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+      }
+      .c-proxy-note {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        border-radius: var(--radius-sm);
+        padding: 0.375rem 0.625rem;
+        font-size: var(--fs-xs);
+        line-height: 1.5;
+        margin-bottom: 0.5rem;
+      }
+      .c-returns-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.375rem;
+      }
+      @media (min-width: 36rem) {
+        .c-returns-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+      .c-ret-cell {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.375rem 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      .c-ret-label {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+      }
+      .c-ret-val {
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      /* 3. Technical Indicator Bar */
+      .c-ind-bar {
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        gap: 0.5rem;
+      }
+      .c-rsi-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: var(--fs-sm);
+      }
+      .c-rsi-gauge {
+        position: relative;
+        flex: 1 1 11rem;
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(
+          to right,
+          var(--bear-border) 0%,
+          var(--bear-border) 30%,
+          var(--border) 30%,
+          var(--border) 70%,
+          var(--warn-border) 70%,
+          var(--warn-border) 100%
+        );
+        overflow: visible;
+      }
+      .c-rsi-dot {
+        position: absolute;
+        top: 50%;
+        left: var(--rsi-pos, 50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--text-main);
+        border: 2px solid var(--bg-card);
+        transform: translate(-50%, -50%);
+      }
+      .c-sma-row {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        line-height: 1.55;
+      }
+      .c-sma-row strong {
+        color: var(--text-main);
+      }
+      /* 4. Price Position & Zone Bar */
+      .c-zone-bar {
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-field-label {
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 0.375rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem;
+      }
+      .c-zone-list {
+        display: grid;
+        gap: 0.3125rem;
+        font-size: var(--fs-sm);
+      }
+      .c-zone-item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 0.75rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-page);
+      }
+      .c-zone-item--res {
+        border-left: 3px solid var(--bear-text);
+      }
+      /* Overflow guard: long value lists must wrap inside the card (mobile) */
+      .c-zone-item {
+        min-width: 0;
+      }
+      .c-zone-item > span {
+        min-width: 0;
+      }
+      .c-zone-item .u-num {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      /* Overflow guard: grid children must be allowed to shrink below min-content (mobile) */
+      .c-toc-list > *, .c-priority-list > *, .c-kpi-grid > *, .c-spillover-grid > *,
+      .c-class-grid > *, .c-env-grid > *, .c-returns-grid > *, .c-zone-list > *,
+      .c-branch-list > *, .c-lev-grid > *, .c-matrix-grid > *, .c-scenario-list > *,
+      .c-action-grid > *, .c-action-list > *, .c-account-grid > *, .c-account-metrics > *,
+      .c-pos-list > *, .c-glossary > * {
+        min-width: 0;
+      }
+      /* Long sentence-length badges used as titles must wrap (mobile) */
+      .c-spillover-title .c-badge {
+        white-space: normal;
+        max-width: 100%;
+      }
+      .c-zone-item--now {
+        background: var(--info-bg);
+        border-color: var(--info-border);
+        border-left: 3px solid var(--info-text);
+        font-weight: 700;
+      }
+      .c-zone-item--sup {
+        border-left: 3px solid var(--bull-text);
+      }
+      /* 5. Environment Tag */
+      .c-env-tag {
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem 0.5rem;
+        font-size: var(--fs-sm);
+      }
+      /* 6 & 7. Psychology & Macro Reading */
+      .c-card-block {
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-card-block p {
+        font-size: var(--fs-sm);
+        line-height: 1.7;
+      }
+      .c-card-block p + p {
+        margin-top: 0.5rem;
+      }
+      /* 8. Branching Conditions */
+      .c-branch-list {
+        display: grid;
+        gap: 0.5rem;
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+      }
+      .c-branch-item {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg-page);
+      }
+      .c-branch-item--up {
+        border-left: 3px solid var(--bull-text);
+      }
+      .c-branch-item--down {
+        border-left: 3px solid var(--bear-text);
+      }
+      .c-branch-verdict {
+        margin-top: 0.5rem;
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      /* Non-collapsible sub-block inside GLD card (#asset-1540) */
+      .c-subblock {
+        margin-top: 1rem;
+        padding: 0.875rem;
+        background: var(--bg-page);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+      }
+      .c-subblock-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.625rem;
+      }
+      .c-subblock p {
+        font-size: var(--fs-sm);
+        line-height: 1.65;
+        margin-top: 0.5rem;
+      }
+
+      /* 9. Details Accordion */
+      .c-accordion {
+        margin-top: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-page);
+      }
+      .c-accordion summary {
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        color: var(--text-main);
+        list-style: none;
+      }
+      .c-accordion summary::-webkit-details-marker {
+        display: none;
+      }
+      .c-accordion summary::after {
+        content: "＋ 開く";
+        font-size: var(--fs-xs);
+        color: var(--info-text);
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .c-accordion[open] summary::after {
+        content: "－ 閉じる";
+      }
+      .c-accordion-body {
+        padding: 0 0.75rem 0.75rem;
+        border-top: 1px solid var(--border);
+        font-size: var(--fs-xs);
+        line-height: 1.6;
+        color: var(--text-sub);
+      }
+      .c-accordion-body p {
+        margin-top: 0.5rem;
+      }
+      .c-weekly-seq {
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        color: var(--text-main);
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        overflow-x: auto;
+      }
+
+      /* Leveraged ETF thermometer inside details */
+      .c-lev-grid {
+        display: grid;
+        gap: 0.625rem;
+        margin-top: 0.625rem;
+      }
+      @media (min-width: 44rem) {
+        .c-lev-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .c-lev-item {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.625rem;
+        color: var(--text-main);
+      }
+      .c-lev-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      /* S5: 2x2 Matrix Grid */
+      .c-matrix-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+      @media (min-width: 48rem) {
+        .c-matrix-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .c-matrix-cell {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.875rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-matrix-cell--full {
+        border-top: 3px solid var(--bull-text);
+      }
+      .c-matrix-cell--wait {
+        border-top: 3px solid var(--warn-text);
+      }
+      .c-matrix-cell--skip {
+        border-top: 3px solid var(--info-text);
+      }
+      .c-matrix-cell--def {
+        border-top: 3px solid var(--bear-text);
+      }
+      .c-matrix-axis {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .c-matrix-title {
+        font-size: var(--fs-body);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .c-matrix-assets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-bottom: 0.5rem;
+      }
+      .c-matrix-note {
+        font-size: var(--fs-sm);
+        color: var(--text-sub);
+        line-height: 1.55;
+      }
+
+      /* S5.2: Forecast Timeline */
+      .c-forecast-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        margin-top: 0.75rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-forecast-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.75rem;
+      }
+      .c-scenario-list {
+        display: grid;
+        gap: 0.625rem;
+      }
+      .c-scenario-item {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem;
+        font-size: var(--fs-sm);
+        line-height: 1.65;
+      }
+
+      /* S5.3: Action Rules Grid */
+      .c-action-grid {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+      .c-action-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.875rem 1rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-action-box--do {
+        border-left: 4px solid var(--bull-text);
+      }
+      .c-action-box--dont {
+        border-left: 4px solid var(--bear-text);
+      }
+      .c-action-box--wait {
+        border-left: 4px solid var(--info-text);
+      }
+      .c-action-list {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        font-size: var(--fs-sm);
+        line-height: 1.6;
+        padding-left: 1.25rem;
+        list-style: disc;
+      }
+
+      /* S6: Tracker Table & Account Cards */
+      .c-tracker-wrap {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: var(--shadow-sm);
+      }
+      .c-tracker-table {
+        width: 100%;
+        min-width: 36rem;
+        font-size: var(--fs-xs);
+        line-height: 1.5;
+      }
+      .c-tracker-table th,
+      .c-tracker-table td {
+        padding: 0.625rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+      .c-tracker-table thead th {
+        background: var(--bg-subtle);
+        color: var(--text-sub);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .c-tracker-table tbody tr:last-child th,
+      .c-tracker-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .c-tracker-miss {
+        background: var(--bear-bg);
+      }
+
+      .c-account-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+        margin-top: 0.75rem;
+      }
+      @media (min-width: 48rem) {
+        .c-account-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .c-account-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .c-account-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-account-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      .c-acc-stat {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.5rem;
+      }
+      .c-acc-stat-label {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+      }
+      .c-acc-stat-val {
+        font-size: var(--fs-body);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Kill-Switch Margin Bar (260k to 320k, KS at 270k = 16.7%) */
+      .c-ks-box {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 0.75rem;
+      }
+      .c-ks-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: var(--fs-xs);
+        margin-bottom: 0.45rem;
+      }
+      .c-ks-bar {
+        position: relative;
+        height: 14px;
+        border-radius: var(--radius-pill);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-strong);
+      }
+      .c-ks-fill {
+        height: 100%;
+        width: var(--ks-pos, 67%);
+        background: var(--bull-border);
+        border-radius: var(--radius-pill);
+      }
+      .c-ks-line {
+        position: absolute;
+        top: -3px;
+        bottom: -3px;
+        left: 16.7%;
+        width: 0;
+        border-left: 2px dashed var(--bear-text);
+      }
+      .c-ks-marker {
+        position: absolute;
+        top: 50%;
+        left: var(--ks-pos, 67%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bull-text);
+        border: 2px solid var(--bg-card);
+        transform: translate(-50%, -50%);
+      }
+      .c-ks-scale {
+        display: flex;
+        justify-content: space-between;
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        margin-top: 0.35rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .c-pos-list {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .c-pos-item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.625rem 0.75rem;
+        font-size: var(--fs-xs);
+        line-height: 1.55;
+        background: var(--bg-page);
+      }
+      .c-pos-item--deadline {
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
+      }
+      .c-pos-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.375rem;
+        font-weight: 700;
+        font-size: var(--fs-sm);
+        margin-bottom: 0.25rem;
+      }
+
+      /* S7: Footer Meta */
+      .c-footer {
+        margin-top: 2rem;
+        padding-block: 1.5rem 2.5rem;
+        background: var(--bg-card);
+        border-top: 2px solid var(--border-strong);
+      }
+      .c-footer-meta {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 0.875rem;
+      }
+      .c-footer-meta dt {
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 0.2rem;
+      }
+      .c-footer-meta dd {
+        font-size: var(--fs-xs);
+        color: var(--text-sub);
+        line-height: 1.65;
+        padding-bottom: 0.625rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-footer-meta dd:last-of-type {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .c-glossary {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+      .c-glossary dt {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: var(--fs-xs);
+      }
+      .c-glossary dd {
+        color: var(--text-sub);
+        font-size: var(--fs-xs);
+        line-height: 1.55;
+        padding-bottom: 0.375rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .c-glossary dd:last-of-type {
+        border-bottom: none;
+      }
+    }
+
+    @layer utilities {
+      .u-num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .u-pos {
+        color: var(--bull-text);
+      }
+      .u-neg {
+        color: var(--bear-text);
+      }
+      .u-warn {
+        color: var(--warn-text);
+      }
+      .u-muted {
+        color: var(--text-sub);
+      }
+      .u-mt-sm {
+        margin-top: 0.5rem;
+      }
+      .u-mt-md {
+        margin-top: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- S0: Header & Non-collapsible Disclaimer Microbar -->
+  <header class="c-header">
+    <div class="l-container">
+      <div class="c-header-top">
+        <span class="c-badge c-badge--info">フル版｜2026-12-06</span>
+        <span class="c-badge c-badge--warn">FOMC（12/8–9）直前</span>
+      </div>
+      <h1>投資検証レポート 2026-12-06｜ぱふぇっと×メリー統合</h1>
+      <div class="c-header-meta">
+        <span>取得日時: 2026-12-06 14:14 JST</span>
+        <span>株式終値: 2026-12-04</span>
+        <span>暗号資産: 2026-12-06（GMO 14:14 JST）</span>
+        <span>口座状態: 2026-12-05 16:32 時点</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="c-disclaimer-bar" role="note" aria-label="免責事項">
+    <div class="l-container">
+      個人のペーパートレード検証記録（仮想資金30万円・実発注なし）／投資助言ではありません
+    </div>
+  </div>
+
+  <!-- Sticky Chip Navigation (height 44px, non-expanding) -->
+  <nav class="c-sticky-nav" aria-label="セクション移動">
+    <div class="l-container c-sticky-nav-inner">
+      <a class="c-nav-chip" href="#s1-summary">S1 結論・KPI</a>
+      <a class="c-nav-chip" href="#s2-overview">S2 俯瞰表</a>
+      <a class="c-nav-chip" href="#s3-macro">S3 前半マクロ</a>
+      <a class="c-nav-chip" href="#s4-technical">S4 後半チャート</a>
+      <a class="c-nav-chip" href="#s5-conclusion">S5 統合結論</a>
+      <a class="c-nav-chip" href="#s6-tracker">S6 検証・口座</a>
+      <a class="c-nav-chip" href="#s7-footer">S7 出典・免責</a>
+    </div>
+  </nav>
+
+  <!-- Non-sticky Detailed TOC -->
+  <div class="l-container c-toc-wrap">
+    <details class="c-accordion">
+      <summary>詳細目次・個別資産ショートカット</summary>
+      <div class="c-accordion-body">
+        <nav aria-label="詳細目次">
+          <ul class="c-toc-list">
+            <li><a href="#s1-summary">S1. 結論サマリー帯 ＆ 主要指標（KPI）</a></li>
+            <li><a href="#s2-overview">S2. ウォッチ資産 俯瞰ボード（10銘柄一覧）</a></li>
+            <li><a href="#s3-macro">S3. 前半：世界の現在地と「どう見るか」（分析レンズA）</a></li>
+            <li><a href="#s4-technical">S4. 後半：資産別テクニカル現状と今後（分析レンズB）</a> —
+              <a href="#env-strip">VIX・ドル円</a> /
+              <a href="#asset-btc">BTC</a> /
+              <a href="#asset-eth">ETH</a> /
+              <a href="#asset-xrp">XRP</a> /
+              <a href="#asset-n225">日経平均</a> /
+              <a href="#asset-topix">TOPIX代替</a> /
+              <a href="#asset-voo">VOO</a> /
+              <a href="#asset-qqq">QQQ</a> /
+              <a href="#asset-vig">VIG</a> /
+              <a href="#asset-gld">GLD</a> /
+              <a href="#asset-1540">1540</a>
+            </li>
+            <li><a href="#s5-conclusion">S5. 統合結論：未来予測と「今後どうすればいいか」</a></li>
+            <li><a href="#s6-tracker">S6. 検証トラッカー（自前予測 P1〜P5 ＆ 検証口座2系統）</a></li>
+            <li><a href="#s7-footer">S7. 出典・代替・未確認・免責フッタ ＆ 用語ミニ辞典</a></li>
+          </ul>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <main class="l-container">
+
+    <!-- =================================================================== -->
+    <!-- S1: Conclusion Summary Band & KPI Cards                             -->
+    <!-- =================================================================== -->
+    <section id="s1-summary" class="c-section" aria-labelledby="h-s1">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S1｜30秒サマリー</span>
+          <h2 id="h-s1">結論サマリー帯 ＆ 主要指標（KPI）</h2>
+        </div>
+      </div>
+
+      <div class="c-summary-band">
+        <div class="c-summary-top">
+          <span class="c-badge c-badge--warn">全体バイアス：慎重〜中立（新規待機優先）</span>
+          <span class="c-tag c-tag--infer">[要約・推測含む]</span>
+        </div>
+
+        <div class="c-event-banner" role="status">
+          ⚠ FOMC（12/8–9）直前：発表前24時間以内の新規エントリー原則見送り対象（25bp利上げ約97–99%織り込み観測・金利先物ベース）
+        </div>
+
+        <p class="c-summary-lead">
+          <span class="c-tag c-tag--fact">[事実]</span>BTC が週足8週連続下落・ATH比 -65.23%・RSI14 12.1 まで急落する一方、GLD（7日 +6.59%）と VIG（30日 +0.12%）が堅調を維持。<span class="c-tag c-tag--infer">[推測]</span>12/8–9 の FOMC を前に高リスク資産からの資金退避が鮮明であり、<span class="c-tag c-tag--rule">[ルール結論]</span>検証枠組み上は新規買いを見送り、明日 12/7 の日経平均時間切れ決済と FOMC 通過後の日足実体確定待ちに徹する。
+        </p>
+
+        <ol class="c-priority-list">
+          <li data-step="01"><strong>明日 12/7（月）夕方：</strong>メイン台帳の日経平均（短期、参照 60,070.75／12/4終値 59,944.73・含み損 約-126円）を取引ルール v1.2 どおり時間切れ決済し台帳記録する。</li>
+          <li data-step="02"><strong>12/8–9 FOMC 前後：</strong>統合フレームワーク §2.4 に基づき発表前24時間以内の新規エントリーを見送り、通過後の日足実体確定を確認してから再点検する。</li>
+          <li data-step="03"><strong>暗号資産3銘柄は全面待機：</strong>30日騰落率が -38.07%〜-42.22% でトレンドフィルタ（-20%以下買い停止）に深く抵触中。大底当ての見込み指値は禁止。</li>
+        </ol>
+      </div>
+
+      <!-- KPI Cards (4 fixed) -->
+      <div class="c-kpi-grid">
+        <div class="c-kpi-card">
+          <span class="c-kpi-label">BTC（USD / JPY）</span>
+          <span class="c-kpi-val u-neg">$43,881</span>
+          <span class="c-kpi-sub">¥7,051,872（GMO）<br>7日 -26.03% / ATH比 -65.23% / RSI 12.1</span>
+        </div>
+        <div class="c-kpi-card">
+          <span class="c-kpi-label">VIX（恐怖指数）</span>
+          <span class="c-kpi-val u-warn">21.67</span>
+          <span class="c-kpi-sub">1日 +17.39% で再び20超<br>11/20高値 40.03（52週 13.38–40.03）</span>
+        </div>
+        <div class="c-kpi-card">
+          <span class="c-kpi-label">ドル円（USD/JPY）</span>
+          <span class="c-kpi-val">160.935</span>
+          <span class="c-kpi-sub">30日 +2.84% / 今週高値 161.46<br>全SMA上・介入警戒水準</span>
+        </div>
+        <div class="c-kpi-card">
+          <span class="c-kpi-label">検証口座・KS状態</span>
+          <span class="c-kpi-val u-pos">KS未発動</span>
+          <span class="c-kpi-sub">メイン 約300,590円 / Gate 2 300,889円<br>KS 270,000円 / G2最大DD 0.36%</span>
+        </div>
+      </div>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- S2: Watchlist Overview Board                                        -->
+    <!-- =================================================================== -->
+    <section id="s2-overview" class="c-section" aria-labelledby="h-s2">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S2｜全10資産の相対位置</span>
+          <h2 id="h-s2">ウォッチ資産 俯瞰ボード</h2>
+        </div>
+      </div>
+
+      <div class="c-table-wrap">
+        <table class="c-data-table">
+          <thead>
+            <tr>
+              <th scope="col">資産（S4へ移動）</th>
+              <th scope="col" class="u-num">現在値</th>
+              <th scope="col" class="u-num">7日</th>
+              <th scope="col" class="u-num">30日</th>
+              <th scope="col" class="u-num">ATH/52週比</th>
+              <th scope="col" class="u-num">RSI14</th>
+              <th scope="col">判定（見通し・状態）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="c-group-row">
+              <td colspan="7">G1: 暗号資産（2026-12-06 時点・Yahoo / GMO）</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-btc">
+                  <span class="c-asset-name">BTC</span>
+                  <span class="c-asset-sub">¥7,051,872</span>
+                </a>
+              </th>
+              <td class="u-num">$43,881</td>
+              <td class="u-num u-neg">-26.03%</td>
+              <td class="u-num u-neg">-42.22%</td>
+              <td class="u-num u-neg">-65.23%</td>
+              <td class="u-num u-neg">12.1</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--bear">▼ 弱気</span>
+                  <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-eth">
+                  <span class="c-asset-name">ETH</span>
+                  <span class="c-asset-sub">¥222,522</span>
+                </a>
+              </th>
+              <td class="u-num">$1,383.83</td>
+              <td class="u-num u-neg">-15.93%</td>
+              <td class="u-num u-neg">-38.07%</td>
+              <td class="u-num u-neg">-72.06%</td>
+              <td class="u-num u-neg">15.8</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--bear">▼ 弱気</span>
+                  <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-xrp">
+                  <span class="c-asset-name">XRP</span>
+                  <span class="c-asset-sub">¥118.725</span>
+                </a>
+              </th>
+              <td class="u-num">$0.7398</td>
+              <td class="u-num u-neg">-21.22%</td>
+              <td class="u-num u-neg">-38.66%</td>
+              <td class="u-num u-neg">-79.73%</td>
+              <td class="u-num u-neg">16.9</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--bear">▼ 弱気</span>
+                  <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="c-group-row">
+              <td colspan="7">G2: 日本株（2026-12-04 終値）</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-n225">
+                  <span class="c-asset-name">日経平均</span>
+                  <span class="c-asset-sub">N225</span>
+                </a>
+              </th>
+              <td class="u-num">59,944.73円</td>
+              <td class="u-num u-pos">+5.14%</td>
+              <td class="u-num u-neg">-7.24%</td>
+              <td class="u-num u-neg">-17.69%<sup>*1</sup></td>
+              <td class="u-num">46.3</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-warn">⚠ 明日決済</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-topix">
+                  <span class="c-asset-name">TOPIX</span>
+                  <span class="c-badge--proxy">ETF代替(1306.T)</span>
+                </a>
+              </th>
+              <td class="u-num">411.2</td>
+              <td class="u-num u-pos">+4.18%</td>
+              <td class="u-num u-neg">-3.38%</td>
+              <td class="u-num u-muted">未確認</td>
+              <td class="u-num u-muted">未確認</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-muted">L2未達</span>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="c-group-row">
+              <td colspan="7">G3: 米国株ETF（2026-12-04 終値）</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-voo">
+                  <span class="c-asset-name">VOO</span>
+                  <span class="c-asset-sub">S&amp;P500 ETF</span>
+                </a>
+              </th>
+              <td class="u-num">$669.37</td>
+              <td class="u-num u-pos">+1.31%</td>
+              <td class="u-num u-neg">-4.69%</td>
+              <td class="u-num u-neg">-6.98%<sup>*2</sup></td>
+              <td class="u-num">40.2</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-muted">L2未達</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-qqq">
+                  <span class="c-asset-name">QQQ</span>
+                  <span class="c-asset-sub">NDX100 ETF</span>
+                </a>
+              </th>
+              <td class="u-num">$654.41</td>
+              <td class="u-num u-pos">+2.56%</td>
+              <td class="u-num u-neg">-7.11%</td>
+              <td class="u-num u-neg">-14.24%<sup>*2</sup></td>
+              <td class="u-num">43.6</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-info">保有中(G2)</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-vig">
+                  <span class="c-asset-name">VIG</span>
+                  <span class="c-asset-sub">増配ETF</span>
+                </a>
+              </th>
+              <td class="u-num">$245.41</td>
+              <td class="u-num u-pos">+1.36%</td>
+              <td class="u-num u-pos">+0.12%</td>
+              <td class="u-num u-neg">-3.29%</td>
+              <td class="u-num">39.2</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-ok">✓ L2適格</span>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="c-group-row">
+              <td colspan="7">G4: 金（ゴールド・2026-12-04 終値）</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-gld">
+                  <span class="c-asset-name">GLD</span>
+                  <span class="c-asset-sub">金ETF・USD</span>
+                </a>
+              </th>
+              <td class="u-num">$346.91</td>
+              <td class="u-num u-pos">+6.59%</td>
+              <td class="u-num u-neg">-5.99%</td>
+              <td class="u-num u-neg">-31.94%</td>
+              <td class="u-num">44.6</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--bull">↗ 中立(強気寄)</span>
+                  <span class="c-badge c-badge--rule-info">保有中(主)</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a class="c-asset-link" href="#asset-1540">
+                  <span class="c-asset-name">1540</span>
+                  <span class="c-asset-sub">純金上場信託</span>
+                </a>
+              </th>
+              <td class="u-num">¥17,485</td>
+              <td class="u-num u-pos">+4.48%</td>
+              <td class="u-num u-neg">-10.13%</td>
+              <td class="u-num u-neg">-34.23%</td>
+              <td class="u-num">35.2</td>
+              <td>
+                <div class="c-judge-cell">
+                  <span class="c-badge c-badge--info">◆ 中立</span>
+                  <span class="c-badge c-badge--rule-muted">L2未達</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="c-legend">
+        <span class="c-tag c-tag--fact">[事実]</span>銘柄名タップで S4 の個別カードへ移動します（横スクロール対応）。
+        *1 日経平均は52週高値（72,831.73）比。*2 VOO・QQQ の ATH比欄は参考指数（S&amp;P500 -6.98%、NASDAQ100 -14.24%）を併記。
+        <span class="c-tag c-tag--warn">[代替]</span>TOPIX は指数本体の当日終値が未取得のため連動ETF（1306.T）で代替表示（参考：12/1 終値 TOPIX 3,905.01）。
+        VIG は L2適格ですが 12/8–9 FOMC 前の24時間待機ルールが優先されます（詳細は S4・S5）。
+      </p>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- S3: Part 1 — Lens A (Macro, Liquidity, Allocation)                  -->
+    <!-- =================================================================== -->
+    <section id="s3-macro" class="c-section" aria-labelledby="h-s3">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S3｜前半：分析レンズA（マクロ・流動性・配分＝第1層）</span>
+          <h2 id="h-s3">世界の現在地と「どう見るか」</h2>
+        </div>
+      </div>
+
+      <!-- 3.1 -->
+      <article class="c-prose-card">
+        <h3>3.1 世界の現在地：粘着インフレと高金利が FOMC 直前に再緊張を生む</h3>
+        <p>
+          <span class="c-tag c-tag--fact">[事実]</span>いま世界の金融市場を覆っている前提条件は、インフレの再加速と高止まりする米長期金利、そして週明けに迫った金融政策イベントの三点セットです。直近の米10月コアPCEは前年比 +3.3% となり、9月の +3.1% から再び伸びが加速しました。これを受ける形で米10年債利回りは約4.96%（11/28 時点）という高水準に位置しており、12月8日〜9日の FOMC については 25bp の利上げが約97–99% 織り込み済みと観測されています（12/5 時点の金利先物ベース観測値であり、確報ではありません）。
+        </p>
+        <p>
+          <span class="c-tag c-tag--fact">[事実]</span>緊張感の再燃はボラティリティと為替にも表れています。VIX（恐怖指数）は 11/20 に 40.03 まで急騰したのちに一度沈静化していたものの、12/4 には前日比 +17.39% の 21.67 へ再び跳ね上がりました。ドル円も 12/4 終値で 160.935（30日 +2.84%）まで円安が進み、今週高値では 161.46 を付けています。SMA25（159.18）・SMA75（158.03）・SMA200（159.09）のすべてを上回る強い円安トレンドの只中にあり、52週高値 163.979（2026-07-23）をにらみつつ当局の介入警戒が強く意識される水準です。
+        </p>
+        <p>
+          <span class="c-tag c-tag--infer">[報道整理]</span>株式市場の内部材料としては、11月下旬以降の市況記録で確認されているとおり、AI 設備投資の採算性に対する警戒感が売り材料としてくすぶり続けています。一方で NVIDIA 決算や経営陣の発言が買い戻しの契機となる局面もあり、「AI 成長期待」と「約4.96%という長期金利下での採算・バリュエーションへの厳格な視線」がせめぎ合う展開が続いています。
+        </p>
+        <div class="c-callout">
+          <span class="c-tag c-tag--warn">[未確認の明記]</span>ぱふぇっとモデル（v2）がファンダメンタルズ判断の中核に置く流動性実数（FRB リバレポ残高・「別の貯金箱」残高・M2）の最新値は、本日の入力データパックに含まれていないため未確認です。したがって本日は、確認できている金利・コアPCE・米BTC現物ETFフロー・VIXの確定値からマクロ環境を評価します。
+        </div>
+      </article>
+
+      <!-- 3.2 -->
+      <article class="c-prose-card">
+        <h3>3.2 いま採るべき「見方の軸」：分析レンズAの思考OSを当てはめる</h3>
+        <p>
+          <span class="c-tag c-tag--fact">[事実（確認済みスタンス）]</span>ぱふぇっとモデルの公開情報ベースでの直近トーン（2026年10月確認）は、「指数が上がってもすぐ売られる上値の重い展開のなかで、現金化を進める慎重姿勢」でした。また年単位の土台には「メインシナリオ③（高金利継続 → 経済が破壊される前に金融緩和 → インフレ第二波）」を置き、相場観は断定ではなく確率的な分布として扱い、時間軸の異なる枠を混同しないこと、さらに地政学リスクや単発ニュースは警戒材料に数えても売買の直接根拠にはしないことを不変の原則としています。
+        </p>
+        <p>
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>この「見方の軸」を本日 2026-12-06 のデータに当てはめると、まず最優先すべきは「FOMC 直前に方向を当てにいかない」という規律です。10月コアPCEの +3.3% への再加速と 10年債約4.96% という数値は、メインシナリオ③の前提である「高金利継続」の圧力がなお抜けていないことを示しています。25bp 利上げ自体は金利先物で約97–99% 織り込まれている観測のため、イベント本番で動くのは利上げの有無そのものより、その先にあるインフレ認識と政策経路に対する市場の再評価です。予測の難易度が上がりやすく見解が割れやすい局面では、ぱふぇっと式の型どおりポジションを軽くし、「休むも相場」で現金余力を厚く保つ構えがもっとも論理的です。
+        </p>
+        <p>
+          <span class="c-tag c-tag--fact">[事実]</span>実際、検証口座の現在地もメイン台帳が評価額 約300,590円に対して現金 180,000円、Gate 2 が評価額 300,889円に対して現金 257,229円と、いずれも厚い現金余力を残した防御寄りの配置にあります。<span class="c-tag c-tag--infer">[レンズ適用・推測]</span>なお、VIX は 21.67 と古典的な警戒目安である 20 を再び上回っていますが、ぱふぇっとモデル（v2）では「0DTE（満期当日オプション）の流行により、VIX は従来ほど感応度よく機能しなくなった」との留保が付いています。VIX の数値だけで機械的に強弱を断じるのではなく、「FOMC 前に緊張が再点火した補助警戒シグナル」として受け止めるのが適切な距離感です。
+        </p>
+      </article>
+
+      <!-- 3.3 -->
+      <article class="c-prose-card">
+        <h3>3.3 本日のフォーカス：暗号資産の急落と他資産への波及マップ</h3>
+        <p>
+          <span class="c-tag c-tag--fact">[事実]</span>今週もっとも極端な値動きを見せたフォーカス資産は、間違いなく暗号資産です。BTC は $43,881（GMO 14:14 JST で ¥7,051,872）まで下落し、前日比 -3.26%、7日 -26.03%、30日 -42.22%、90日 -45.39% を記録しました。2025年10月6日の ATH（$126,198）からは -65.23%、52週高値からも -49.77% の深い下落であり、週足は 82,018 から 43,881 まで 8週連続下落、日足 RSI14 は 12.1 という極端な売られすぎ圏に沈んでいます。11月は月間 -23%（2022年6月以来の大幅下落）となり、米 BTC 現物 ETF からは 11月に過去最大となる約$5.8–6.2B（出典により幅）の純流出が発生しました。恐怖・強欲指数も 11/30 に 11（極度の恐怖）まで低下しています。アルトコインの傷はさらに深く、ETH は $1,383.83（7日 -15.93%、ATH比 -72.06%、RSI 15.8）、XRP は $0.7398（7日 -21.22%、ATH比 -79.73%、RSI 16.9）と全面安です。
+        </p>
+        <p>
+          <span class="c-tag c-tag--infer">[報道整理]</span>ただし、12/6 朝の運行記録に整理されている検証報道によれば、今回の下落主因として分析されているのは米株安の波及と大規模な強制清算の連鎖であり、プロトコル破綻のような「暗号崩壊」の事実は確認されていません。<span class="c-tag c-tag--fact">[事実]</span>実際、12/1 時点の CryptoQuant 情報では、1,000–10,000 BTC を保有するクジラ層がこの下落局面で約12.1万 BTC を積み増していることも報告されており、短期・レバレッジ勢の投げ売りと大口現物勢の吸収という需給の分断が起きています。
+        </p>
+        <p>
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>ぱふぇっとモデルの型では、仮想通貨や金は非公開の神託システムの対象外であり人間の論理のみで判断する領域、かつ仮想通貨の配分目安は約5%（積極的でも 10–15%）のサテライト枠と位置づけられます。この視点で今回の急落を読み解くと、高金利長期化と FOMC 警戒によって生じた流動性・リスク許容度のストレスが、24時間365日換金可能でレバレッジ比率の高い暗号資産市場へ真っ先に集中噴出した構図と見ることができます。そしてその衝撃は、単発の事件に留まらず他資産クラスへ次の3つの明確な経路で波及・分岐しています。
+        </p>
+
+        <div class="c-spillover-grid">
+          <div class="c-spillover-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--bear">波及① 同調安</span>
+              <span>高ボラ・レバレッジ・半導体領域での一斉リスク削減</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>12/4 の米国市場では半導体3倍 ETF の SOXL が 1日 -19.78%（$38.20、30日 -53.48%、ATH比 -87.35%）と急落し、NASDAQ100 3倍の TQQQ も -7.97%（30日 -25.64%）、原指数の NASDAQ100 は -2.59%（ATH比 -14.24%、SMA200 割れ）となりました。<span class="c-tag c-tag--infer">[推測]</span>暗号資産と半導体・グロースの高ベータ領域が同じリスク削減フローに晒されており、高金利と AI 採算警戒のストレスが「レバレッジが乗った場所」から順に吐き出されている構図です。
+          </div>
+
+          <div class="c-spillover-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--bull">波及② 質的シフト</span>
+              <span>ディフェンシブ増配株（VIG）への静かな資金退避</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>同じ 12/4 に NASDAQ100 が -2.59%、S&amp;P500 が -1.47% 下落するなかで、増配 ETF の VIG は -0.50%（$245.41）に踏みとどまり、7日 +1.36%、30日 +0.12%、90日 +2.87%、ATH比 -3.29% とウォッチ内で唯一 30日・7日ともプラスを維持しました。<span class="c-tag c-tag--infer">[推測]</span>株式市場全体からの全面逃避ではなく、「高バリュエーション株から財務健全・増配株（ぱふぇっと式の守り枠）への質的ローテーション」が水面下で進んでいることを示唆します。
+          </div>
+
+          <div class="c-spillover-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--bull">波及③ 逆行買い戻し</span>
+              <span>暗号資産から伝統的な安全資産（金ETF）への資金回帰</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>スポット金は11月に月間 -6.4%（3か月連続下落、Reuters）と調整していましたが、今週は GLD が 7日 +6.59%（12/4 +1.19%、$346.91）、1540 が 7日 +4.48%（¥17,485）と力強く反発しました。<span class="c-tag c-tag--infer">[推測]</span>強制清算局面では暗号資産が「デジタルゴールド」ではなく「高ベータのリスク資産」として換金売りされる一方、伝統的なリスク回避の受け皿として為替ヘッジなし金 ETF（ぱふぇっと式の金保有前提）へ買い戻しが向かった形です。
+          </div>
+        </div>
+      </article>
+
+      <!-- 3.4 -->
+      <article class="c-prose-card">
+        <h3>3.4 資産クラス別の見通しと枠配分（分析レンズAまとめ）</h3>
+        <p>
+          <span class="c-tag c-tag--fact">[事実]</span>2026-12-05 更新の週次中期見通し（ルール v1.2 運用記録）と本日の確定数値を重ねると、各資産クラスの現在地と検証口座上の枠配分方針は以下の4象限に整理されます。<span class="c-tag c-tag--infer">[レンズ適用・推測]</span>全体として「攻めのリスク予算を新たに切る局面ではなく、現金とディフェンシブ／金の観察を優先しながら FOMC 通過を待つ週明け」と位置づけます。
+        </p>
+
+        <div class="c-class-grid">
+          <div class="c-class-item">
+            <div class="c-class-item-head">
+              <span>暗号資産（BTC / ETH / XRP）</span>
+              <span class="c-badge c-badge--bear">▼ 弱気（継続・悪化）</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>30日騰落率は -38.07%〜-42.22% でトレンドフィルタ（-20%以下買い停止）に深く抵触。<span class="c-tag c-tag--infer">[推測]</span>サテライト枠としても、強制清算連鎖の終息と下落失速を確認するまでは配分ゼロ（全面待機）を維持。
+          </div>
+
+          <div class="c-class-item">
+            <div class="c-class-item-head">
+              <span>米国株（VOO / QQQ / VIG）</span>
+              <span class="c-badge c-badge--info">◆ 中立（継続）</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>S&amp;P500・NASDAQ100 はともに SMA200 割れ。一方 VIG のみ L2 条件（30日・7日ともプラス）を充足。<span class="c-tag c-tag--infer">[推測]</span>FOMC 前の新規は停止し、通過後に「守り枠の VIG が先行できるか」を最優先で点検。
+          </div>
+
+          <div class="c-class-item">
+            <div class="c-class-item-head">
+              <span>日本株（日経平均 / TOPIX代替）</span>
+              <span class="c-badge c-badge--info">◆ 中立（継続）</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>日経 59,944.73円（30日 -7.24%）、TOPIX代替 1306.T 411.2（30日 -3.38%）。<span class="c-tag c-tag--infer">[推測]</span>円安（160.935）の追い風と介入警戒・米半導体安の逆風が拮抗。明日 12/7 はメイン短期枠を機械的に時間切れ決済。
+          </div>
+
+          <div class="c-class-item">
+            <div class="c-class-item-head">
+              <span>金（GLD / 1540）</span>
+              <span class="c-badge c-badge--bull">↗ 中立（強気寄り傾斜）</span>
+            </div>
+            <span class="c-tag c-tag--fact">[事実]</span>GLD は 7日 +6.59% と反発先行も、30日は -5.99% で L2 未達。<span class="c-tag c-tag--infer">[推測]</span>リスク回避の受け皿として有望だが、強気への格上げは 30日騰落率のプラス転換確認後に限定。メイン短期枠（期限 12/11）を規律管理。
+          </div>
+        </div>
+      </article>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- S4: Part 2 — Lens B (Technical, Psychology, Macro Mirror)           -->
+    <!-- =================================================================== -->
+    <section id="s4-technical" class="c-section" aria-labelledby="h-s4">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S4｜後半：分析レンズB（値位置・環境・心理のあぶり出し＝第2層）</span>
+          <h2 id="h-s4">資産別テクニカル現状と今後</h2>
+        </div>
+      </div>
+
+      <!-- Fixed Method & Fractal Approximation Note (non-collapsible) -->
+      <div class="c-method-note" role="note">
+        <span class="c-tag c-tag--warn">[近似・読み方注記]</span>
+        本セクションではメリー式 OS（<strong>値位置 → 環境認識 → 投資家心理・需給 → 実体経済・マクロあぶり出し → 確定ベースの条件分岐</strong>）の順で全9資産を点検します。なお、各カードに記載するスイング高値・安値は<strong>日足終値・右側3本確定ラグ（先読みなし・直近180日）のフラクタル機械抽出による近似値</strong>であり、メリー氏本人の裁量ラインそのものではありません。ブレイク・反転の判定はすべて<strong>日足・週足の実体確定ベース</strong>を原則とし、見込み指値は採用しません。
+      </div>
+
+      <!-- Environment Temperature Strip (VIX & USD/JPY) -->
+      <div id="env-strip" class="c-env-strip">
+        <div class="c-env-strip-head">
+          <h3>環境温度ストリップ（売買対象外の横断変数）</h3>
+          <span class="c-badge c-badge--neutral">VIX ＆ ドル円</span>
+        </div>
+        <div class="c-env-grid">
+          <div class="c-env-box">
+            <div class="c-env-box-top">
+              <strong>VIX（恐怖指数）</strong>
+              <span class="c-env-num u-warn">21.67</span>
+            </div>
+            <p>
+              <span class="c-tag c-tag--fact">[事実]</span>2026-12-04 終値 21.67（1日 +17.39% / 7日 -23.40% / 30日 +11.41%）。11/20 に 40.03 まで急騰後に低下し、再び 20 台前半へ上昇（52週レンジ 13.38–40.03）。
+            </p>
+            <p class="u-mt-sm">
+              <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>一旦緩んだヘッジ需要が FOMC と米株200日線攻防を前に再点火した波形。0DTE 流行による機能低下留保（モデル v2）を踏まえ、単独の売買トリガーではなく「乱高下への警戒灯」として扱う。
+            </p>
+          </div>
+
+          <div class="c-env-box">
+            <div class="c-env-box-top">
+              <strong>ドル円（USD/JPY）</strong>
+              <span class="c-env-num">160.935</span>
+            </div>
+            <p>
+              <span class="c-tag c-tag--fact">[事実]</span>2026-12-04 終値 160.935（30日 +2.84%）。今週高値は 161.46 だが終値では 161円台に乗せていない。RSI14 64.9、SMA25 159.18 / SMA75 158.03 / SMA200 159.09 のすべてを上回る（52週高値 163.979［2026-07-23］）。
+            </p>
+            <p class="u-mt-sm">
+              <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>全 SMA 上の強い円安トレンドに対し、161円台で終値を付けきれない上ヒゲ気味の値位置は、米利上げ織り込みを背景にした円売り意欲と、161円超での当局介入警戒（利確・逆指値の滞留）のせめぎ合いを映している。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== G1: Crypto ==================== -->
+      <h3 class="c-group-heading">G1: 暗号資産（BTC / ETH / XRP）</h3>
+
+      <!-- Card 1: BTC -->
+      <article id="asset-btc" class="c-asset-card">
+        <!-- 1. Header -->
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>BTC（ビットコイン）</h4>
+            <span class="c-card-ticker">BTC-USD / GMO</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--bear">▼ 弱気</span>
+            <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+          </div>
+        </div>
+        <!-- 2. Price & Returns -->
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$43,881</span>
+            <span class="c-price-jpy">¥7,051,872（GMO）</span>
+            <span class="c-price-date">2026-12-06 14:14 JST</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-3.26%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-neg">-26.03%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-42.22%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-45.39%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-65.23%</span></div>
+          </div>
+        </div>
+        <!-- 3. Indicator Bar -->
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: <span class="u-neg">12.1</span></strong>
+            <span class="u-muted">（極端な売られすぎ圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 12.1%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$60,748</strong> ／ SMA75 <strong>$74,491</strong> ／ SMA200 <strong>$70,862</strong> — <strong>全SMAを大きく下回る</strong>（52週高値比 -49.77%）
+          </div>
+        </div>
+        <!-- 4. Zone Bar -->
+        <div class="c-zone-bar">
+          <div class="c-field-label">
+            <span>値位置・ゾーン候補</span>
+            <span class="c-tag c-tag--warn">[近似]</span>
+          </div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">CVDD $49K ／ 実現価格 約$52.5K ／ 11/21安値 $55,150 ／ 12/1高値 $61,417</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（下値ゾーン $46–41K の中）</span><span class="u-num">$43,881（週末一時 $41K台前半→$43.9K付近）</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">$41K（ゾーン下限） ／ バランス価格 $38K</span></li>
+          </ul>
+        </div>
+        <!-- 5. Environment Tag -->
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--bear">弱化型・下落</span>
+          <span class="c-badge c-badge--neutral">ATH比 -65.23%（50%超・構造崩壊圏）</span>
+          <span class="u-muted">メリー式日足ロング許可戦術：全面見送り</span>
+        </div>
+        <!-- 6. Psychology & Supply/Demand -->
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            週足8週連続下落（82,018→43,881）に加え、オンチェーン上の長期防衛線と意識されやすい実現価格（約$52.5K）や CVDD（$49K）、さらに 11/21 スイング安値（$55,150）をすべて下に貫いたことで、押し目買いを狙っていた短期・レバレッジロング勢の損切りが一気に連鎖しました。11月の米 BTC 現物 ETF からの過去最大純流出（約$5.8–6.2B）と恐怖・強欲指数 11（11/30）は、個人・ETF 勢の含み損耐性が限界に達し「投げ売り一色」に近い心理状態にあることを示しています。
+          </p>
+          <p>
+            一方で、週末に一時 $41K 台前半まで突っ込んだ直後に日曜朝 $43.9K 付近へ押し戻された値動きと、12/1 時点でのクジラ層（1,000–10,000 BTC）による約12.1万 BTC の積み増しという事実を重ねると、水面下では「恐怖で投げるレバ勢」から「長期目線で拾う大口現物勢」への持ち手交代が始まりつつある二極化が見て取れます。ただし、上には $49K〜$55K 帯に大量の含み損ポジション（戻り売り燃料）が重く被さっており、一度の反発では抜けにくい需給構造です。
+          </p>
+        </div>
+        <!-- 7. Macro Mirror -->
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            株式市場が閉まっている週末にも $41K 台前半まで売られた値動きは、米10年債約4.96%・10月コアPCE +3.3%・12/8–9 FOMC 利上げ織り込みという「高金利長期化と流動性引き締め」に対する市場のストレスを、24時間換金可能な BTC が最も純粋な形で先取り・代弁している姿です。
+          </p>
+          <p>
+            12/6 朝の報道整理にある通り暗号資産固有の破綻ではなく、米株安波及と強制清算の連鎖が主因である点は重要であり、裏を返せばマクロの金利・流動性への不安が和らぐまでは、ETF 経由の機関資金が本格的に戻ってきにくいことをチャートが映し出しています。
+          </p>
+        </div>
+        <!-- 8. Branching Conditions -->
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>$41K–$46K ゾーンで陰線連続が止まり（下落失速）、明確な「背」（下ヒゲピンバーやダブルボトム等）を形成したうえで、日足・週足の実体確定で $46K ゾーン奪還 → CVDD $49K 回復へ向かえるかを確認。検証ルール上は 30日騰落率が -20% 超へ回復することも新規再開の必須条件。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>$41K のゾーン下限を日足実体で明確に割り込んだ場合、残存ロングの再清算を巻き込みながらバランス価格 $38K 方向への一段安が視野に入る。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>次の陽線展開を根拠を持って描けない（待機）</strong>。メリー氏の公開スタンス（大底形成と現物仕込み時期のテーマ［11/29確認］）は中期視座として参考にしつつも、見込み指値禁止・30日フィルタ抵触のため検証枠組みでは完全見送り。</p>
+        </div>
+        <!-- 9. Details Accordion -->
+        <details class="c-accordion">
+          <summary>詳細データ（週足8週推移・ATH日付・関連予測）</summary>
+          <div class="c-accordion-body">
+            <p><strong>週足終値（直近8週・昇順／最古→最新）：</strong></p>
+            <div class="c-weekly-seq">82,018 → 80,024 → 78,248 → 74,585 → 65,305 → 61,162 → 59,959 → 43,881（8週連続下落）</div>
+            <p><strong>ATH：</strong>$126,198（2025-10-06）→ 現在 -65.23% ／ 52週高値比 -49.77%。</p>
+            <p><strong>フラクタル高安：</strong>安値 11/21 $55,150、11/25 $57,242（下抜け済）／ 高値 12/1 $61,417、11/27 $62,105。</p>
+            <p><strong>関連予測：</strong><a href="#s6-tracker">予測 P1（12/8期限：30日 -20%未回復）</a> — 現在 -42.22% で的中方向。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Card 2: ETH -->
+      <article id="asset-eth" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>ETH（イーサリアム）</h4>
+            <span class="c-card-ticker">ETH-USD / GMO</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--bear">▼ 弱気</span>
+            <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$1,383.83</span>
+            <span class="c-price-jpy">¥222,522（GMO）</span>
+            <span class="c-price-date">2026-12-06 14:14 JST</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-muted">未記載</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-neg">-15.93%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-38.07%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-44.97%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-72.06%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: <span class="u-neg">15.8</span></strong>
+            <span class="u-muted">（極端な売られすぎ圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 15.8%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$1,716</strong> ／ SMA75 <strong>$2,210</strong> ／ SMA200 <strong>$2,082</strong> — <strong>全SMAを大きく下回る</strong>
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">11/29安値 $1,604（ロールリバーサル候補） ／ SMA25 $1,716 ／ 12/1高値 $1,723</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（直近スイング安値下抜け後）</span><span class="u-num">$1,383.83</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">直近180日内の明確な機械抽出サポートなし（新安値探索域）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--bear">弱化型・下落</span>
+          <span class="c-badge c-badge--neutral">ATH比 -72.06%（50%超・構造崩壊圏）</span>
+          <span class="u-muted">メリー式日足ロング許可戦術：全面見送り</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            週足8週連続下落（2,409→1,384）の過程で、直近の拠り所だった 11/29 スイング安値 $1,604 を明確に割り込みました。7日下落率は -15.93% と BTC（-26.03%）より今週単体ではやや小幅に見えるものの、ATH 比 -72.06% は BTC（-65.23%）よりさらに深く、数か月にわたって含み損を抱え続けたロング勢が戻り局面ごとに「やれやれ売り」をぶつけやすい需給へ劣化しています。
+          </p>
+          <p>
+            $1,604 割れから $1,383 台まで一気に走った値動きは、下に明確な「背」が不在なまま買い手が手を引いた真空地帯での下落を示唆します。RSI 15.8 による短期的なショートカバー（買い戻し）が起きても、$1,604〜$1,723 帯は強力なレジサポ転換の壁として機能しやすく、安易な逆張りは戻り売りの餌食になりやすい心理構造です。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            BTC を上回る ATH 比 -72.06% の調整は、高金利（米10年債約4.96%）のもとで「リスクカーブの外側にある資産ほど真っ先に資金を引き揚げられる」という古典的なリスクオフの序列をそのまま映しています。
+          </p>
+          <p>
+            BTC ですら現物 ETF からの資金流出に見舞われている環境では、リスク許容度が一段回復し BTC が下げ止まるまで、アルト筆頭の ETH へ独自に新規資金が流入する動機が乏しいことをチャートが語っています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>BTC の下げ止まりを前提に、ETH 自身が日足ベースで下落失速と明確な「背」を形成し、まず $1,604（11/29安値）を日足実体で奪還できるか。さらに 30日騰落率 -20% 超への回復が必要。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>$1,604 未満での滞留・安値更新が続く間は下落トレンド継続とみなし、底当ての試し買いは一切行わない。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>次の足が描けない（完全見送り）</strong>。30日 -38.07% でトレンドフィルタ抵触中。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（週足8週推移・ATH日付・関連予測）</summary>
+          <div class="c-accordion-body">
+            <p><strong>週足終値（直近8週・昇順／最古→最新）：</strong></p>
+            <div class="c-weekly-seq">2,409 → 2,327 → 2,273 → 2,121 → 1,835 → 1,721 → 1,655 → 1,384（8週連続下落）</div>
+            <p><strong>ATH：</strong>$4,953.73（2025-08-24）→ 現在 -72.06%。</p>
+            <p><strong>フラクタル高安：</strong>安値 11/29 $1,604（下抜け済）／ 高値 12/1 $1,723。</p>
+            <p><strong>関連予測：</strong><a href="#s6-tracker">予測 P1（12/8期限）</a> — 現在 30日 -38.07%。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Card 3: XRP -->
+      <article id="asset-xrp" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>XRP</h4>
+            <span class="c-card-ticker">XRP-USD / GMO</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--bear">▼ 弱気</span>
+            <span class="c-badge c-badge--rule-stop">⛔ 買停止</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$0.7398</span>
+            <span class="c-price-jpy">¥118.725（GMO）</span>
+            <span class="c-price-date">2026-12-06 14:14 JST</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-muted">未記載</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-neg">-21.22%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-38.66%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-48.00%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-79.73%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: <span class="u-neg">16.9</span></strong>
+            <span class="u-muted">（極端な売られすぎ圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 16.9%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$0.933</strong> ／ SMA75 <strong>$1.215</strong> ／ SMA200 <strong>$1.205</strong> — <strong>全SMAを大きく下回る</strong>
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">11/29安値 $0.915 ／ SMA25 $0.933 ／ 12/1高値 $0.962</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（レンジ下限割れ後）</span><span class="u-num">$0.7398</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">直近180日内の明確な機械抽出サポートなし（底値模索域）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--bear">弱化型・下落（レンジ崩壊圏）</span>
+          <span class="c-badge c-badge--neutral">ATH比 -79.73%（約8割下落）</span>
+          <span class="u-muted">メリー式日足ロング許可戦術：全面見送り</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            週足8週の推移を見ると、11月後半に 0.927 → 0.939 と一度下げ止まり・レンジ化を試みた直後に、今週 0.740（7日 -21.22%）へと一気に下放れました。11/29 のスイング安値 $0.915 を背にして「そろそろ反発するだろう」と飛び乗った短期逆張り筋のロスカットが、$0.90 割れで連鎖発動し、手仕舞い一色の投げ売りに変わった典型的なレンジ崩壊パターンです。
+          </p>
+          <p>
+            ATH（$3.6502）から -79.73% という水準は、かつてのブレイク期待組の多くが退場または塩漬け状態にあることを意味します。$0.915〜$0.962 の旧サポート帯がそのまま厚い戻り売りの蓋になっており、買い手が自信を持って攻め上がるには長い時間的調整（横軸の底固め）が不可欠です。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            XRP のような高ボラティリティの個人・短期資金主導銘柄が 90日で -48.00% まで売り込まれる現象は、市場全体から「余剰流動性・投機マネー」が完全に後退していることの鏡像です。
+          </p>
+          <p>
+            高金利と FOMC 警戒のもとで投資家が最優先しているのはリターン追求ではなく元本保全であり、流動性収縮局面で最も最後に買い戻される資産帯であることを値動きが端的に示しています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>週足レベルでの底固め（横軸の持ち合いと安値切り上げ）を経て、$0.915（11/29安値）を日足実体で明確に奪還し、30日騰落率 -20% フィルタを解除できるか。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>下落の勢いが失速していない段階での押し目狙いはサポート貫通リスクが高いため、継続的に見送り。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>次の足が描けない（完全見送り）</strong>。Gate 2 でも XRP は取引なし（個別DD 0.00%維持）。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（週足8週推移・ATH日付・関連予測）</summary>
+          <div class="c-accordion-body">
+            <p><strong>週足終値（直近8週・昇順／最古→最新）：</strong></p>
+            <div class="c-weekly-seq">1.305 → 1.294 → 1.250 → 1.111 → 0.975 → 0.927 → 0.939 → 0.740</div>
+            <p><strong>ATH：</strong>$3.6502（2025-07-18）→ 現在 -79.73%。</p>
+            <p><strong>フラクタル高安：</strong>安値 11/29 $0.915（下抜け済）／ 高値 12/1 $0.962。</p>
+            <p><strong>関連予測・監視：</strong><a href="#s6-tracker">予測 P1（12/8期限）</a> — 現在 30日 -38.66%。Gate 2 個別DD監視 0.00%（取引なし）。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- ==================== G2: Japan Equities ==================== -->
+      <h3 class="c-group-heading">G2: 日本株（日経平均 / TOPIX代替）</h3>
+
+      <!-- Card 4: Nikkei 225 -->
+      <article id="asset-n225" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>日経平均（N225）</h4>
+            <span class="c-card-ticker">^N225</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--info">◆ 中立</span>
+            <span class="c-badge c-badge--rule-warn">⚠ 明日12/7決済</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">59,944.73円</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-2.70%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+5.14%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-7.24%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-9.33%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">52週高値比</span><span class="c-ret-val u-neg">-17.69%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: 46.3</strong>
+            <span class="u-muted">（中立圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 46.3%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>60,083</strong> ／ SMA75 <strong>63,965</strong> ／ SMA200 <strong>62,522</strong> — <strong>SMA25 付近で攻防（全SMA下）</strong>
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">11/13高値 61,902.50 ／ SMA200 62,522 ／ 10/29高値 64,831.29</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（60,000円・SMA25 攻防）</span><span class="u-num">59,944.73円</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">下値ゾーン 56,400–56,750（11/20 56,436.65・11/6 56,745.81）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--info">レンジ相場（高値圏の時間的調整）</span>
+          <span class="c-badge c-badge--neutral">52週高値比 -17.69%</span>
+          <span class="u-muted">メリー11/28確認見解「数か月レンジ」と整合</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            週足8週の推移（65,324 → 57,435 → 61,142 → 56,437 → 59,945）が示す通り、下値は 56,400–56,750 円帯で2度しっかり買われる一方、上値は 61,000〜62,000 円帯へ近づくと即座に利確・戻り売りに押される典型的なレンジ往来に入っています。今週も 7日 +5.14% と力強く戻した直後の 12/4 に -2.70% と押し返され、心理的節目の 60,000円および SMA25（60,083）をわずかに割り込んで週末を迎えました。
+          </p>
+          <p>
+            この「戻せば売られ、突っ込めば買われる」往復運動は、上昇トレンド再開への確信が持てない投資家の不信感と、かといって大暴落を織り込むほど弱気にも振り切れない迷いの表れです。現在地の 59,944円はレンジ中央付近にあり、真上の 61,902円までの上値余地より真下の 56,400円帯までの下値余地の方が広く、メリー式の値位置評価では新規ロングのリスクリワードが立ちにくい位置です。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            日経平均の上下を縛っているのは、国内輸出企業業績を下支えする円安（ドル円 160.935）と、上値を叩く「161円台での為替介入警戒＋米AI半導体安（SOXL 1日 -19.78%）＋FOMC 警戒」という2つの相反するマクロ力の綱引きです。
+          </p>
+          <p>
+            日経平均は値がさ半導体関連の比重が高いため、米国の AI 設備投資採算への懸念が直接響きやすく、TOPIX（1306.T）より 30日・90日の調整幅が大きくなっています。52週高値から -17.69% は、メリー氏の確認済み見解（11/28頃）が指摘する過去調整幅（-20%台）にまだわずかに届いていない位置にあり、材料出尽くしまでの時間的消化が続いていると読めます。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>FOMC と為替介入警戒を消化したうえで、日足実体で SMA25（60,083）を回復し、レンジ上端の 11/13 高値 61,902.50 〜 SMA200（62,522）を明確に上抜けできるか。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>下値ゾーン 56,400–56,750 を日足・週足実体で割り込むと、過去調整幅（-20%超）へ向けたもう一段の値幅調整が意識される。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>レンジ中央で次の足が描けない（新規待機）</strong>。<strong>明日 12/7 夕方はメイン台帳の短期保有（含み損 約-126円）を時間切れ決済</strong>。Gate 2 は 12/4 に TP1 75% 利確済（+976円）で残25%をルール管理継続。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（週足8週・月足推移・52週高値・保有/予測リンク）</summary>
+          <div class="c-accordion-body">
+            <p><strong>週足終値（直近8週・昇順／最古→最新）：</strong></p>
+            <div class="c-weekly-seq">65,324 → 62,693 → 63,290 → 57,435 → 61,142 → 56,437 → 58,711 → 59,945</div>
+            <p><strong>月足終値（直近）：</strong>7月〜12月で高値圏から調整。11月終値 58,711 → 12月 59,945。</p>
+            <p><strong>52週高値：</strong>72,831.73（2026-06-22）→ 現在 -17.69%。</p>
+            <p><strong>関連保有・予測：</strong>メイン短期保有（参照 60,070.75、TP 63,674 / SL 58,269、期限 12/7夕方）／ Gate 2 残25%保有中 ／ <a href="#s6-tracker">予測 P2（外れ確定）</a>。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Card 5: TOPIX (1306.T Proxy) -->
+      <article id="asset-topix" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>TOPIX</h4>
+            <span class="c-badge--proxy">ETF代替(1306.T)</span>
+            <span class="c-card-ticker">1306.T</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--info">◆ 中立</span>
+            <span class="c-badge c-badge--rule-muted">L2未達</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-proxy-note">
+            <span class="c-tag c-tag--warn">[代替]</span>TOPIX 指数本体の当日終値が未取得のため、連動 ETF（1306.T）終値で代替表示しています（参考：12/1 終値ベース TOPIX 3,905.01）。RSI14・SMA・ATH比・スイング高安は入力データ外（未確認）です。
+          </div>
+          <div class="c-price-main">
+            <span class="c-price-now">411.2</span>
+            <span class="c-price-jpy">（1306.T 終値）</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-muted">未記載</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+4.18%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-3.38%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-2.17%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-muted">未確認</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: <span class="u-muted">未確認（入力外）</span></strong>
+          </div>
+          <div class="c-sma-row">
+            SMA25 / 75 / 200：<strong>未確認（入力外）</strong> — 騰落率（7日・30日・90日）と日経平均との相対比較で評価
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[代替・未確認]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">機械抽出スイング高安は未取得（入力外）</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（1306.T 代替）</span><span class="u-num">411.2（参考 12/1 TOPIX 3,905.01）</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">日経 56,400–56,750 帯との連動底堅さを相対観察</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--info">レンジ相場（日経より相対的に堅調）</span>
+          <span class="c-badge c-badge--neutral">30日 -3.38% / 90日 -2.17%</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            1306.T の 30日騰落率 -3.38%・90日 -2.17% は、日経平均の 30日 -7.24%・90日 -9.33% と比べて下落幅が半分未満に抑えられています。値がさ株や半導体関連で短期筋の投げ売りが起きても、東証プライム市場全体の幅広い銘柄群では狼狽売りが波及していないことを示す数字です。
+          </p>
+          <p>
+            7日騰落率も +4.18% としっかり買い戻されており、押し目では国内機関投資家やバリュー志向の実需買いが下値を支えている需給構造が読み取れます。ただし 30日が依然マイナスのため、上値を積極的に追い上げる強気一辺倒には至っていません。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            日経平均との顕著な格差は、「米国の AI 設備投資採算警戒で傷んでいるのは一部の半導体・ハイテク値がさ株であり、日本株全体のファンダメンタルズが全面悪化しているわけではない」という市場の選別眼を映し出しています。
+          </p>
+          <p>
+            160.935 という円安水準が内需・金融・伝統的輸出セクターの業績見通しを底支えしている一方、161円台での為替介入リスクが急騰時の上値追いを抑える構図は日経平均と共通しています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>FOMC 通過後に 30日騰落率がプラス転換し（L2 条件充足）、日経平均の上抜けと歩調を合わせて高値圏レンジを抜けられるかを確認。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>為替介入などによる急激な円高局面で、これまで粘っていた広範な日本株にも売りが波及する（30日下落率が拡大する）場合はディフェンシブ崩れとして警戒。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>L2未達＋FOMC直前のため待機</strong>。FOMC 通過後に日経平均と波形の綺麗さを比較して再点検。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（代替注記・取得範囲）</summary>
+          <div class="c-accordion-body">
+            <p><strong>代替データ詳細：</strong>TOPIX 指数本体は Yahoo Finance で未取得のため、連動 ETF <code>1306.T</code>（2026-12-04 終値 411.2）で代替。参考値として 12/1 終値ベース TOPIX 3,905.01 を併記。</p>
+            <p><strong>未確認項目：</strong>週足8週終値、RSI14、SMA25/75/200、ATH/52週高値比、フラクタルスイング高安は入力データパック未記載。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- ==================== G3: US Equities ==================== -->
+      <h3 class="c-group-heading">G3: 米国株ETF・指数（VOO / QQQ / VIG ＋ レバ温度計）</h3>
+
+      <!-- Card 6: VOO (+ S&P500) -->
+      <article id="asset-voo" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>VOO（S&amp;P500 ETF）</h4>
+            <span class="c-card-ticker">VOO ／ 参考 S&amp;P500</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--info">◆ 中立</span>
+            <span class="c-badge c-badge--rule-muted">L2未達</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$669.37</span>
+            <span class="c-price-jpy">参考 S&amp;P500: 7,297.07（-1.47%）</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-1.49%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+1.31%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-4.69%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-0.19%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">SPX ATH比</span><span class="c-ret-val u-neg">-6.98%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: 40.2</strong>
+            <span class="u-muted">（中立やや弱含み／SPX 40.3）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 40.2%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$678.2</strong> ／ SMA75 <strong>$696.6</strong> ／ SMA200 <strong>$675.5</strong> — <strong>SMA200 をわずかに下回る</strong>（参考 SPX SMA200 7,367 割れ）
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">SMA200 $675.5 ／ SMA25 $678.2 ／ 11/12高値 $701.42</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（200日線直下の攻防）</span><span class="u-num">$669.37（参考 S&amp;P500 7,297.07）</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">11/20安値 $631.24（参考 S&amp;P500 6,882.66）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--info">失速型〜高値圏レンジ調整</span>
+          <span class="c-badge c-badge--neutral">SPX ATH比 -6.98%（大局未崩壊）</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            VOO は 11/20 安値 $631.24 から反発して 7日 +1.31% まで戻したものの、SMA200（$675.5）と SMA25（$678.2）が重なる直近の壁を抜けきれず、12/4 に -1.49% と押し戻されました。90日騰落率は -0.19%、S&amp;P500 の ATH 比も -6.98% に留まっており、パニック的な投げ売りは一切出ていません。
+          </p>
+          <p>
+            200日線を挟んだ細かな攻防は、「長期積立・機関投資家の押し目買い意欲」と「FOMC 前にポジションを膨らませたくないリスク管理売り」が真正面から拮抗している心理状態を映しています。ただ、真上に SMA200・SMA25 という意識されやすい節目が蓋をしているため、実体で上抜けるまでは戻り売りが先行しやすい形です。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            米10年債約4.96%・10月コアPCE +3.3% という引き締め環境にもかかわらず、S&amp;P500 が ATH 比 -6.98% の浅い調整に踏みとどまっている事実は、米国大型株全体の利益基盤に対して市場が「ハードランディング（景気崩壊）」をまだ織り込んでいないことを示しています。
+          </p>
+          <p>
+            これはぱふぇっとモデルのメインシナリオ③が想定する「30% 暴落ではなく 10% 程度の調整＋回復」という枠内にも収まっており、FOMC 声明が景気耐性とインフレ制御の両立を示せるかが200日線決着の焦点となります。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>FOMC 通過後の日足実体で SMA200（$675.5）〜SMA25（$678.2）を明確に奪還できれば、11/12 高値 $701.42 方向への回復シナリオが開ける。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>200日線での頭打ちが鮮明になり、11/20 スイング安値 $631.24（S&amp;P500 6,882.66）を実体で割り込むと、10%超の本格調整へ移行するリスクが高まる。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>200日線攻防の決着待ち（待機）</strong>。L2未達かつ FOMC 直前のため新規見送り。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（参考指数 S&amp;P500・ATH日付）</summary>
+          <div class="c-accordion-body">
+            <p><strong>参考指数 S&amp;P500（2026-12-04）：</strong>7,297.07（前日比 -1.47% / 7日 +1.33% / 30日 -4.78%）、ATH 7,844.52（2026-10-06）→ -6.98%、RSI14 40.3、SMA200 7,367 割れ、11/20 スイング安値 6,882.66。</p>
+            <p><strong>VOO フラクタル高安：</strong>安値 11/20 $631.24 ／ 高値 11/12 $701.42（週足8週推移は入力データ未記載）。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Card 7: QQQ (+ NASDAQ100) -->
+      <article id="asset-qqq" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>QQQ（NASDAQ100 ETF）</h4>
+            <span class="c-card-ticker">QQQ ／ 参考 NASDAQ100</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--info">◆ 中立</span>
+            <span class="c-badge c-badge--rule-info">保有中(Gate 2)</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$654.41</span>
+            <span class="c-price-jpy">参考 NDX: 26,895.39（-2.59%）</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-2.64%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+2.56%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-7.11%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-1.11%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">NDX ATH比</span><span class="c-ret-val u-neg">-14.24%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: 43.6</strong>
+            <span class="u-muted">（中立圏／NDX 43.6）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 43.6%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$663.7</strong> ／ SMA75 <strong>$704.8</strong> ／ SMA200 <strong>$685.2</strong> — <strong>全SMAを下回る</strong>（参考 NDX SMA200 28,162 割れ）
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">SMA25 $663.7 ／ 11/19高値（G2 TP1）$676.49 ／ SMA200 $685.2 ／ 11/11高値 $695.57</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（Gate 2 約定 $655.79 付近）</span><span class="u-num">$654.41</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">Gate 2 背 $625.52 ／ 11/20安値 $606.23（NDX 24,910.48）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--info">レンジ〜失速調整</span>
+          <span class="c-badge c-badge--neutral">NDX ATH比 -14.24%</span>
+          <span class="u-muted">メリー11/13確認見解「過熱からの大調整リスク」と整合</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            QQQ は 11/20 安値 $606.23 から力強く切り返して 7日 +2.56% を保っている一方、12/4 に -2.64% と反落し SMA25（$663.7）・SMA200（$685.2）のすべてを下回る位置へ押し戻されました。同じ日に SOXL が -19.78%、TQQQ が -7.97% 売られたことから、ハイテク領域のレバレッジ勢が FOMC 前にポジションを急圧縮する動きが原指数の重石になっています。
+          </p>
+          <p>
+            $676.49（11/19高値）から $695.57（11/11高値）にかけては戻り待ちの売り注文が層を成しており、上値を追うには明確な材料と出来高の裏づけが要る需給です。Gate 2 保有（約定 $655.79）はほぼ買値圏での小幅な含み損状態にあり、背（$625.52）と TP1（$676.49）の中間でイベントを待つ構図となっています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            NASDAQ100 の ATH 比 -14.24% が S&amp;P500（-6.98%）の2倍超の深さになっていることは、将来キャッシュフローの比重が大きいグロース株に対する「米10年債約4.96%による割引率上昇」と「AI 設備投資の採算性へのシビアな査定」を直接映し出しています。
+          </p>
+          <p>
+            NVIDIA 決算等で一時的な買い戻しが入っても長続きしない上値の重さは、「AI 投資の規模拡大そのもの」よりも「投資回収のスピードと高金利コストの見合い」を市場が厳密に問い直しているフェーズであることを物語っています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>FOMC 後に日足実体で SMA25（$663.7）を超え、11/19 高値かつ Gate 2 の TP1 である $676.49 へ到達・実体上抜けできるか（TP1 到達時は 75% 段階利確ルール適用）。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>Gate 2 の「背」$625.52 割れで機械的損切り。さらに 11/20 安値 $606.23（NDX 24,910.48）を割り込むと、大調整リスクが現実化する。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>新規は見送り、Gate 2 既存保有を背 $625.52／TP1 $676.49 で機械管理</strong>。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（参考指数 NASDAQ100・Gate 2 保有・関連予測）</summary>
+          <div class="c-accordion-body">
+            <p><strong>参考指数 NASDAQ100（2026-12-04）：</strong>26,895.39（前日比 -2.59% / 7日 +2.60% / 30日 -7.12%）、ATH 31,361.37（2026-10-06）→ -14.24%、RSI14 43.6、SMA200 28,162 割れ、11/20 スイング安値 24,910.48。</p>
+            <p><strong>Gate 2 保有詳細：</strong>2026-11-30 約定 @ $655.79、背 $625.52、TP1 $676.49（未到達）、環境=レンジ、シグナル一致度 2.0。</p>
+            <p><strong>関連予測：</strong><a href="#s6-tracker">予測 P3（12/31期限：背より先に TP1 到達）</a> — 進行中。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Card 8: VIG -->
+      <article id="asset-vig" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>VIG（米国増配株式ETF）</h4>
+            <span class="c-card-ticker">VIG</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--info">◆ 中立</span>
+            <span class="c-badge c-badge--rule-ok">✓ L2適格</span>
+            <span class="c-badge c-badge--rule-warn">⏳ FOMC待機</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$245.41</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-0.50%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+1.36%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-pos">+0.12%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-pos">+2.87%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-3.29%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: 39.2</strong>
+            <span class="u-muted">（過熱感のない健全圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 39.2%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$246.2</strong> ／ SMA75 <strong>$242.2</strong> ／ SMA200 <strong>$234.9</strong> — <strong>ほぼ全SMAの上（ウォッチ内最強の構造）</strong>
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">SMA25 $246.2 ／ ATH $253.75（2026-11-12）</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（ウォッチ内唯一の L2 適格）</span><span class="u-num">$245.41</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">SMA75 $242.2 ／ 11/20安値 $234.82（SMA200 $234.9 と完全一致）</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--bull">上昇維持〜浅い押し目</span>
+          <span class="c-badge c-badge--neutral">ATH比 -3.29%（健全調整）</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            11/20 の市場急落（VIX 40.03）の局面で、VIG のスイング安値は $234.82 でピタリと止まりました。これは SMA200（$234.9）とほぼ10セント単位で一致する水準であり、長期機関投資家の押し目買いアルゴリズムと実需注文が厚く待ち構えていた明確な証拠です。12/4 に QQQ が -2.64% 沈んだ日も VIG は -0.50% と崩れず、全ウォッチ資産のなかで唯一 7日・30日・90日のすべてでプラスを保っています。
+          </p>
+          <p>
+            しかも RSI14 は 39.2 と高値圏での過熱感がまったくなく、ATH（$253.75）まで -3.29% の射程圏にいながら買い疲れしていない点が特徴です。明確な「背」候補（SMA75 $242.2 および 11/20安値 $234.82）が見えている数少ない銘柄と言えます。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            VIG の際立つ底堅さは、「AI ハイテクや暗号資産のリスクは落としたいが、コアPCE +3.3% という粘着インフレ下で全額を現金に寝かせ続けるのも購買力低下が怖い」という機関投資家の切実なジレンマを映し出しています。
+          </p>
+          <p>
+            高金利下でも自己資本とキャッシュフローが厚く、連続増配を続けられる企業群へ資金が逃げ込んでいる構造であり、景気後退ではなく「高金利への適応・質への選別」が市場の主テーマであることをチャートが裏づけています。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>12/8–9 FOMC 通過後の日足実体で SMA25（$246.2）を回復し、L2 条件（30日・7日プラス）と明確な「背」（RR 1:2 以上）を確認できれば、検証枠組みにおける新規候補の最優先として再点検。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>SMA75（$242.2）を実体で割り込み、さらに 11/20 安値 $234.82（SMA200）を下抜ける場合は、ディフェンシブ株にまで波及する全面リスクオフへの警戒が必要。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>チャート構造は最良だが、FOMC 前24時間待機ルール（§2.4）を優先して今は待機</strong>（12/10 以降に再評価）。</p>
+        </div>
+        <details class="c-accordion">
+          <summary>詳細データ（ATH日付・L2条件確認）</summary>
+          <div class="c-accordion-body">
+            <p><strong>ATH：</strong>$253.75（2026-11-12）→ 現在 -3.29%。</p>
+            <p><strong>フラクタル安値：</strong>11/20 $234.82（SMA200 $234.9 に一致）。</p>
+            <p><strong>ルール適合：</strong>7日 +1.36%・30日 +0.12% でウォッチ内唯一の L2 適格（ただし FOMC 直前待機ルールが上位優先）。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Collapsible Leveraged ETF Thermometer (#env-lev-etf) -->
+      <details id="env-lev-etf" class="c-accordion">
+        <summary>レバレッジ温度計（QLD / TQQQ / SOXL）※検証口座対象外・観測専用</summary>
+        <div class="c-accordion-body">
+          <p>
+            <span class="c-tag c-tag--fact">[事実]</span>仮想資金30万円の検証口座は現物相当（レバレッジ不使用）のため売買対象外ですが、市場のリスク許容度と減価・強制清算の熱量を測る温度計として観測しています（2026-12-04 終値）。
+          </p>
+          <div class="c-lev-grid">
+            <div class="c-lev-item">
+              <div class="c-lev-head"><span>QLD（NDX 2倍）</span><span class="u-num">$72.42</span></div>
+              <div>前日 <strong class="u-neg">-5.27%</strong> ／ 7日 <span class="u-pos">+4.85%</span> ／ 30日 <strong class="u-neg">-16.04%</strong></div>
+              <div>ATH $101.62（2026-10-06）比 <strong class="u-neg">-28.73%</strong> ／ RSI 42.0 ／ 11/25安値 $62.50</div>
+            </div>
+            <div class="c-lev-item">
+              <div class="c-lev-head"><span>TQQQ（NDX 3倍）</span><span class="u-num">$49.39</span></div>
+              <div>前日 <strong class="u-neg">-7.97%</strong> ／ 7日 <span class="u-pos">+6.93%</span> ／ 30日 <strong class="u-neg">-25.64%</strong></div>
+              <div>ATH $88.09（2026-06-03）比 <strong class="u-neg">-43.93%</strong> ／ RSI 40.5 ／ 11/25安値 $39.59</div>
+            </div>
+            <div class="c-lev-item">
+              <div class="c-lev-head"><span>SOXL（半導体 3倍）</span><span class="u-num">$38.20</span></div>
+              <div>前日 <strong class="u-neg">-19.78%</strong> ／ 7日 <span class="u-pos">+17.18%</span> ／ 30日 <strong class="u-neg">-53.48%</strong> ／ 90日 <strong class="u-neg">-58.47%</strong></div>
+              <div>ATH $302.00（2026-06-22）比 <strong class="u-neg">-87.35%</strong> ／ RSI 38.0 ／ 11/25安値 $24.61</div>
+            </div>
+          </div>
+          <p class="u-mt-sm">
+            <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>SOXL の 1日 -19.78%・ATH比 -87.35% という極端な減価とボラティリティは、高金利＋AI採算警戒のストレスが半導体レバ勢に集中していることを示しており、現物検証口座がレバレッジを排している規律の合理性を裏づけています。
+          </p>
+        </div>
+      </details>
+
+      <!-- ==================== G4: Gold ==================== -->
+      <h3 class="c-group-heading">G4: 金（ゴールド：GLD ＋ 1540 非折りたたみサブブロック）</h3>
+
+      <!-- Card 9: GLD + Non-collapsible 1540 Sub-block -->
+      <article id="asset-gld" class="c-asset-card">
+        <div class="c-card-head">
+          <div class="c-card-title-group">
+            <h4>GLD（金ETF・USD）</h4>
+            <span class="c-card-ticker">GLD</span>
+          </div>
+          <div class="c-card-badges">
+            <span class="c-badge c-badge--bull">↗ 中立(強気寄)</span>
+            <span class="c-badge c-badge--rule-info">保有中(メイン)</span>
+          </div>
+        </div>
+        <div class="c-price-strip">
+          <div class="c-price-main">
+            <span class="c-price-now">$346.91</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-pos">+1.19%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+6.59%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-5.99%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-6.51%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-31.94%</span></div>
+          </div>
+        </div>
+        <div class="c-ind-bar">
+          <div class="c-rsi-row">
+            <strong>RSI14: 44.6</strong>
+            <span class="u-muted">（反発途上の中立圏）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 44.6%;"></span></div>
+          </div>
+          <div class="c-sma-row">
+            SMA25 <strong>$349.4</strong> ／ SMA75 <strong>$377.6</strong> ／ SMA200 <strong>$400.2</strong> — <strong>SMA25 目前（SMA75・200 は下回る）</strong>
+          </div>
+        </div>
+        <div class="c-zone-bar">
+          <div class="c-field-label"><span>値位置・ゾーン候補</span><span class="c-tag c-tag--warn">[近似]</span></div>
+          <ul class="c-zone-list">
+            <li class="c-zone-item c-zone-item--res"><span>上値レジスタンス候補</span><span class="u-num">SMA25 $349.4 ／ メインTP $363.39 ／ 10月高値ゾーン $373.60–385.17 ／ SMA75 $377.6</span></li>
+            <li class="c-zone-item c-zone-item--now"><span>現在値（11/25安値からの反発中）</span><span class="u-num">$346.91</span></li>
+            <li class="c-zone-item c-zone-item--sup"><span>下値サポート候補</span><span class="u-num">メインSL $332.54 ／ 11/25安値 $313.96</span></li>
+          </ul>
+        </div>
+        <div class="c-env-tag">
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+          <span class="c-badge c-badge--bull">下落後の自律反発〜底固め試行</span>
+          <span class="c-badge c-badge--neutral">ATH比 -31.94%</span>
+          <span class="u-muted">強気格上げ条件：30日騰落率プラス転換</span>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>投資家心理・需給の読み</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            スポット金は11月に月間 -6.4%（3か月連続の月間下落、Reuters）と長い調整を経ており、GLD も 2026年1月29日の ATH（$509.70）から -31.94% まで値幅を削って売り圧力を吐き出していました。そこへ 11/25 スイング安値 $313.96 を起点にした反発が重なり、12/4 は米株・レバ半導体が全面安のなかで +1.19%、7日 +6.59% とウォッチ内トップの上昇率を記録しています。
+          </p>
+          <p>
+            短期勢のショートカバーとリスク回避の買い戻しが合流して SMA25（$349.4）の目前まで迫っていますが、上位の SMA75（$377.6）・SMA200（$400.2）や 10月高値ゾーン（$373.60–385.17）は依然として頭上にあり、戻り売りが待ち構える領域です。まだ「全面上昇トレンド回帰」と決めつける段階ではなく、SMA25 突破の質を見極める局面にあります。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>心理が映す実体経済・マクロ</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <p>
+            通常であれば米10年債約4.96%や FOMC 利上げ織り込みは金利を生まない金にとって逆風ですが、それでも今週 GLD が逆行高した背景には、①10月コアPCE +3.3% による「インフレ再燃ヘッジ需要」、②暗号資産の強制清算と米ハイテク安に伴う「安全資産への逃避需要」という2つの力が実質金利の重荷を上回った構図が透けて見えます。
+          </p>
+          <p>
+            3か月連続下落でポジションが軽くなっていたからこそ、リスクオフ局面で真っ先に受け皿として機能した点は重要であり、FOMC 後に米実質金利の上昇が一服すれば一段の資金流入余地が生まれます。
+          </p>
+        </div>
+        <div class="c-card-block">
+          <div class="c-field-label"><span>今後の条件分岐（次の足が描けるか）</span><span class="c-tag c-tag--infer">[レンズ適用・推測]</span></div>
+          <div class="c-branch-list">
+            <div class="c-branch-item c-branch-item--up">
+              <strong>上振れ・回復条件：</strong>SMA25（$349.4）を日足実体で明確に上抜け、かつ 30日騰落率（現在 -5.99%）がプラス転換すれば L2 適格＋強気格上げ条件が揃う。メイン短期枠は利確 $363.39（期限 12/11）を視野に保有継続。
+            </div>
+            <div class="c-branch-item c-branch-item--down">
+              <strong>下振れ・警戒条件：</strong>FOMC でのタカ派サプライズによる実質金利急騰でメイン損切り水準 $332.54 を割り込めば機械的撤退し、11/25 安値 $313.96 の再試しを警戒。
+            </div>
+          </div>
+          <p class="c-branch-verdict">現時点判定：<strong>既存メイン保有（含み益 約+716円、期限 12/11）を規律管理しつつ、新規・格上げは FOMC 通過＋30日プラス転換待ち</strong>。</p>
+        </div>
+
+        <!-- Non-collapsible Sub-block: 1540 (must stay outside <details> for direct #asset-1540 jump) -->
+        <div id="asset-1540" class="c-subblock">
+          <div class="c-subblock-head">
+            <div>
+              <h5>1540（純金上場信託・JPY建て）</h5>
+              <span class="c-card-ticker">1540.T ／ GLD との円建て比較</span>
+            </div>
+            <div class="c-card-badges">
+              <span class="c-badge c-badge--info">◆ 中立</span>
+              <span class="c-badge c-badge--rule-muted">L2未達</span>
+            </div>
+          </div>
+
+          <div class="c-price-main">
+            <span class="c-price-now">¥17,485</span>
+            <span class="c-price-date">2026-12-04 終値</span>
+          </div>
+          <div class="c-returns-grid">
+            <div class="c-ret-cell"><span class="c-ret-label">前日比</span><span class="c-ret-val u-neg">-0.79%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">7日</span><span class="c-ret-val u-pos">+4.48%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">30日</span><span class="c-ret-val u-neg">-10.13%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">90日</span><span class="c-ret-val u-neg">-13.48%</span></div>
+            <div class="c-ret-cell"><span class="c-ret-label">ATH比</span><span class="c-ret-val u-neg">-34.23%</span></div>
+          </div>
+
+          <div class="c-rsi-row u-mt-sm">
+            <strong>RSI14: 35.2</strong>
+            <span class="u-muted">（GLD 44.6 より出遅れ）</span>
+            <div class="c-rsi-gauge" aria-hidden="true"><span class="c-rsi-dot" style="--rsi-pos: 35.2%;"></span></div>
+          </div>
+          <p class="c-sma-row u-mt-sm">
+            SMA200 <strong>¥20,928</strong> を大きく下回る ／ 11/20 スイング安値 <strong>¥16,685</strong> <span class="c-tag c-tag--warn">[近似]</span> ／ ATH ¥26,585（2026-01-29）比 -34.23%
+          </p>
+
+          <p>
+            <span class="c-tag c-tag--infer">[レンズ適用・推測]</span><strong>GLD との比較・心理とマクロ：</strong>ぱふぇっとモデルでは金の保有手段として為替ヘッジなし ETF（GLD / 1540）を前提としますが、足元ではドル円が 160.935 と円安傾向にあるにもかかわらず、1540 の 30日（-10.13%）・90日（-13.48%）・RSI（35.2）はいずれも GLD（30日 -5.99%・RSI 44.6）より出遅れています。東京市場の取引時間差（12/4 終値時点で同日 NY の GLD +1.19% を未反映）に加え、161円台での為替介入による急激な円高リスクを国内投資家が警戒し、買い戻しを控えめにしている心理を映しています。
+          </p>
+          <p>
+            <span class="c-tag c-tag--infer">[レンズ適用・推測]</span><strong>条件分岐：</strong>上は GLD の SMA25 突破に連動して 30日騰落率のマイナスを縮小できるか、下は 11/20 安値 ¥16,685 を維持できるかが分岐点。為替介入で円高が急進した場合、USD 建て金が堅調でも JPY 建て 1540 は上値を抑えられやすいため、FOMC と為替の反応を見極めてから判断します。
+          </p>
+        </div>
+
+        <details class="c-accordion">
+          <summary>詳細データ（GLD ATH日付・保有ポジション・関連予測）</summary>
+          <div class="c-accordion-body">
+            <p><strong>GLD ATH：</strong>$509.70（2026-01-29）→ 現在 -31.94%。スポット金は11月月間 -6.4%（3か月連続下落、Reuters）。</p>
+            <p><strong>フラクタル高安：</strong>11/25 安値 $313.96 ／ 10月高値ゾーン $373.60–385.17。</p>
+            <p><strong>関連保有・予測：</strong>メイン短期保有（TP $363.39 / SL $332.54 / 期限 12/11、含み益 約+716円、参照価格は入力外未記載）／ <a href="#s6-tracker">予測 P4（12月中に L2 未充足）</a> — 進行中（7日 +6.59% / 30日 -5.99%）。</p>
+          </div>
+        </details>
+      </article>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- S5: Integrated Conclusion — Matrix, Forecasts & Action Guidelines   -->
+    <!-- =================================================================== -->
+    <section id="s5-conclusion" class="c-section" aria-labelledby="h-s5">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S5｜第1〜3層統合</span>
+          <h2 id="h-s5">統合結論：未来予測と「今後どうすればいいか」</h2>
+        </div>
+      </div>
+
+      <!-- 5.1 2x2 Matrix -->
+      <article class="c-prose-card">
+        <h3>5.1 両レンズの交点と 2×2 マトリクス裁定</h3>
+        <p>
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>前半（分析レンズA＝マクロ・流動性・イベント）は 10月コアPCE +3.3%・米10年債約4.96%・12/8–9 FOMC 直前という環境から「慎重〜中立（新規待機優先）」を指しています。これを後半（分析レンズB＝値位置・環境・心理）のチャート評価と突き合わせ、統合フレームワーク §2.2 の 2×2 マトリクスで裁定すると、本日時点で「通常稼働（強気 × 強気）」に該当する資産はゼロとなり、全10資産が以下のとおり明確に振り分けられます。
+        </p>
+
+        <div class="c-matrix-grid">
+          <div class="c-matrix-cell c-matrix-cell--full">
+            <div class="c-matrix-axis">第1層：強気 × 第2層：強気</div>
+            <div class="c-matrix-title">① 通常稼働（標準ロット）</div>
+            <div class="c-matrix-assets">
+              <span class="c-badge c-badge--neutral">該当資産なし</span>
+            </div>
+            <p class="c-matrix-note">FOMC 直前・高金利継続下で第1層が慎重〜中立のため、標準ロットで新規攻めを行う対象は本日は存在しない。</p>
+          </div>
+
+          <div class="c-matrix-cell c-matrix-cell--wait">
+            <div class="c-matrix-axis">第1層：イベント警戒 × 第2層：相対強者／反発試行</div>
+            <div class="c-matrix-title">② 条件待ち・注目（現金待機）</div>
+            <div class="c-matrix-assets">
+              <span class="c-badge c-badge--bull">VIG（L2適格・最優先監視）</span>
+              <span class="c-badge c-badge--bull">GLD（保有中・30日待ち）</span>
+              <span class="c-badge c-badge--info">1540（為替警戒）</span>
+            </div>
+            <p class="c-matrix-note">VIG は第2層で最良かつ唯一の L2 適格だが、FOMC 前24時間待機ルールが上位優先。GLD は買い戻し優勢だが 30日 -5.99%・SMA25 目前のため、強気格上げは 30日プラス転換後。</p>
+          </div>
+
+          <div class="c-matrix-cell c-matrix-cell--skip">
+            <div class="c-matrix-axis">第1層：慎重〜中立 × 第2層：レンジ／200日線攻防</div>
+            <div class="c-matrix-title">③ 原則見送り・レンジ様子見</div>
+            <div class="c-matrix-assets">
+              <span class="c-badge c-badge--warn">日経平均（明日決済）</span>
+              <span class="c-badge c-badge--info">TOPIX(1306.T)</span>
+              <span class="c-badge c-badge--info">VOO</span>
+              <span class="c-badge c-badge--info">QQQ（G2保有中）</span>
+            </div>
+            <p class="c-matrix-note">新規エントリーは見送り、逆張りショート厳禁。既存保有（メイン日経の 12/7 時間切れ決済、Gate 2 の QQQ・日経残25%）の機械的管理のみに徹する。</p>
+          </div>
+
+          <div class="c-matrix-cell c-matrix-cell--def">
+            <div class="c-matrix-axis">第1層：慎重・弱気 × 第2層：弱気・構造崩壊</div>
+            <div class="c-matrix-title">④ 完全防御（両レンズ一致）</div>
+            <div class="c-matrix-assets">
+              <span class="c-badge c-badge--bear">BTC</span>
+              <span class="c-badge c-badge--bear">ETH</span>
+              <span class="c-badge c-badge--bear">XRP</span>
+            </div>
+            <p class="c-matrix-note">30日 -38.07%〜-42.22% でトレンドフィルタ抵触、週足崩壊・下値探索中。両レンズとも完全防御で一致しており、迷わず現金維持・見込み買い禁止。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.2 Forecasts by Timeframe -->
+      <article class="c-forecast-card">
+        <div class="c-forecast-head">
+          <h3>5.2 時間軸別の未来予測（定性確度＋条件分岐＋逆側リスク）</h3>
+          <span class="c-tag c-tag--infer">[レンズ適用・推測]</span>
+        </div>
+        <p class="u-muted" style="font-size: var(--fs-xs);">
+          ※市場観測値（金利先物織り込み等）以外の根拠なき数値確率は設定せず、定性確度と確定足ベースの分岐条件で記述します。
+        </p>
+
+        <div class="c-scenario-list u-mt-md">
+          <div class="c-scenario-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--info">短期｜今週 12/7〜12/11（FOMC 通過戦）</span>
+            </div>
+            <p>
+              <strong>主シナリオ［確度：中］（レンジ往来〜通過後の方向模索）：</strong>12/8–9 FOMC の 25bp 利上げ自体は金利先物で約97–99% 織り込み済みとの観測のため、発表前は VOO（200日線）・日経（60,000円）・ドル円（161円手前）のいずれも方向感を欠いた往来になりやすい。焦点は声明文と会見後の米長期金利とドル円の反応であり、通過後の 12/10 以降の日足実体確定で次の流れが見え始める想定。
+            </p>
+            <p class="u-mt-sm">
+              <strong>逆側リスク［確度：中］（ボラ急拡大の2経路）：</strong>①タカ派サプライズでドル円が 161円台を終値で突破し、当局の為替介入が発動した場合の急激な円高・日経平均急落（56,400–56,750 帯の再試し）、②BTC が $41K を日足実体で割り込み、強制清算が再連鎖して米国ハイテク・レバ領域へ再び波及する展開。
+            </p>
+          </div>
+
+          <div class="c-scenario-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--info">中期｜12月〜2027年初頭（1〜3か月）— 株式</span>
+            </div>
+            <p>
+              <strong>主シナリオ［確度：中］：</strong>高金利（10年債約4.96%圏）と AI 設備投資採算への警戒を時間軸で消化する「高値圏の横軸レンジ調整」が基本形。レンジを上抜ける場合も、ハイテク全面高より財務健全・増配株（VIG 型）が先行しやすい。
+            </p>
+            <p class="u-mt-sm">
+              <strong>逆側リスク［確度：中］：</strong>VOO が 11/20 安値 $631.24、日経平均が 56,400–56,750 ゾーンを週足実体で明確に割り込んだ場合は、横軸調整から 10%〜20% 超の本格的な値幅調整へ移行。
+            </p>
+          </div>
+
+          <div class="c-scenario-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--bear">中期｜12月〜2027年初頭（1〜3か月）— 暗号資産</span>
+            </div>
+            <p>
+              <strong>主シナリオ［確度：中］：</strong>BTC の RSI14 12.1・恐怖指数 11・クジラ約12.1万 BTC 積み増しという極端な売られすぎと需給分断は、中期的には大底形成・底固めの準備期間に入り得る条件を帯び始めている。ただし本格反発には下落失速・横軸の持ち合い・明確な「背」の形成が先行条件であり、日足実体での $46K〜$49K 奪還を待つ構え。
+            </p>
+            <p class="u-mt-sm">
+              <strong>逆側リスク［確度：中］：</strong>米長期金利のさらなる上昇や ETF 流出継続により $41K を実体割れした場合、バランス価格 $38K 方向への一段安（もう一段の総投げ）が発生するリスク。
+            </p>
+          </div>
+
+          <div class="c-scenario-item">
+            <div class="c-spillover-title">
+              <span class="c-badge c-badge--bull">中期｜12月〜2027年初頭（1〜3か月）— 金（ゴールド）</span>
+            </div>
+            <p>
+              <strong>主シナリオ［確度：中］：</strong>3か月連続の月間調整一巡と粘着インフレ（コアPCE +3.3%）・リスク回避需要により、11/25 安値 $313.96 を下値目安として底堅さが増しやすい。SMA25（$349.4）の実体上抜けと 30日プラス転換が次の上昇段への関門。
+            </p>
+            <p class="u-mt-sm">
+              <strong>逆側リスク［確度：低〜中］：</strong>実質金利の急上昇で再び $332.54 割れ → $313.96 方向へ押し戻される展開、および本格トレンド復帰を阻む SMA75（$377.6）〜10月高値ゾーン（$373.60–385.17）での強い戻り売り。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.3 Action Guidelines (within v1.2 & Gate 2 rules) -->
+      <article class="c-prose-card u-mt-md">
+        <h3>5.3 今後どうすればいいか（取引ルール v1.2 ＆ Gate 2 規律内の行動指針）</h3>
+        <p>
+          <span class="c-tag c-tag--rule">[ルール結論]</span>以下は実売買の推奨ではなく、仮想資金30万円・現物相当のペーパートレード検証（取引ルール v1.2 および統合フレームワーク v1.0・Gate 2 規律）の範囲内で遂行する行動指針です。
+        </p>
+
+        <div class="c-action-grid">
+          <div class="c-action-box c-action-box--do">
+            <h4>やること（確定タスク）</h4>
+            <ul class="c-action-list">
+              <li><strong>明日 12/7（月）夕方：</strong>メイン台帳の日経平均（短期、参照 60,070.75／12/4終値 59,944.73・含み損 約-126円）を、例外なくルール通り時間切れ決済し台帳へ記録する。</li>
+              <li><strong>既存保有3枠の機械的管理：</strong>メイン GLD（TP $363.39 / SL $332.54 / 期限 12/11）、Gate 2 QQQ（背 $625.52 / TP1 $676.49）、Gate 2 日経平均（TP1 75% 利確済・残25%保有継続）を、それぞれ設定済みの出口条件どおり監視・管理する。</li>
+              <li><strong>12/8（火）の予測答え合わせ：</strong>自前予測 P1（暗号資産3銘柄とも 30日騰落率 -20% 未回復）の期限到達を確認し、結果を予測台帳へ確定記録する。</li>
+            </ul>
+          </div>
+
+          <div class="c-action-box c-action-box--dont">
+            <h4>やらないこと（ルール上の禁止事項）</h4>
+            <ul class="c-action-list">
+              <li><strong>12/8–9 FOMC 前24時間以内の新規エントリー：</strong>VIG が L2 適格であっても、イベント前待機ルール（§2.4）を優先して新規買いを入れない。</li>
+              <li><strong>暗号資産3銘柄への大底当て・見込み指値：</strong>30日騰落率 -38.07%〜-42.22% はトレンドフィルタ（-20%以下買い停止）に深く抵触。RSI 12.1 等の値頃感だけで飛びつかない。</li>
+              <li><strong>逆張りショート・レバレッジ使用：</strong>検証口座は現物相当ロング／ノンポジション限定。SOXL や TQQQ 等のレバ ETF は観測専用に留める。</li>
+              <li><strong>地政学・単発ニュースを根拠にした売買判断：</strong>地政学的な不透明感はボラティリティ警戒材料として意識するのみとし、エントリー・見送り・損切り変更の直接根拠にしない。</li>
+            </ul>
+          </div>
+
+          <div class="c-action-box c-action-box--wait">
+            <h4>待つ条件（FOMC 通過後・12/10 以降に再点検）</h4>
+            <ul class="c-action-list">
+              <li><strong>VIG（最優先候補）：</strong>FOMC 通過後の日足実体確定で L2 条件（30日・7日プラス）を維持し、SMA25（$246.2）回復＋明確な「背」・RR 1:2 以上・シグナル一致度 2.0 以上が揃うかを確認。</li>
+              <li><strong>GLD（格上げ監視）：</strong>日足実体で SMA25（$349.4）を上抜け、かつ 30日騰落率がプラス転換した時点で中期見通しの「強気」格上げを検討。</li>
+              <li><strong>BTC（長期観察枠）：</strong>30日騰落率の -20% フィルタ解除に加え、下落失速・明確な「背」の形成・日足/週足実体での $46K〜$49K 奪還が揃うまで待機継続。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- S6: Verification Tracker (Predictions P1-P5 & Two Paper Accounts)   -->
+    <!-- =================================================================== -->
+    <section id="s6-tracker" class="c-section" aria-labelledby="h-s6">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S6｜答え合わせと現実確認</span>
+          <h2 id="h-s6">検証トラッカー（自前予測 ＆ 検証口座）</h2>
+        </div>
+      </div>
+
+      <!-- 6.1 Prediction Tracker -->
+      <h3>6.1 自前予測 P1〜P5 の答え合わせ（2026-12-01 記録分）</h3>
+      <p class="u-muted u-mt-sm" style="font-size: var(--fs-xs);">
+        <span class="c-tag c-tag--fact">[事実]</span>両投資家の見解を見る前に記録した自前予測の進捗です。外れた予測（P2）も隠さず記録し、次回の設計改善に活かします。
+      </p>
+
+      <div class="c-tracker-wrap u-mt-sm">
+        <table class="c-tracker-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">予測要旨</th>
+              <th scope="col">期限</th>
+              <th scope="col">現在地（2026-12-06）</th>
+              <th scope="col">判定 ＆ 学び</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">P1</th>
+              <td>暗号資産3銘柄はいずれも 12/8 時点で 30日騰落率が -20% を回復していない</td>
+              <td class="u-num">12/8</td>
+              <td>BTC -42.22% / ETH -38.07% / XRP -38.66%</td>
+              <td>
+                <span class="c-badge c-badge--info">⏳ 判定前（的中方向）</span>
+                <div class="u-mt-sm">3銘柄とも -20% から大きく離れており、12/8 確定待ち。</div>
+              </td>
+            </tr>
+            <tr class="c-tracker-miss">
+              <th scope="row">P2</th>
+              <td>日経平均は 12/5 終値でも 60,000円以上を維持する</td>
+              <td class="u-num">12/5</td>
+              <td>12/4 終値 <strong>59,944.73円</strong>（55円差で割れ）</td>
+              <td>
+                <span class="c-badge c-badge--bear">✕ 外れ</span>
+                <span class="c-tag c-tag--warn">[補足判断]</span>
+                <div class="u-mt-sm">12/5 は土曜休場のため直前営業日 12/4 終値を判定値適用。学び：SMA25 攻防・週末前の終値ピンポイント判定は 1日 -2.70% の振れ幅に弱い。</div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">P3</th>
+              <td>Gate 2 の QQQ は背 $625.52 に触れる前に TP1 $676.49 へ到達する</td>
+              <td class="u-num">12/31</td>
+              <td>現在 $654.41（背・TP1 ともに未達）</td>
+              <td>
+                <span class="c-badge c-badge--neutral">→ 進行中</span>
+                <div class="u-mt-sm">FOMC 通過後の方向性が試金石。</div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">P4</th>
+              <td>GLD は 12月中に L2 条件（30日・7日ともプラス）を満たさない</td>
+              <td class="u-num">12/31</td>
+              <td>現在 7日 +6.59% / 30日 -5.99%</td>
+              <td>
+                <span class="c-badge c-badge--neutral">→ 進行中</span>
+                <div class="u-mt-sm">7日は満たしたが 30日が未達。今後の反発継続で覆る可能性を注視。</div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">P5</th>
+              <td>ドル円は 12月中に 161円台で終値を付けない</td>
+              <td class="u-num">12/31</td>
+              <td>12/4 終値 160.935（今週高値 161.46）</td>
+              <td>
+                <span class="c-badge c-badge--neutral">→ 進行中</span>
+                <div class="u-mt-sm">高値では 161円台を付けたが終値未達。FOMC 直後の攻防が焦点。</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6.2 Paper Verification Accounts -->
+      <h3 class="u-mt-md">6.2 検証口座ステータス（2026-12-05 16:32 時点）</h3>
+      <p class="u-muted u-mt-sm" style="font-size: var(--fs-xs);">
+        <span class="c-tag c-tag--fact">[事実]</span>両口座とも仮想元資金 30万円・現物相当のペーパートレード（Read-only 表示）。キルスイッチ（KS）は評価額 270,000円（-10%）到達で新規買い停止・ルール見直し。
+      </p>
+
+      <div class="c-account-grid">
+        <!-- Account 1: Main v1.2 -->
+        <div class="c-account-card">
+          <div class="c-account-head">
+            <h4>メイン台帳（取引ルール v1.2）</h4>
+            <span class="c-badge c-badge--bull">KS未発動</span>
+          </div>
+
+          <div class="c-account-metrics">
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">評価額</div>
+              <div class="c-acc-stat-val">約300,590円</div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">現金残高</div>
+              <div class="c-acc-stat-val">180,000円</div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">確定取引数</div>
+              <div class="c-acc-stat-val">0件</div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">保有枠数</div>
+              <div class="c-acc-stat-val">2 / 3枠</div>
+            </div>
+          </div>
+
+          <div class="c-ks-box">
+            <div class="c-ks-head">
+              <strong>KS余裕バー（KS: 270,000円）</strong>
+              <span class="u-pos">正常域</span>
+            </div>
+            <div class="c-ks-bar" aria-hidden="true">
+              <div class="c-ks-fill" style="--ks-pos: 67.65%;"></div>
+              <div class="c-ks-line"></div>
+              <div class="c-ks-marker" style="--ks-pos: 67.65%;"></div>
+            </div>
+            <div class="c-ks-scale">
+              <span>26万円</span>
+              <span class="u-neg">KS 27万円</span>
+              <span>32万円</span>
+            </div>
+          </div>
+
+          <div class="c-pos-list">
+            <div class="c-pos-item c-pos-item--deadline">
+              <div class="c-pos-head">
+                <span>日経平均（短期）</span>
+                <span class="c-badge c-badge--warn">⚠ 明日 12/7 夕方 時間切れ</span>
+              </div>
+              <div>参照価格 60,070.75 ／ 12/4終値 59,944.73 ／ 含み損 <strong class="u-neg">約-126円</strong></div>
+              <div>利確 63,674 ／ 損切り 58,269 ／ <strong>明日 12/7 が時間切れ決済日</strong></div>
+            </div>
+
+            <div class="c-pos-item">
+              <div class="c-pos-head">
+                <span>GLD（短期）</span>
+                <span class="c-badge c-badge--bull">含み益 約+716円</span>
+              </div>
+              <div>12/4終値 $346.91（参照価格：入力外未記載）</div>
+              <div>利確 $363.39 ／ 損切り $332.54 ／ 時間切れ 2026-12-11</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account 2: Gate 2 Model C -->
+        <div class="c-account-card">
+          <div class="c-account-head">
+            <h4>Gate 2（Model C 並走・独立30万円）</h4>
+            <span class="c-badge c-badge--bull">KS未発動</span>
+          </div>
+
+          <div class="c-account-metrics">
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">評価額</div>
+              <div class="c-acc-stat-val">300,889円</div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">現金残高</div>
+              <div class="c-acc-stat-val">257,229円</div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">確定取引数</div>
+              <div class="c-acc-stat-val">0 / 20件<sup>*</sup></div>
+            </div>
+            <div class="c-acc-stat">
+              <div class="c-acc-stat-label">最大DD / 逸脱</div>
+              <div class="c-acc-stat-val">0.36% / 0件</div>
+            </div>
+          </div>
+
+          <div class="c-ks-box">
+            <div class="c-ks-head">
+              <strong>KS余裕バー（経過5日・KS: 270,000円）</strong>
+              <span class="u-pos">正常域</span>
+            </div>
+            <div class="c-ks-bar" aria-hidden="true">
+              <div class="c-ks-fill" style="--ks-pos: 68.15%;"></div>
+              <div class="c-ks-line"></div>
+              <div class="c-ks-marker" style="--ks-pos: 68.15%;"></div>
+            </div>
+            <div class="c-ks-scale">
+              <span>26万円</span>
+              <span class="u-neg">KS 27万円</span>
+              <span>32万円</span>
+            </div>
+          </div>
+
+          <div class="c-pos-list">
+            <div class="c-pos-item">
+              <div class="c-pos-head">
+                <span>QQQ（レンジ・一致度 2.0）</span>
+                <span class="c-badge c-badge--info">保有中</span>
+              </div>
+              <div>2026-11-30 約定 @ $655.79 ／ 12/4終値 $654.41</div>
+              <div>背（損切り水準）$625.52 ／ TP1 $676.49（未到達）</div>
+            </div>
+
+            <div class="c-pos-item">
+              <div class="c-pos-head">
+                <span>日経平均（TP1 75% 利確済）</span>
+                <span class="c-badge c-badge--bull">実現益 +976円</span>
+              </div>
+              <div>2026-12-04 に TP1 発動（独立検証済・ルール適合）。残り25%を保有継続中。</div>
+              <div class="u-muted">*部分利確中は全決済完了まで確定取引数（0/20件）に未計上。通過環境：崩壊／レンジ。XRP 個別DD監視 0.00%（取引なし）。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-back-top"><a href="#top">↑ トップへ</a></div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- S7: Footer — Sources, Proxies, Unconfirmed, Disclaimer & Glossary   -->
+  <!-- =================================================================== -->
+  <footer id="s7-footer" class="c-footer" aria-labelledby="h-s7">
+    <div class="l-container">
+      <div class="c-section-head">
+        <div>
+          <span class="c-section-eyebrow">S7｜再現性・情報境界・免責</span>
+          <h2 id="h-s7">出典・代替・未確認・免責</h2>
+        </div>
+      </div>
+
+      <dl class="c-footer-meta">
+        <dt>1. 取得日時・市場別基準日</dt>
+        <dd>
+          データ取得日時：2026-12-06 14:14 JST。出典：Yahoo Finance 日足 OHLC（米国・欧州市場は 2026-12-04 終値、東京市場は 2026-12-04 終値、暗号資産は 2026-12-06 時点）、GMOコイン公開 API ticker（2026-12-06 14:14 JST）、goal-3 運行記録・公開報道要約（12/1〜12/6 朝）、検証口座スナップショット（2026-12-05 16:32 時点）。
+        </dd>
+
+        <dt>2. 代替データ・近似データ一覧</dt>
+        <dd>
+          ① <strong>TOPIX 代替</strong>：指数本体の当日終値が未取得のため、連動 ETF（<code>1306.T</code>、2026-12-04 終値 411.2）で代替表示（参考：12/1 終値ベース TOPIX 3,905.01）。<br>
+          ② <strong>スイング高安の機械近似</strong>：S4 記載のスイング高値・安値は日足終値・右側3本確定ラグ（先読みなし・直近180日）のフラクタル機械抽出によるメリー式ゾーンの近似であり、本人の裁量ラインそのものではない。<br>
+          ③ <strong>FOMC 織り込み値</strong>：12/8–9 FOMC での 25bp 利上げ織り込み（約97–99%）は 12/5 時点の金利先物ベース観測値であり確報ではない。
+        </dd>
+
+        <dt>3. 未確認・本レポート対象外項目（推測補完なし）</dt>
+        <dd>
+          FRB リバレポ残高・「別の貯金箱」・M2 の最新実数／TOPIX（1306.T）の RSI14・SMA・ATH比・スイング高安／ETH・XRP・1306.T の前日比／VOO・QQQ 本体の ATH 比および週足8週推移／メイン台帳 GLD のエントリー参照価格／ぱふぇっと氏の神託システム出力・有料 note 内部・X（@utbuffett）／メリー氏の有料サロン「MERY&amp;Co.」・X（@merry__PT）。
+        </dd>
+
+        <dt>4. 参照正本バージョン・SSOT 境界</dt>
+        <dd>
+          本レポートは既存台帳に対する Read-only 表示層です。参照正本：<code>reference-pafetto-model.md</code>（v2）／<code>reference-merry-model.md</code>（v1）／<code>combined-framework.md</code>（v1.0）／取引ルール v1.2／設計書 <code>report-design.md</code>（v1.1）／入力パック <code>report-input-data.md</code>・<code>report-input-state.md</code>（2026-12-06）。
+        </dd>
+
+        <dt>5. 免責事項（非投資助言・個人検証記録）</dt>
+        <dd>
+          本レポートは個人の投資理論学習およびルール検証のためのペーパートレード記録（仮想資金30万円・現物相当・実発注なし）であり、特定の金融商品の売買を推奨・助言するものではありません。登場する2つの分析レンズ（ぱふぇっとモデル・メリーモデル）は公開情報および学習抽出から再構成した思考の型を本日データへ当てはめたものであり、両氏本人の当日見解・発言を示すものではありません。投資判断を行う際は、必ずご自身の責任において一次情報をご確認ください。
+        </dd>
+      </dl>
+
+      <details class="c-accordion u-mt-md">
+        <summary>用語・略語ミニ辞典（本文中の指標・ルール用語）</summary>
+        <div class="c-accordion-body">
+          <dl class="c-glossary">
+            <dt>ATH（All-Time High）</dt>
+            <dd>史上最高値。現在価格が最高値から何%下に位置するか（ATH比）で調整の深さを測る。</dd>
+
+            <dt>SMA（単純移動平均線）</dt>
+            <dd>一定期間（25日・75日・200日）の終値平均。価格が SMA の上か下かで中長期トレンドの勢いを把握する。</dd>
+
+            <dt>RSI14（14日相対力指数）</dt>
+            <dd>直近14日の値上がり・値下がり幅から過熱感を 0〜100 で示す指標。30以下が売られすぎ圏、70以上が過熱圏の目安。</dd>
+
+            <dt>DD（ドローダウン）／ KS（キルスイッチ）</dt>
+            <dd>DD はピークからの下落率。KS は検証口座の評価額が 270,000円（-10%）に達した時点で新規買いを全面停止しルールを見直す安全装置。</dd>
+
+            <dt>RR（リスクリワード比）</dt>
+            <dd>想定損失（損切り幅）に対する想定利益（上値余地）の比率。統合フレームワークでは 1:2 以上を適格目安とする。</dd>
+
+            <dt>背（せ）／ TP1（第1目標）</dt>
+            <dd>「背」はメリー式におけるチャート根拠の明確な損切り水準（直近ピンバー安値やサポート下限など）。Gate 2 では TP1 到達時に 75% を段階利確し残25%を保有継続する。</dd>
+
+            <dt>トレンドフィルタ ＆ L2 条件</dt>
+            <dd>トレンドフィルタは 30日騰落率が -20% 以下の資産への買いシグナルを停止する規約。L2（長期買い候補）条件は 30日・7日騰落率の双方がプラスの資産のみを候補化する基準。</dd>
+
+            <dt>PCE（米個人消費支出価格指数）／ 0DTE</dt>
+            <dd>PCE は FRB が金融政策で重視するインフレ指標。0DTE は満期当日オプションを指し、その流行により VIX の従来型感応度が低下しているとの留保（ぱふぇっとモデル v2）を付す。</dd>
+
+            <dt>CVDD ／ 実現価格 ／ バランス価格</dt>
+            <dd>Glassnode 系オンチェーン分析で使われる BTC 市場参加者の平均取得原価・長期底値目安の節目群。</dd>
+
+            <dt>メインシナリオ③ ／ 別の貯金箱 ／ 神託システム</dt>
+            <dd>ぱふぇっとモデルの固有概念。メインシナリオ③は「高金利継続→経済破壊前の金融緩和→インフレ第二波」の年単位物語。「別の貯金箱」は FRB リバレポ以外の流動性供給タンクの比喩。神託システムは同氏独自の非公開予測システム群であり、本検証では模倣・推測の対象外とする。</dd>
+          </dl>
+        </div>
+      </details>
+
+      <div class="c-back-top"><a href="#top">↑ ページ最上部へ戻る</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
