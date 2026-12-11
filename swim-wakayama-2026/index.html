@@ -11,43 +11,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #edf1f4;
+        --bg: #edf2f7;
         --card: #ffffff;
-        --ink: #22303c;
-        --ink-soft: #5a6b78;
-        --line: #dde5ea;
-        --head-bg: #eef3f6;
-        --hero-a: #16222e;
-        --hero-b: #2b4359;
-        --red: #d8113c;
-        --red-dark: #b30d31;
-        --red-ink: #c40f36;
-        --girl-bg: #fde7ee;
-        --girl-ink: #c21847;
-        --boy-bg: #e3f0fa;
-        --boy-ink: #1d6fb8;
-        --mark: #fff3a6;
-        --empty: #a7b4bd;
-        --shadow: 0 2px 10px rgba(22, 42, 58, .08);
+        --ink: #1e293b;
+        --ink-soft: #64748b;
+        --line: #e2e8f0;
+        --head-bg: #f1f5f9;
+        --head-ink: #334155;
+        --hero-a: #0f2340;
+        --hero-b: #162e5a;
+        --red: #e11d48;
+        --red-b: #ed1c2e;
+        --red-ink: #e11d48;
+        --summary-border: #fbcfe8;
+        --count-bg: #fce7f3;
+        --count-ink: #be123c;
+        --meet-bg: #fffbeb;
+        --meet-ink: #92400e;
+        --meet-border: #f59e0b;
+        --girl-bg: #fce7f3;
+        --girl-ink: #be185d;
+        --girl-border: #f9a8d4;
+        --boy-bg: #e0f2fe;
+        --boy-ink: #0369a1;
+        --boy-border: #7dd3fc;
+        --mark: #fde047;
+        --notes-bg: #fffbeb;
+        --notes-border: #fde68a;
+        --notes-head: #0f172a;
+        --empty: #94a3b8;
+        --shadow: 0 4px 18px rgba(15, 35, 64, .07);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0e141a;
-          --card: #18222c;
-          --ink: #e6edf2;
-          --ink-soft: #9db0bf;
+          --bg: #0c1421;
+          --card: #16222f;
+          --ink: #e8eef4;
+          --ink-soft: #94a7b8;
           --line: #2a3947;
-          --head-bg: #1f2d3a;
-          --hero-a: #101a24;
-          --hero-b: #22384e;
-          --red-ink: #ff7d9c;
+          --head-bg: #1e2c3d;
+          --head-ink: #c6d3de;
+          --red-ink: #fb7185;
+          --summary-border: #5b2740;
+          --count-bg: #47202f;
+          --count-ink: #fda4af;
+          --meet-bg: #3a2e10;
+          --meet-ink: #fcd9a0;
+          --meet-border: #92600f;
           --girl-bg: #47202f;
-          --girl-ink: #ff9db8;
-          --boy-bg: #17334d;
-          --boy-ink: #8ec7f5;
-          --mark: #6b5d13;
+          --girl-ink: #f9a8d4;
+          --girl-border: #7a3350;
+          --boy-bg: #14334a;
+          --boy-ink: #7dd3fc;
+          --boy-border: #2c5a7a;
+          --mark: #7a6a12;
+          --notes-bg: #2e2812;
+          --notes-border: #6b5b1e;
+          --notes-head: #e8eef4;
           --empty: #5f7282;
-          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+          --shadow: 0 4px 18px rgba(0, 0, 0, .35);
         }
       }
       * { box-sizing: border-box; }
@@ -57,75 +79,214 @@
         background: var(--bg);
         color: var(--ink);
         font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", sans-serif;
+        font-size: 16px;
         line-height: 1.6;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 14px 40px; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 24px 16px 44px; }
 
       /* ---------- Hero / overview card ---------- */
       .hero {
         background: linear-gradient(120deg, var(--hero-a), var(--hero-b));
         color: #fff;
-        border-radius: 14px;
-        padding: 22px 24px 20px;
+        border-radius: 18px;
+        padding: 24px 26px 22px;
         box-shadow: var(--shadow);
       }
       .hero .dates {
         display: inline-block;
-        background: rgba(255, 255, 255, .16);
+        background: rgba(30, 41, 59, .55);
+        border: 1px solid rgba(255, 255, 255, .18);
         border-radius: 999px;
-        padding: 2px 12px;
-        font-size: 12.5px;
+        padding: 2px 13px;
+        font-size: 13.5px;
         font-weight: 700;
         letter-spacing: .04em;
       }
       .hero h1 {
-        margin: 10px 0 2px;
-        font-size: clamp(24px, 5.4vw, 34px);
+        margin: 12px 0 2px;
+        font-size: clamp(26px, 6vw, 29px);
         font-weight: 900;
         letter-spacing: .02em;
         line-height: 1.3;
       }
-      .hero .sub { margin: 0 0 14px; font-size: 14px; color: rgba(255,255,255,.75); font-weight: 500; }
+      .hero .sub { margin: 0 0 16px; font-size: 15px; color: rgba(255,255,255,.78); font-weight: 500; }
       .hero-days { display: grid; gap: 10px; }
       .hero-day {
-        background: rgba(255, 255, 255, .08);
-        border: 1px solid rgba(255, 255, 255, .14);
-        border-radius: 10px;
-        padding: 10px 14px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .13);
+        border-radius: 14px;
+        padding: 11px 16px;
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
         gap: 4px 18px;
       }
-      .hero-day .d-label { font-weight: 900; font-size: 15px; margin-right: 2px; }
+      .hero-day .d-label { font-weight: 900; font-size: 17px; margin-right: 2px; }
       .hero-day .d-age {
-        font-size: 12px; font-weight: 700;
+        font-size: 12.5px; font-weight: 700;
         background: rgba(255,255,255,.16);
         border-radius: 999px; padding: 1px 9px;
       }
-      .hero-day .d-item { font-size: 14px; color: rgba(255,255,255,.88); }
-      .hero-day .d-item b { color: #fff; font-size: 15.5px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+      .hero-day .d-item { font-size: 16px; font-weight: 500; color: rgba(255,255,255,.88); }
+      .hero-day .d-item b { color: #fff; font-weight: 700; font-size: 17px; margin-left: 4px; font-variant-numeric: tabular-nums; }
 
-      /* ---------- Schedule table ---------- */
+      /* ---------- Day tabs ---------- */
+      .day-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+        padding: 10px 0;
+        background: var(--bg);
+      }
+      .tab-btn {
+        flex: 1;
+        appearance: none;
+        font: inherit;
+        cursor: pointer;
+        background: var(--card);
+        color: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 8px 9px;
+        font-weight: 900;
+        font-size: 19px;
+        line-height: 1.35;
+        box-shadow: var(--shadow);
+      }
+      .tab-btn .t-sub {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+      .tab-btn .today-badge {
+        display: inline-block;
+        vertical-align: 2px;
+        margin-left: 6px;
+        background: var(--red);
+        color: #fff;
+        border-radius: 999px;
+        padding: 0 8px;
+        font-size: 11.5px;
+        font-weight: 900;
+        line-height: 1.7;
+      }
+      .tab-btn.active {
+        background: linear-gradient(120deg, var(--red), var(--red-b));
+        border-color: transparent;
+        color: #fff;
+      }
+      .tab-btn.active .t-sub { color: rgba(255, 255, 255, .82); }
+      .tab-btn.active .today-badge { background: #fff; color: var(--red-ink); }
+      [hidden] { display: none !important; }
+
+      /* ---------- Day summary card ---------- */
+      .summary {
+        background: var(--card);
+        border: 1.5px solid var(--summary-border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+      .summary-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .summary-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--red-ink);
+        line-height: 1.4;
+      }
+      .count-badge {
+        flex: none;
+        background: var(--count-bg);
+        color: var(--count-ink);
+        border-radius: 999px;
+        padding: 3px 13px;
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .meet-box {
+        background: var(--meet-bg);
+        border: 1.5px solid var(--meet-border);
+        border-radius: 12px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--meet-ink);
+      }
+      .meet-label { font-size: 14.5px; font-weight: 700; line-height: 1.45; }
+      .meet-sub { display: block; font-size: 13px; font-weight: 500; margin-top: 2px; }
+      .meet-time {
+        font-size: 29px;
+        font-weight: 900;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .summary-athletes { margin-top: 14px; display: grid; gap: 8px; }
+      .summary-athlete {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .summary-events { margin-left: auto; font-size: 15px; text-align: right; }
+      .summary-events .sep { color: var(--ink-soft); margin: 0 3px; }
+      .summary-events .none { color: var(--empty); font-size: 13.5px; }
+
+      /* ---------- Day band + schedule table ---------- */
       .table-card {
         background: var(--card);
-        border-radius: 0 0 10px 10px;
+        border-radius: 18px;
         box-shadow: var(--shadow);
         overflow: hidden;
       }
-      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .day-band {
+        background: linear-gradient(120deg, var(--red), var(--red-b));
+        color: #fff;
+        padding: 13px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .day-band .band-title { font-size: 22px; font-weight: 900; line-height: 1.35; }
+      .day-band .band-end {
+        flex: none;
+        background: rgba(255, 255, 255, .22);
+        border-radius: 999px;
+        padding: 2px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 16px; }
       thead th {
         background: var(--head-bg);
-        color: var(--ink-soft);
-        font-size: 12.5px;
+        color: var(--head-ink);
+        font-size: 14px;
         font-weight: 700;
         text-align: left;
-        padding: 9px 10px;
+        padding: 10px;
         white-space: nowrap;
       }
       tbody td {
-        padding: 10px;
+        padding: 11px 10px;
         border-top: 1px solid var(--line);
         vertical-align: middle;
       }
@@ -143,129 +304,59 @@
       thead th.heat { text-align: center; }
       td.wup, th.wup { white-space: nowrap; font-variant-numeric: tabular-nums; }
       td.time, th.time { white-space: nowrap; }
-      td.time { font-weight: 900; color: var(--red-ink); font-size: 15.5px; font-variant-numeric: tabular-nums; }
+      td.time { font-weight: 900; color: var(--red-ink); font-size: 17px; font-variant-numeric: tabular-nums; }
       td .dash { color: var(--empty); }
       .pill {
         display: inline-block;
         border-radius: 999px;
-        padding: 2px 11px;
-        font-size: 13.5px;
+        border: 1.5px solid transparent;
+        padding: 2px 12px;
+        font-size: 14px;
         font-weight: 700;
         line-height: 1.5;
         white-space: nowrap;
       }
-      .pill-f { background: var(--girl-bg); color: var(--girl-ink); }
-      .pill-m { background: var(--boy-bg); color: var(--boy-ink); }
+      .pill-f { background: var(--girl-bg); color: var(--girl-ink); border-color: var(--girl-border); }
+      .pill-m { background: var(--boy-bg); color: var(--boy-ink); border-color: var(--boy-border); }
       .lbl { display: none; }
-
-      /* ---------- Day tabs ---------- */
-      .day-tabs {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        display: flex;
-        gap: 8px;
-        margin-top: 20px;
-        padding: 10px 0;
-        background: var(--bg);
-      }
-      .tab-btn {
-        flex: 1;
-        appearance: none;
-        font: inherit;
-        cursor: pointer;
-        background: var(--card);
-        color: var(--ink);
-        border: 2px solid var(--line);
-        border-radius: 12px;
-        padding: 9px 8px 8px;
-        font-weight: 900;
-        font-size: 15.5px;
-        line-height: 1.35;
-        box-shadow: var(--shadow);
-      }
-      .tab-btn .t-sub {
-        display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink-soft);
-      }
-      .tab-btn .today-badge {
-        display: inline-block;
-        vertical-align: 2px;
-        margin-left: 6px;
-        background: var(--red);
-        color: #fff;
-        border-radius: 999px;
-        padding: 0 8px;
-        font-size: 11px;
-        font-weight: 900;
-        line-height: 1.7;
-      }
-      .tab-btn.active {
-        background: linear-gradient(120deg, var(--red), var(--red-dark));
-        border-color: transparent;
-        color: #fff;
-      }
-      .tab-btn.active .t-sub { color: rgba(255, 255, 255, .8); }
-      .tab-btn.active .today-badge { background: #fff; color: var(--red-ink); }
-      [hidden] { display: none !important; }
-
-      /* ---------- Section titles ---------- */
-      .sec-title {
-        margin: 22px 0 12px;
-        font-size: 18px;
-        font-weight: 900;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-      }
-      .sec-title::before {
-        content: "";
-        width: 5px; height: 20px;
-        border-radius: 3px;
-        background: var(--red);
-        flex: none;
-      }
-      /* ---------- Personal schedule ---------- */
-      .personal .table-card { border-radius: 10px; }
-      td.who, th.who { white-space: nowrap; }
 
       /* ---------- Notes ---------- */
       .notes {
-        margin-top: 28px;
-        background: var(--card);
-        border-radius: 12px;
+        margin-top: 30px;
+        background: var(--notes-bg);
+        border: 1.5px solid var(--notes-border);
+        border-radius: 18px;
         box-shadow: var(--shadow);
-        padding: 20px 22px 14px;
+        padding: 22px 24px 16px;
       }
       .notes h2 {
         margin: 0 0 12px;
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 900;
+        color: var(--notes-head);
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 10px;
       }
       .notes h2::before {
         content: "";
-        width: 5px; height: 20px;
+        width: 6px; height: 24px;
         border-radius: 3px;
-        background: var(--ink);
+        background: var(--notes-head);
         flex: none;
       }
       .notes ul { list-style: none; margin: 0; padding: 0; }
       .notes li {
         position: relative;
-        padding: 7px 0 7px 16px;
-        border-top: 1px solid var(--line);
-        font-size: 14.5px;
+        padding: 8px 0 8px 16px;
+        border-top: 1px solid var(--notes-border);
+        font-size: 15.5px;
       }
       .notes li:first-child { border-top: none; }
       .notes li::before {
         content: "";
         position: absolute;
-        left: 2px; top: 17px;
+        left: 2px; top: 19px;
         width: 5px; height: 5px;
         border-radius: 50%;
         background: var(--ink-soft);
@@ -274,8 +365,13 @@
 
       /* ---------- Mobile: rows become cards ---------- */
       @media (max-width: 680px) {
-        .wrap { padding: 14px 10px 34px; }
-        .hero { padding: 18px 16px 16px; }
+        .wrap { padding: 16px 12px 38px; }
+        .hero { padding: 20px 18px 18px; }
+        .summary { padding: 16px; }
+        .summary-title { font-size: 19px; }
+        .meet-time { font-size: 27px; }
+        .day-band { border-radius: 14px; padding: 12px 16px; margin-bottom: 2px; }
+        .day-band .band-title { font-size: 20px; }
         .table-card { background: transparent; box-shadow: none; overflow: visible; }
         table, tbody { display: block; }
         thead { display: none; }
@@ -285,28 +381,29 @@
           align-items: center;
           gap: 4px 10px;
           background: var(--card);
-          border-radius: 10px;
+          border-radius: 14px;
           box-shadow: var(--shadow);
           margin-top: 10px;
-          padding: 12px 14px;
+          padding: 13px 15px;
         }
         tbody td { border-top: none; padding: 0; }
-        td.no { font-size: 13px; color: var(--ink-soft); }
+        td.no { font-size: 13.5px; color: var(--ink-soft); }
         td.no::before { content: "No."; margin-right: 2px; font-weight: 500; }
-        td.event { order: 3; font-size: 16px; }
-        td.time { order: 4; margin-left: auto; font-size: 18px; }
+        td.event { order: 3; font-size: 17px; }
+        td.time { order: 4; margin-left: auto; font-size: 19px; }
         td.meet { order: 5; }
         td.heat { order: 6; text-align: left; }
         td.wup { order: 7; }
         td.who { order: 1; }
         .lbl {
           display: inline;
-          font-size: 11.5px;
+          font-size: 12px;
           font-weight: 700;
           color: var(--ink-soft);
           margin-right: 5px;
         }
-        td.meet, td.heat, td.wup { font-size: 13.5px; }
+        td.meet, td.heat, td.wup { font-size: 14px; }
+        .notes { padding: 18px 18px 12px; }
       }
     </style>
   </head>
@@ -335,7 +432,6 @@
       <nav class="day-tabs" id="dayTabs" aria-label="日程の切り替え"></nav>
 
       <section class="personal">
-        <h2 class="sec-title">2人の出場スケジュール</h2>
         <div id="personalDays"></div>
       </section>
 
@@ -354,8 +450,10 @@
     <script>
       // 日程タブ用のメタデータ
       var DAYS = [
-        { tabLabel: "1日目 12/12(土)", tabSub: "13歳以上", date: "2026-12-12" },
-        { tabLabel: "2日目 12/13(日)", tabSub: "12歳以下", date: "2026-12-13" }
+        { tabLabel: "1日目 12/12(土)", tabSub: "13歳以上", date: "2026-12-12",
+          summaryTitle: "1日目：12/12(土) サマリー", bandTitle: "1日目：12月12日(土)", end: "18:00" },
+        { tabLabel: "2日目 12/13(日)", tabSub: "12歳以下", date: "2026-12-13",
+          summaryTitle: "2日目：12/13(日) サマリー", bandTitle: "2日目：12月13日(日)", end: "17:10" }
       ];
 
       // 佳奈・悠真の出場種目のみ（プログラムでフルネーム確認済みのもの。同名の別人は含まない）
@@ -380,7 +478,56 @@
       }
 
       function renderPersonal(rows, idx) {
-        var html = '<div class="day" data-day="' + idx + '"><div class="table-card"><table>' +
+        var d = DAYS[idx];
+
+        // その日の最初の集合（時刻順に並んだ行のうち、集合が入っている最初の行）
+        var firstMeet = null;
+        rows.forEach(function (r) { if (!firstMeet && r[6]) firstMeet = r; });
+
+        // 選手ごとの種目一覧
+        var athletes = [];
+        var byName = {};
+        rows.forEach(function (r) {
+          if (!byName[r[1]]) {
+            byName[r[1]] = { name: r[1], female: r[2] === "F", events: [] };
+            athletes.push(byName[r[1]]);
+          }
+          byName[r[1]].events.push(r[3]);
+        });
+
+        var html = '<div class="day" data-day="' + idx + '">';
+
+        // ----- サマリーカード -----
+        html += '<div class="summary">' +
+          '<div class="summary-head">' +
+            '<h3 class="summary-title">' + esc(d.summaryTitle) + '</h3>' +
+            '<span class="count-badge">合計 ' + rows.length + '種目</span>' +
+          '</div>';
+        if (firstMeet) {
+          html += '<div class="meet-box">' +
+            '<div class="meet-label">初回集合時間' +
+              '<span class="meet-sub">' + esc(firstMeet[1]) + ' ・ ' + esc(firstMeet[3]) + '（No.' + firstMeet[0] + '）</span>' +
+            '</div>' +
+            '<div class="meet-time">' + esc(firstMeet[6]) + '</div>' +
+          '</div>';
+        }
+        html += '<div class="summary-athletes">';
+        athletes.forEach(function (a) {
+          var evs = a.events.map(function (e) {
+            return '<span class="event-name">' + esc(e) + '</span>';
+          }).join('<span class="sep">・</span>');
+          html += '<div class="summary-athlete">' +
+            '<span class="pill ' + (a.female ? "pill-f" : "pill-m") + '">' + esc(a.name) + '</span>' +
+            '<span class="summary-events">' + evs + '</span>' +
+          '</div>';
+        });
+        html += '</div></div>';
+
+        // ----- 赤帯＋スケジュール表 -----
+        html += '<div class="table-card">' +
+          '<div class="day-band"><span class="band-title">' + esc(d.bandTitle) + '</span>' +
+          '<span class="band-end">終了予定 ' + esc(d.end) + '</span></div>' +
+          '<table>' +
           '<thead><tr>' +
           '<th class="no">No</th><th class="who">選手</th><th class="event">距離/種目</th>' +
           '<th class="meet">集合</th><th class="heat">組数</th><th class="wup">W-Up</th>' +
