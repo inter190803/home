@@ -35,7 +35,8 @@
   <button class="pbtn on" data-p="0"><b>パターン0</b>素のモデル（今の方式）</button>
   <button class="pbtn" data-p="1"><b>パターン1</b>NBテクスチャを貼る</button>
   <button class="pbtn" data-p="2"><b>パターン2</b>テクスチャ＋家具の切り抜き画像</button>
-  <button class="pbtn" data-p="3"><b>パターン3</b>NBパノラマで内装を見る</button>
+  <button class="pbtn" data-p="3"><b>パターン3</b>NBパノラマを部屋に投影（外から見下ろせる）</button>
+  <button class="pbtn" data-p="4"><b>パターン4</b>NBパノラマの中から見回す</button>
 </div>
 
 <script type="module">
@@ -53,11 +54,11 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x23272c);
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.05, 100);
-camera.position.set(4.8, 3.6, 5.4);
+camera.position.set(4.8, 4.2, 5.4);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.7, 0);
-controls.maxPolarAngle = Math.PI * 0.52;
+controls.target.set(0, 0.6, 0);
+controls.maxPolarAngle = Math.PI * 0.55;
 controls.enableDamping = true;
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x555049, 1.05));
@@ -79,6 +80,8 @@ function loadTex(url, rx, ry){
 }
 const floorTex = loadTex('assets/floor-wood.jpg', 3, 2.2);
 const wallTex  = loadTex('assets/wall-texture.jpg', 3, 1.2);
+const panoTex  = texLoader.load('assets/panorama.jpg');
+panoTex.colorSpace = THREE.SRGBColorSpace;
 
 // ---------- room ----------
 const room = new THREE.Group();
@@ -89,6 +92,32 @@ const floorPlainMat = new THREE.MeshStandardMaterial({ color:0xcfa96f, roughness
 const floorTexMat   = new THREE.MeshStandardMaterial({ map:floorTex, roughness:0.75 });
 const wallPlainMat  = new THREE.MeshStandardMaterial({ color:0xe8e2d6, roughness:0.95, side:THREE.DoubleSide });
 const wallTexMat    = new THREE.MeshStandardMaterial({ map:wallTex, roughness:0.95, side:THREE.DoubleSide });
+
+// panorama projection material: sample the equirectangular image
+// along the ray from the room centre to each surface point
+const projMat = new THREE.ShaderMaterial({
+  uniforms: { uMap:{ value:panoTex }, uCenter:{ value:new THREE.Vector3(0, 1.2, 0) } },
+  vertexShader: [
+    'varying vec3 vWorld;',
+    'void main(){',
+    '  vec4 wp = modelMatrix * vec4(position, 1.0);',
+    '  vWorld = wp.xyz;',
+    '  gl_Position = projectionMatrix * viewMatrix * wp;',
+    '}'
+  ].join('\n'),
+  fragmentShader: [
+    'uniform sampler2D uMap;',
+    'uniform vec3 uCenter;',
+    'varying vec3 vWorld;',
+    'void main(){',
+    '  vec3 dir = normalize(vWorld - uCenter);',
+    '  float u = atan(dir.x, -dir.z) / 6.2831853 + 0.5;',
+    '  float v = asin(clamp(dir.y, -1.0, 1.0)) / 3.14159265 + 0.5;',
+    '  gl_FragColor = texture2D(uMap, vec2(u, v));',
+    '}'
+  ].join('\n'),
+  side: THREE.DoubleSide
+});
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorPlainMat);
 floor.rotation.x = -Math.PI/2;
@@ -101,14 +130,14 @@ function addWall(w, x, z, ry){
   room.add(m);
   return m;
 }
+// order: back, front, left, right
 const walls = [
-  addWall(W, 0, -D/2, 0),            // back
-  addWall(W, 0,  D/2, Math.PI),      // front
-  addWall(D, -W/2, 0,  Math.PI/2),   // left
-  addWall(D,  W/2, 0, -Math.PI/2)    // right
+  addWall(W, 0, -D/2, 0),
+  addWall(W, 0,  D/2, Math.PI),
+  addWall(D, -W/2, 0,  Math.PI/2),
+  addWall(D,  W/2, 0, -Math.PI/2)
 ];
 
-// window opening hint on back wall: bright plane
 const win = new THREE.Mesh(
   new THREE.PlaneGeometry(2.4, 1.3),
   new THREE.MeshStandardMaterial({ color:0xbfe0f2, emissive:0x9fc6de, emissiveIntensity:0.55, side:THREE.DoubleSide })
@@ -129,12 +158,9 @@ function box(w, h, d, color, x, y, z, ry){
   furniture.add(m);
   return m;
 }
-// TV stand + TV on back wall
 box(1.9, 0.42, 0.42, 0x8a6844, 1.2, 0.21, -D/2 + 0.35);
 box(1.7, 0.95, 0.05, 0x14161a, 1.2, 0.95, -D/2 + 0.28);
-// low table
 box(1.2, 0.34, 0.65, 0x9a744e, 0.2, 0.17, -0.5);
-// rug
 const rug = new THREE.Mesh(
   new THREE.PlaneGeometry(2.8, 2.0),
   new THREE.MeshStandardMaterial({ color:0xd8cfc0, roughness:1 })
@@ -157,9 +183,7 @@ sofaGroup.position.set(0.25, 0.68, 0.75);
 sofaGroup.visible = false;
 room.add(sofaGroup);
 
-// ---------- panorama sphere (pattern 3) ----------
-const panoTex = texLoader.load('assets/panorama.jpg');
-panoTex.colorSpace = THREE.SRGBColorSpace;
+// ---------- panorama sphere (pattern 4) ----------
 const pano = new THREE.Mesh(
   new THREE.SphereGeometry(9, 48, 32),
   new THREE.MeshBasicMaterial({ map:panoTex, side:THREE.BackSide })
@@ -167,7 +191,6 @@ const pano = new THREE.Mesh(
 pano.visible = false;
 scene.add(pano);
 
-// panorama look-around state
 let panoMode = false, yaw = 0, pitch = 0, dragging = false, px = 0, py = 0;
 const el = renderer.domElement;
 el.addEventListener('pointerdown', function(e){ if (panoMode){ dragging = true; px = e.clientX; py = e.clientY; } });
@@ -182,20 +205,23 @@ addEventListener('pointerup', function(){ dragging = false; });
 
 // ---------- pattern switching ----------
 const descs = [
-  '今の間取り3Dモデルと同じ、色だけの表現。寸法は正確だが、内装の質感はない。',
+  '今の間取り3Dモデルと同じ、色だけの表現。寸法は正確だが、内装の質感はない。手前側の壁は自動で隠れるので、上から見下ろせる。',
   '床と壁に Nano Banana で生成した素材画像（木目フローリング・壁紙）をテクスチャとして貼った状態。寸法はそのまま、見た目だけ内装らしくなる。一番相性がいい方式。',
   'パターン1に加えて、ソファを Nano Banana の透過切り抜き画像（十字に交差させた板）で配置。軽くて速いが、近づいたり真横から見ると「板」なのが分かる。',
+  'Nano Banana の360°パノラマ内装を、部屋の床と壁に投影した状態。パターン2と同じ角度で外から見下ろせる。写真の家具がそのまま部屋の絵になっている。投影の性質上、部屋の中心から離れた場所では絵が少しずれる。',
   'Nano Banana で生成した360°パノラマ内装を球体に貼り、部屋の中央から見回す方式。雰囲気は一番リアルだが、歩き回る3Dではなく写真ツアー。パノラマは21:9生成のため上下が少し引き伸ばされている。'
 ];
 const descEl = document.getElementById('desc');
 const savedCam = { pos:null, tgt:null };
+let currentPattern = 0;
 
 function applyPattern(n){
+  currentPattern = n;
   document.querySelectorAll('.pbtn').forEach(function(b){
     b.classList.toggle('on', Number(b.dataset.p) === n);
   });
   descEl.textContent = descs[n];
-  panoMode = (n === 3);
+  panoMode = (n === 4);
   pano.visible = panoMode;
   room.visible = !panoMode;
   controls.enabled = !panoMode;
@@ -204,21 +230,42 @@ function applyPattern(n){
     savedCam.tgt = controls.target.clone();
     camera.position.set(0, 0, 0);
     yaw = 0; pitch = 0;
+    return;
+  }
+  if (savedCam.pos){
+    camera.position.copy(savedCam.pos);
+    controls.target.copy(savedCam.tgt);
+    savedCam.pos = null;
+  }
+  if (n === 3){
+    floor.material = projMat;
+    walls.forEach(function(w){ w.material = projMat; });
+    furniture.visible = false;
+    sofaGroup.visible = false;
+    win.visible = false;
   } else {
-    if (savedCam.pos){
-      camera.position.copy(savedCam.pos);
-      controls.target.copy(savedCam.tgt);
-      savedCam.pos = null;
-    }
     floor.material = (n >= 1) ? floorTexMat : floorPlainMat;
     walls.forEach(function(w){ w.material = (n >= 1) ? wallTexMat : wallPlainMat; });
+    furniture.visible = true;
     sofaGroup.visible = (n >= 2);
+    win.visible = true;
   }
 }
 document.querySelectorAll('.pbtn').forEach(function(b){
   b.addEventListener('click', function(){ applyPattern(Number(b.dataset.p)); });
 });
 applyPattern(0);
+
+// hide the walls on the camera side so the room can be looked down into
+function updateWallVisibility(){
+  if (panoMode) return;
+  const p = camera.position;
+  walls[0].visible = !(p.z < -D/2 - 0.05);            // back
+  walls[1].visible = !(p.z >  D/2 + 0.05);            // front
+  walls[2].visible = !(p.x < -W/2 - 0.05);            // left
+  walls[3].visible = !(p.x >  W/2 + 0.05);            // right
+  if (currentPattern !== 3) win.visible = walls[0].visible;
+}
 
 addEventListener('resize', function(){
   camera.aspect = innerWidth/innerHeight;
@@ -236,6 +283,7 @@ renderer.setAnimationLoop(function(){
     camera.lookAt(dir);
   } else {
     controls.update();
+    updateWallVisibility();
   }
   renderer.render(scene, camera);
 });
