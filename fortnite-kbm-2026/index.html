@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>フォートナイト用キーボード＆マウス調査｜13歳・Xbox接続向け</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", YuGothic, Meiryo, sans-serif;
+    background: #EDF2F7; color: #1A202C; font-size: 16px; line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 14px 40px; }
+
+  /* ===== hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #0F2340 0%, #162E5A 100%);
+    color: #fff; border-radius: 0 0 20px 20px;
+    padding: 26px 20px 22px; margin: 0 -14px 18px;
+    box-shadow: 0 4px 14px rgba(15,35,64,.25);
+  }
+  .hero .date-badge {
+    display: inline-block; background: #E11D48; color: #fff;
+    font-size: .82em; font-weight: 700; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 1.55em; line-height: 1.35; font-weight: 800; }
+  .hero .sub { margin-top: 8px; font-size: .95em; color: #CBD5E0; }
+  .hero .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero .chip {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+    color: #fff; font-size: .8em; border-radius: 999px; padding: 2px 10px;
+  }
+
+  /* ===== sections ===== */
+  section { margin-top: 26px; }
+  h2.sec {
+    font-size: 1.32em; font-weight: 800; color: #0F2340;
+    border-left: 6px solid #E11D48; padding-left: 10px; margin-bottom: 12px; line-height: 1.4;
+  }
+  h3.sub { font-size: 1.12em; font-weight: 700; color: #162E5A; margin: 18px 0 8px; }
+  p { margin-bottom: 10px; }
+  .small { font-size: .86em; color: #4A5568; }
+  ul.tight { margin: 4px 0 10px 1.2em; }
+  ul.tight li { margin-bottom: 5px; }
+
+  /* ===== rank cards ===== */
+  .card {
+    background: #fff; border-radius: 16px; padding: 16px 16px 14px;
+    box-shadow: 0 2px 8px rgba(15,35,64,.08); margin-bottom: 14px;
+    border: 1px solid #E2E8F0;
+  }
+  .card.top1 { border: 2px solid #FBCFE8; background: #FFFDFE; }
+  .card-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .rank {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.15em; color: #fff; background: #64748B;
+  }
+  .rank.r1 { background: #E11D48; }
+  .rank.r2 { background: #162E5A; }
+  .rank.r3 { background: #B45309; }
+  .card-title { font-size: 1.13em; font-weight: 800; line-height: 1.4; color: #0F2340; }
+  .total {
+    margin: 6px 0 10px; background: #FFFBEB; border: 1px solid #F59E0B; border-radius: 10px;
+    padding: 7px 12px; color: #92400E; font-weight: 700;
+  }
+  .total .price { font-size: 1.35em; font-weight: 800; }
+  .prod {
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;
+    padding: 9px 12px; margin-bottom: 8px;
+  }
+  .prod .pname { font-weight: 700; color: #162E5A; }
+  .prod .pprice { font-weight: 800; color: #E11D48; white-space: nowrap; }
+  .spec { font-size: .86em; color: #4A5568; margin-top: 3px; }
+  .spec b { color: #2D3748; font-weight: 700; }
+  .reason { margin-top: 6px; }
+  .reason .lbl { font-weight: 700; color: #0F2340; }
+  .alloc { font-size: .9em; color: #4A5568; margin-top: 4px; }
+  .alt {
+    font-size: .9em; background: #F1F5F9; border-radius: 10px; padding: 9px 12px; margin-top: 8px;
+  }
+  .tag-unconf {
+    display: inline-block; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B;
+    font-size: .75em; font-weight: 700; border-radius: 6px; padding: 0 6px; vertical-align: middle;
+  }
+  .tag-ok {
+    display: inline-block; background: #DCFCE7; color: #166534; border: 1px solid #22C55E;
+    font-size: .75em; font-weight: 700; border-radius: 6px; padding: 0 6px; vertical-align: middle;
+  }
+
+  /* ===== tables ===== */
+  .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(15,35,64,.08); border: 1px solid #E2E8F0; }
+  table { border-collapse: collapse; min-width: 620px; width: 100%; font-size: .85em; }
+  th { background: #F1F5F9; color: #0F2340; text-align: left; padding: 9px 10px; font-weight: 700; border-bottom: 2px solid #CBD5E0; white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid #EDF2F7; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.pname { font-weight: 700; color: #162E5A; min-width: 130px; }
+  td.price { font-weight: 800; color: #E11D48; white-space: nowrap; }
+  .scroll-hint { font-size: .8em; color: #718096; margin: 4px 2px 8px; }
+
+  /* ===== notes ===== */
+  .note {
+    background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .note .ntitle { font-weight: 800; color: #92400E; margin-bottom: 6px; }
+  .infobox {
+    background: #fff; border-radius: 14px; border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(15,35,64,.06); padding: 14px 16px; margin-bottom: 12px;
+  }
+  .infobox .ntitle { font-weight: 800; color: #0F2340; margin-bottom: 6px; }
+  .bigband {
+    background: #162E5A; color: #fff; border-radius: 12px; padding: 12px 14px; margin: 10px 0;
+    font-weight: 700; text-align: center; font-size: 1.05em;
+  }
+  footer { margin-top: 30px; font-size: .78em; color: #718096; text-align: center; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== hero ===== -->
+  <div class="hero">
+    <span class="date-badge">2026年12月12日 調査</span>
+    <h1>フォートナイト用<br>キーボード＆マウス調査</h1>
+    <div class="sub">13歳（中学生・手は小さめ）／Xbox 本体につないでフォートナイトをプレイする前提で調査しました。</div>
+    <div class="chips">
+      <span class="chip">予算 1万円以下が基本</span>
+      <span class="chip">2万円以下の広がりも紹介</span>
+      <span class="chip">Xbox 接続可否を確認</span>
+      <span class="chip">手の大きさに合うマウス重視</span>
+    </div>
+  </div>
+
+  <!-- ===== 結論 ===== -->
+  <section>
+    <h2 class="sec">結論：おすすめランキング TOP3</h2>
+
+    <div class="card top1">
+      <div class="card-head">
+        <div class="rank r1">1</div>
+        <div class="card-title">小さめの手に最強フィット<br>超小型軽量ワイヤレスマウス × 日本語65%磁気キーボード</div>
+      </div>
+      <div class="total">合計 <span class="price">約14,210〜15,580円</span>（2万円以下・第1位）</div>
+      <div class="prod">
+        <span class="pname">マウス：Razer Orochi V2</span>　<span class="pprice">約8,290円</span>
+        <div class="spec"><b>サイズ</b> 108×60×38mm／<b>重さ</b> 60g未満（単4電池装着で約68g）／<b>接続</b> 2.4GHzワイヤレス（USBドングル）・Bluetooth／<b>Xbox</b> ○（2.4GHzドングルで動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">キーボード：ELECOM V custom VK600A</span>　<span class="pprice">約5,920〜7,290円</span>
+        <div class="spec"><b>サイズ</b> 65%・日本語配列／322.4×124.7×36.2mm・約662g／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>Orochi V2 は今回調べた中で最も小さく軽いワイヤレスマウスで、小さな手でもサイドボタンに親指が自然に届きます。キーボードは大幅値下がり中の国内メーカー製・日本語配列・磁気ラピッドトリガー機。ホワイト同士で見た目も統一でき、2万円を大きく下回ります。</p>
+      <p class="alloc">予算配分：マウス 約5.5割 ： キーボード 約4.5割</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r2">2</div>
+        <div class="card-title">1万円以下の本命<br>日本語配列65% × 定番小型マウスの高コスパ構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約9,270〜9,980円</span>（1万円以下・第1位）</div>
+      <div class="prod">
+        <span class="pname">キーボード：ELECOM V custom VK600A</span>　<span class="pprice">約5,920〜6,980円</span>
+        <div class="spec"><b>サイズ</b> 65%・日本語配列／322.4×124.7×36.2mm・約662g／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：Logicool G203 LIGHTSYNC</span>　<span class="pprice">約3,348〜3,800円目安</span>
+        <div class="spec"><b>サイズ</b> 116.6×62.15×38.2mm／<b>重さ</b> 85g／<b>接続</b> 有線USB（1000Hz）／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>元値 約22,980円から大幅値下がりした VK600A が約6,000円で買えるのが最大の強み（国内メーカー・2年保証・日本語配列・磁気ラピッドトリガー・1,000Hz有線）。マウスは全長116.6mmで小さめの手に合いやすい定番 G203。有線同士で Xbox 接続の安定性も高い構成です。</p>
+      <p class="alloc">予算配分：キーボード 約6割 ： マウス 約4割</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r3">3</div>
+        <div class="card-title">Xbox公式対応＆静音重視<br>PCなし環境でも最も失敗しにくい構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約15,190〜15,576円</span>（2万円以下・第2位）</div>
+      <div class="prod">
+        <span class="pname">キーボード：SteelSeries Apex 3 TKL White JP</span>　<span class="pprice">約8,700〜9,086円</span>
+        <div class="spec"><b>サイズ</b> テンキーレス・日本語配列／363×150×40mm・639g／<b>接続</b> 有線USB／<b>Xbox</b> ◎ <span class="tag-ok">メーカー公式でXbox対応を明記</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：Razer Cobra（有線）</span>　<span class="pprice">約6,490円</span>
+        <div class="spec"><b>サイズ</b> 119.6×62.5×38.1mm／<b>重さ</b> 58g／<b>接続</b> 有線USB（1000Hz）／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>Apex 3 TKL は今回の候補で唯一、公式スペックに Xbox 対応が明記されたキーボード。静音スイッチ＋IP32防滴で、夜のプレイやリビング環境にも向きます。マウスは58gの超軽量・小型 Cobra で操作性も妥協なし。複雑なPCソフト設定なしで使えるため、自宅に Windows PC がない場合の最有力候補です。</p>
+      <p class="alloc">予算配分：キーボード 約5.5〜6割 ： マウス 約4〜4.5割</p>
+    </div>
+  </section>
+
+  <!-- ===== 1万円以下 ===== -->
+  <section>
+    <h2 class="sec">予算 1万円以下の構成（3パターン）</h2>
+
+    <div class="card top1">
+      <div class="card-head">
+        <div class="rank r1">1</div>
+        <div class="card-title">日本語配列65% × 定番小型マウスの高コスパ本命構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約9,270〜9,980円</span></div>
+      <div class="prod">
+        <span class="pname">キーボード：ELECOM V custom VK600A</span>　<span class="pprice">約5,920〜6,980円</span>
+        <div class="spec"><b>サイズ</b> 65%・日本語配列／322.4×124.7×36.2mm・約662g／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：Logicool G203 LIGHTSYNC</span>　<span class="pprice">約3,348〜3,800円目安</span>
+        <div class="spec"><b>サイズ</b> 116.6×62.15×38.2mm／<b>重さ</b> 85g／<b>接続</b> 有線USB（1000Hz）／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>約6,000円で「国内メーカー2年保証・日本語配列65%・磁気ラピッドトリガー・1,000Hz有線」が手に入る VK600A が圧倒的に強い。マウスは小さめの手に合いやすい G203 で、ホワイト系で揃えることも可能。有線統一で Xbox 接続の安定性も高い。</p>
+      <p class="alloc">予算配分：キーボード 約6割 ： マウス 約4割</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r2">2</div>
+        <div class="card-title">超軽量55gワイヤレスマウス重視・マウスパッド代まで残る構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約8,461円</span></div>
+      <div class="prod">
+        <span class="pname">キーボード：e元素 Z-11（60%・赤軸）</span>　<span class="pprice">約4,388円</span>
+        <div class="spec"><b>サイズ</b> 60%・US配列（厳密なmm寸法・重量は <span class="tag-unconf">未確認</span>）／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：ATK VXE Dragonfly R1 SE+</span>　<span class="pprice">約4,073円</span>
+        <div class="spec"><b>サイズ</b> 120.6×64×37.8mm／<b>重さ</b> 55g／<b>接続</b> 2.4GHz無線・Bluetooth・有線USB／<b>Xbox</b> △〜○（2.4GHz/有線で動作見込み、Bluetooth不可）<span class="tag-unconf">公式対応は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>マウスが55gの超軽量＋2.4GHzワイヤレスで、激しい建築・編集でも手首が疲れにくくケーブルの煩わしさもなし。キーボードは60%でマウススペースを最大確保でき、余った約1,500円で大型マウスパッドまで一式揃えられます（US配列に抵抗がない場合に最適）。</p>
+      <p class="alloc">予算配分：マウス 約5割 ： キーボード 約5割</p>
+      <div class="alt">キーボードも磁気ラピッドトリガーにしたい場合は、<b>MonsGeek FUN60 Pro SP（約5,680〜5,980円）＋ Logicool G203（約3,348円）＝ 約9,028〜9,328円</b> も有力です。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r3">3</div>
+        <div class="card-title">大手メーカー無線マウスで安心のバランス構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約9,041〜9,551円</span></div>
+      <div class="prod">
+        <span class="pname">キーボード：e元素 Z-11（約4,388円）または Redragon K617 FIZZ</span>　<span class="pprice">約4,880円</span>
+        <div class="spec"><b>サイズ</b> 60%・US配列（厳密なmm寸法・重量は <span class="tag-unconf">未確認</span>）／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：Logicool G304 LIGHTSPEED</span>　<span class="pprice">約4,653〜4,671円</span>
+        <div class="spec"><b>サイズ</b> 116.6×62.15×38.2mm／<b>重さ</b> 99g（単3電池込み）／<b>接続</b> 2.4GHzワイヤレス（USBドングル・1000Hz）／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>「無線マウスは安心の Logicool 製にしたい」場合の定番構成。G304 は小柄な手にも収まりやすく、オンボードメモリ内蔵＋電池最大250時間。ただし電池込み99gとやや重いため、単4電池＋変換スペーサー（数百円）で80g台前半へ軽量化するとさらに快適になります。</p>
+      <p class="alloc">予算配分：マウス 約5割 ： キーボード 約5割</p>
+    </div>
+  </section>
+
+  <!-- ===== 2万円以下 ===== -->
+  <section>
+    <h2 class="sec">予算 2万円以下の構成（3パターン）</h2>
+    <p>2万円まで広げると、「手にジャストフィットする超小型・軽量マウス」「Xbox公式対応・静音防滴キーボード」「本格ラピッドトリガー機」が選べるようになり、快適さと長く使える安心感が大きく上がります。</p>
+
+    <div class="card top1">
+      <div class="card-head">
+        <div class="rank r1">1</div>
+        <div class="card-title">小さめの手に最強フィット！超小型軽量無線 × 日本語65%磁気構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約14,210〜15,580円</span></div>
+      <div class="prod">
+        <span class="pname">マウス：Razer Orochi V2</span>　<span class="pprice">約8,290円</span>
+        <div class="spec"><b>サイズ</b> 108×60×38mm／<b>重さ</b> 60g未満（単4装着で約68g、単3で約73g目安）／<b>接続</b> 2.4GHzワイヤレス（USBドングル）・Bluetooth／<b>Xbox</b> ○（2.4GHzドングルで動作見込み、Bluetooth不可）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">キーボード：ELECOM V custom VK600A</span>　<span class="pprice">約5,920〜7,290円</span>
+        <div class="spec"><b>サイズ</b> 65%・日本語配列／322.4×124.7×36.2mm・約662g／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>全長108mm・約68g（単4装着時）と今回の候補で最も小さく軽いワイヤレスマウス。小さな手でもサイドボタンに親指が自然に届き、つかみ持ち・つまみ持ちの操作性が抜群です。VK600A（ホワイト）＋ Orochi V2（ホワイト）で見た目も統一でき、2万円を大きく下回ります。</p>
+      <p class="alloc">予算配分：マウス 約5.5割 ： キーボード 約4.5割</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r2">2</div>
+        <div class="card-title">Xbox公式対応＆静音重視・PCなし環境でも最も失敗しにくい構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約15,190〜15,576円</span></div>
+      <div class="prod">
+        <span class="pname">キーボード：SteelSeries Apex 3 TKL White JP</span>　<span class="pprice">約8,700〜9,086円</span>
+        <div class="spec"><b>サイズ</b> テンキーレス・日本語配列／363×150×40mm・639g／<b>接続</b> 有線USB／<b>Xbox</b> ◎ <span class="tag-ok">メーカー公式でXbox対応を明記</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">マウス：Razer Cobra（有線）</span>　<span class="pprice">約6,490円</span>
+        <div class="spec"><b>サイズ</b> 119.6×62.5×38.1mm／<b>重さ</b> 58g／<b>接続</b> 有線USB（1000Hz）／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>Apex 3 TKL は公式スペックで Xbox 対応を明記した唯一の候補で、静音スイッチ＋IP32防滴のため夜間のプレイやリビング環境・飲み物こぼれにも強い。マウスは58g超軽量・小型の Cobra で操作性を妥協しません。複雑なPCソフト設定なしで使えるため、自宅に Windows PC がない家庭での最有力候補です。</p>
+      <p class="alloc">予算配分：キーボード 約5.5〜6割 ： マウス 約4〜4.5割</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="rank r3">3</div>
+        <div class="card-title">競技志向の充電式59g小型無線マウス特化構成</div>
+      </div>
+      <div class="total">合計 <span class="price">約18,420〜19,790円</span></div>
+      <div class="prod">
+        <span class="pname">マウス：HyperX Pulsefire Haste 2 Mini Wireless</span>　<span class="pprice">約12,500円前後</span>
+        <div class="spec"><b>サイズ</b> 116.6×61.9×36.7mm／<b>重さ</b> 59g／<b>接続</b> 2.4GHz無線・Bluetooth・有線USB-C／<b>Xbox</b> ○（2.4GHz/有線で動作見込み、Bluetooth不可）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <div class="prod">
+        <span class="pname">キーボード：ELECOM V custom VK600A</span>　<span class="pprice">約5,920〜7,290円</span>
+        <div class="spec"><b>サイズ</b> 65%・日本語配列／322.4×124.7×36.2mm・約662g／<b>接続</b> 有線USB／<b>Xbox</b> ○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></div>
+      </div>
+      <p class="reason"><span class="lbl">理由：</span>乾電池交換が不要な59g充電式ワイヤレス＋全長116.6mmの本格小型マウスに予算を集中投下する構成。エイム・建築の軽快さはプロ使用帯に迫るレベルで、長くフォートナイトをやり込みたい場合に最適です。</p>
+      <p class="alloc">予算配分：マウス 約6.5割 ： キーボード 約3.5割</p>
+      <div class="alt">逆にキーボード側を本格派にしたい場合は、<b>SteelSeries Apex Pro TKL (2023) JP（約12,980円）＋ Razer Cobra（約6,490円）＝ 約19,470円</b>（または Logicool G304 との組み合わせで 約17,633円）も成立します。</div>
+    </div>
+  </section>
+
+  <!-- ===== 製品比較表 ===== -->
+  <section>
+    <h2 class="sec">製品比較表</h2>
+
+    <h3 class="sub">ゲーミングマウス（小さめの手向け中心）</h3>
+    <p class="scroll-hint">※表は横にスクロールできます</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>製品名</th><th>実売価格（税込）</th><th>サイズ・重さ</th><th>接続方式</th><th>Xbox可否</th><th>長所・短所</th></tr>
+        <tr>
+          <td class="pname">Logicool G203 LIGHTSYNC</td><td class="price">約3,348〜4,510円</td>
+          <td>116.6×62.15×38.2mm／85g</td><td>有線USB（1000Hz）</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：3,000円台の定番入門機。小型でカラー豊富、オンボードメモリ対応。短所：最近の超軽量機と比べるとやや重め。</td>
+        </tr>
+        <tr>
+          <td class="pname">ATK VXE Dragonfly R1 SE+</td><td class="price">約4,073円</td>
+          <td>120.6×64×37.8mm／55g</td><td>2.4GHz無線／Bluetooth／有線USB（最大2000Hz）</td>
+          <td>△〜○（2.4GHz/有線で動作見込み、Bluetooth不可）<span class="tag-unconf">公式対応は未確認</span></td>
+          <td>長所：4,000円台で55g超軽量＋充電式ワイヤレスという驚異的コスパ。短所：全長120.6mm・幅64mmは小型としては上限寄り。海外系ブランドでサポート面は国内大手に劣る。</td>
+        </tr>
+        <tr>
+          <td class="pname">Logicool G304 LIGHTSPEED</td><td class="price">約4,653〜5,720円</td>
+          <td>116.6×62.15×38.2mm／99g（単3電池込）</td><td>2.4GHz無線（USBドングル、1000Hz）</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：大手定番の小型ワイヤレス。電池最大250時間、カラー豊富。短所：電池込み99gと重め（単4電池＋変換スペーサーで軽量化する工夫が定番）。</td>
+        </tr>
+        <tr>
+          <td class="pname">Razer Cobra（有線）</td><td class="price">約6,490円</td>
+          <td>119.6×62.5×38.1mm／58g</td><td>有線USB（1000Hz）</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：58gの超軽量かつ小型左右対称でつかみ持ちに最適。柔らかいケーブルで有線でも振りやすい。短所：有線のみ。カラーは基本ブラック中心。</td>
+        </tr>
+        <tr>
+          <td class="pname">Razer Orochi V2</td><td class="price">約8,290〜9,470円</td>
+          <td>108×60×38mm／60g未満（単4で約68g）</td><td>2.4GHz無線（USBドングル）／Bluetooth</td>
+          <td>○（2.4GHzドングルで動作見込み、Bluetooth不可）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：全長108mmの超小型＆軽量無線で、小さな手に最もフィットしやすい。単3/単4両対応、ホワイトあり。短所：実売がやや高め。かぶせ持ちだと手が大きい人には短すぎる。</td>
+        </tr>
+        <tr>
+          <td class="pname">HyperX Pulsefire Haste 2 Mini Wireless</td><td class="price">約12,500円前後</td>
+          <td>116.6×61.9×36.7mm／59g</td><td>2.4GHz無線／Bluetooth／USB-C有線</td>
+          <td>○（2.4GHz/有線で動作見込み、Bluetooth不可）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：59g充電式ワイヤレス＋全長116.6mmの競技水準小型機。短所：単体で1万円超のため、合計2万円予算向け。</td>
+        </tr>
+        <tr>
+          <td class="pname">（参考）ASUS TUF Gaming M3 Gen II</td><td class="price">3,000円台〜4,323円</td>
+          <td>123×68×40mm／59g</td><td>有線USB（1000Hz）</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：3,000〜4,000円台で59g超軽量・IP56防塵防水。短所：全長123mm・幅68mmの右手エルゴで、手の小さな13歳女子にはやや大きめ。</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3 class="sub">ゲーミングキーボード（60%・65%・テンキーレス中心）</h3>
+    <p class="scroll-hint">※表は横にスクロールできます</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>製品名</th><th>実売価格（税込）</th><th>サイズ・重さ</th><th>接続方式</th><th>Xbox可否</th><th>長所・短所</th></tr>
+        <tr>
+          <td class="pname">e元素 Z-11（赤軸）</td><td class="price">約4,388円</td>
+          <td>60%（61キー／US配列）※mm寸法・重量は<span class="tag-unconf">未確認</span></td><td>有線USB</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：4,000円台前半で60%コンパクト・赤軸メカニカル。マウススペースを最大確保。短所：US配列のみ。矢印キーがFn併用。耐久性・保証は大手より控えめ。</td>
+        </tr>
+        <tr>
+          <td class="pname">Redragon K617 FIZZ</td><td class="price">約4,880円</td>
+          <td>60%（US配列）※mm寸法・重量は<span class="tag-unconf">未確認</span></td><td>有線USB</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：5,000円以下でホットスワップ対応・RGB搭載の60%メカニカル。短所：US配列のみ。矢印キーなし。</td>
+        </tr>
+        <tr>
+          <td class="pname">MonsGeek FUN60 Pro SP</td><td class="price">約5,680〜5,980円</td>
+          <td>60%（61キー／US配列中心・一部JISあり）295×102.5×28.5mm／474g</td><td>有線USB-C（最大8000Hz）</td>
+          <td>△〜○（有線HIDとして動作見込み）<span class="tag-unconf">公式保証・8000Hz動作は未確認</span></td>
+          <td>長所：6,000円弱で0.01mm磁気ラピッドトリガー・PBTキーキャップの価格破壊モデル。短所：打鍵音がやや大きめ。細かい設定調整にはPC環境が必要。</td>
+        </tr>
+        <tr>
+          <td class="pname">ELECOM V custom VK600A</td><td class="price">約5,920〜7,290円</td>
+          <td>65%（日本語JIS配列・矢印キーあり）322.4×124.7×36.2mm／約662g</td><td>有線USB-C着脱式（1000Hz）</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：元値約22,980円から大幅値下がりの国内メーカー製・日本語配列65%・磁気ラピッドトリガー。2年保証、ホワイト/ブラックあり。短所：細かい設定にはWindows PCが必要。在庫・価格変動に注意。</td>
+        </tr>
+        <tr>
+          <td class="pname">SteelSeries Apex 3 TKL JP</td><td class="price">約8,700〜9,086円</td>
+          <td>80% TKL（日本語JIS配列）363×150×40mm／639g</td><td>有線USB-A</td>
+          <td>◎ <span class="tag-ok">メーカー公式でXbox対応を明記</span></td>
+          <td>長所：公式スペックにXbox対応明記で安心感が段違い。静音スイッチ＋IP32防滴。短所：メンブレン方式のためメカニカル／磁気スイッチほどの軽快さはない。</td>
+        </tr>
+        <tr>
+          <td class="pname">Logicool G413 TKL SE</td><td class="price">約9,575〜9,673円</td>
+          <td>80% TKL（日本語JIS配列）※mm寸法・重量は<span class="tag-unconf">未確認</span></td><td>有線USB</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式保証は未確認</span></td>
+          <td>長所：アルミ製トップケース＋PBTキーキャップで堅牢。短所：同時押しは6キーまで（通常プレイには足りるがNキーではない）。打鍵感・音がしっかりめ。</td>
+        </tr>
+        <tr>
+          <td class="pname">SteelSeries Apex Pro TKL (2023) JP</td><td class="price">約12,980円</td>
+          <td>80% TKL（日本語JIS配列）※mm寸法・重量は<span class="tag-unconf">未確認</span></td><td>有線USB</td>
+          <td>○（動作見込み）<span class="tag-unconf">公式の細部動作は未確認</span></td>
+          <td>長所：競技定番の磁気ラピッドトリガー機が型落ちで1万円台前半まで下落。短所：在庫限りで価格が変動しやすい。</td>
+        </tr>
+        <tr>
+          <td class="pname">Akko 5075S HE JP</td><td class="price">約12,980円</td>
+          <td>75%（日本語JIS配列）※mm寸法・重量は<span class="tag-unconf">未確認</span></td><td>有線USB（8000Hz）</td>
+          <td>△〜○（有線動作見込み）<span class="tag-unconf">公式保証・8000Hz動作は未確認</span></td>
+          <td>長所：日本語配列75%＋磁気ラピッドトリガー＋ガスケット構造で静音・滑らかな打鍵感。短所：国内サポートは大手に劣る。</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 選び方のポイント ===== -->
+  <section>
+    <h2 class="sec">選び方のポイント</h2>
+
+    <div class="infobox">
+      <div class="ntitle">手の大きさとマウスのサイズ</div>
+      <p>13歳女子の手の大きさ（手首のしわ〜中指先端）は <b>約155〜168mm</b> が目安です。<span class="small">※13歳女子単独の公式平均データは数値が非公開のため <span class="tag-unconf">未確認</span>。産業技術総合研究所（AIST）の成人女性データ（平均169.3mm）の下位パーセンタイルなどから見積もった目安です。</span></p>
+      <div class="bigband">適したマウス：全長 108〜120mm ／ 幅 60〜63mm ／ 高さ 36〜39mm ／ 重さ 55〜85g</div>
+      <ul class="tight">
+        <li><b>全長123mm超の標準〜大型マウスは避ける</b>：親指が奥のサイドボタンに届きにくく、疲れやすくなります。</li>
+        <li><b>かぶせ持ち</b>なら全長115〜120mmで背に丸みのある形（G203／G304、Razer Cobra）。</li>
+        <li><b>つかみ持ち</b>（フォートナイトのエイム＋高速建築で最も人気）なら全長115〜120mm・55〜65gの左右対称モデル。</li>
+        <li><b>つまみ持ち</b>なら全長108〜117mmの超小型・軽量モデル（Orochi V2など）。</li>
+        <li>フォートナイトは建築・編集でマウスを大きく振るため、<b>軽いほど手首・腕が疲れにくい</b>（60g前後が理想）。</li>
+        <li>左側面の<b>サイドボタン2個は必須級</b>（「壁」「階段」などの建築キーを割り当てるのが定番）。</li>
+      </ul>
+    </div>
+
+    <div class="infobox">
+      <div class="ntitle">予算配分の考え方</div>
+      <p>フォートナイトは「エイム＋建築・編集の高速視点移動」をマウスが、「移動＋建築ピース切替＋編集キー連打」をキーボードが担います。</p>
+      <ul class="tight">
+        <li><b>合計1万円以下</b>：マウス 4〜5割 ： キーボード 5〜6割。ただしマウスは妥協ライン厳守——2,000円前後のオフィス用・ノーブランドは速く振るとカーソルが飛ぶため不向き。まず <b>3,300〜4,700円</b> で信頼できる光学センサー＋1,000Hz＋サイドボタン2個の小型マウスを確保します。2026年は約6,000円で磁気ラピッドトリガー機（VK600A等）が買える価格破壊が起きているため、キーボードに厚めに振る構成が強い年です。</li>
+        <li><b>合計2万円以下</b>：目的で選べます。<b>マウス重視</b>（マウス5.5〜6.5割）にすると超小型・軽量ワイヤレスでエイムと建築の快適さが最も伸びます。<b>キーボード重視</b>（キーボード5.5〜6.5割）では Xbox公式対応・静音の Apex 3 TKL や本格ラピッドトリガー機で安心感と打鍵性能が上がります。</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <div class="ntitle">Xbox接続の注意点（重要）</div>
+      <ul class="tight">
+        <li><b>Bluetoothだけの製品は Xbox では使えません</b>。Xbox本体は標準Bluetoothキーボード／マウスの直接ペアリングに非対応です。必ず <b>有線USB</b> か <b>2.4GHz USBドングル</b> の製品を選び、デュアル対応マウスは底面スイッチを <b>2.4GHz側</b> にしてドングルを本体に挿してください。</li>
+        <li><b>メーカー公式に Xbox 対応が明記されているのは、今回の候補では SteelSeries Apex 3 TKL のみ</b>です。その他の製品は標準USB HIDとして「動作見込み」ですが、公式保証・個別の実機検証は <span class="tag-unconf">未確認</span> です。</li>
+        <li><b>専用設定ソフト（G HUB、Synapse等）は Xbox では動きません</b>（PC専用）。DPIなどを本体に保存できる「オンボードメモリ」や、本体のDPI切替ボタンがある製品が Xbox 単体では扱いやすいです。磁気スイッチの細かい調整にもPCが必要な場合があります。</li>
+        <li><b>ポーリングレートは 1,000Hz が基準</b>。8,000Hz機の Xbox での安定動作は <span class="tag-unconf">未確認</span> です（PCで1,000Hzに落とす必要がある可能性あり）。</li>
+        <li>Xboxのホーム・設定画面ではマウスカーソルが使えないため、<b>初期設定時はコントローラーが必要</b>です。また Xbox版フォートナイトでキーボード＆マウスを使うと、キーマウ同士のマッチメイキングに振り分けられます。</li>
+        <li><b>USBポート数の確認</b>：Xbox Series X|S の USB-A は計3口（前面1・背面2）。キーボード＋マウスで2口使うので、外付けドライブ等を併用する場合は空きを確認してください。</li>
+        <li><b>マウスパッドも忘れずに</b>：横幅40〜45cm以上の布製ゲーミングマウスパッド（1,000〜2,000円程度）でエイム精度と滑りが大きく変わります。</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <div class="ntitle">未確認事項のまとめ</div>
+      <ul class="tight">
+        <li>日本人13歳女子単独の公式な手長平均値（HQLデータベースは数値非公開のため未確認。AIST成人女性データから目安を算出）</li>
+        <li>メーカー公式のXbox動作保証（明記があるのは SteelSeries Apex 3 TKL のみ。他は動作見込み・未確認）</li>
+        <li>8,000Hzポーリングレート機（MonsGeek FUN60 Pro SP／Akko 5075S HE JP）の Xbox での安定動作</li>
+        <li>一部キーボード（e元素 Z-11、Redragon K617 FIZZ、Logicool G413 TKL SE、SteelSeries Apex Pro TKL (2023) JP、Akko 5075S HE JP）の厳密な外形寸法・重量</li>
+        <li>価格は2026年12月12日時点の調査に基づきますが、一部は2026年4〜11月時点の価格を参照しています。購入直前に Amazon.co.jp・価格.com 等で最新価格と在庫の確認を</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    調査：Web Gemini（2026年12月12日実施）／価格は税込・国内実売価格で変動します<br>
+    対象：13歳女子・Xbox接続フォートナイト用キーボード＆マウス
+  </footer>
+
+</div>
+</body>
+</html>
