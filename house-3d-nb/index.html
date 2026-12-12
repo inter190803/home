@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>間取り3D × Nano Banana 内装パターン比較</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#1a1d21; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #hud { position:fixed; top:10px; left:10px; right:120px; pointer-events:none; z-index:5; }
+  #title { color:#fff; font-size:15px; font-weight:700; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  #desc { color:#e8e8e8; font-size:12px; margin-top:4px; max-width:600px; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+  #bar { position:fixed; left:0; right:0; bottom:0; z-index:6; display:flex; gap:6px; padding:10px; background:rgba(12,14,16,.72); backdrop-filter:blur(6px); overflow-x:auto; }
+  .pbtn { flex:1 0 auto; min-width:118px; padding:9px 8px; border-radius:10px; border:1px solid #4a5058; background:#262b31; color:#cfd6dd; font-size:12px; line-height:1.35; cursor:pointer; text-align:left; }
+  .pbtn b { display:block; font-size:13px; color:#fff; margin-bottom:2px; }
+  .pbtn.on { background:#0f5f4d; border-color:#19a37f; color:#eafff8; }
+  #hint { position:fixed; right:10px; top:10px; z-index:5; color:#cfd6dd; font-size:11px; background:rgba(12,14,16,.55); padding:5px 8px; border-radius:8px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">
+  <div id="title">間取り3D × Nano Banana ― 内装の混ぜ方パターン比較（リビング想定 5.4m × 4.0m）</div>
+  <div id="desc"></div>
+</div>
+<div id="hint">ドラッグ: 見回す ／ ホイール・ピンチ: ズーム</div>
+<div id="bar">
+  <button class="pbtn on" data-p="0"><b>パターン0</b>素のモデル（今の方式）</button>
+  <button class="pbtn" data-p="1"><b>パターン1</b>NBテクスチャを貼る</button>
+  <button class="pbtn" data-p="2"><b>パターン2</b>テクスチャ＋家具の切り抜き画像</button>
+  <button class="pbtn" data-p="3"><b>パターン3</b>NBパノラマで内装を見る</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x23272c);
+
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.05, 100);
+camera.position.set(4.8, 3.6, 5.4);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.7, 0);
+controls.maxPolarAngle = Math.PI * 0.52;
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x555049, 1.05));
+const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
+sun.position.set(3.5, 4.5, 2.5);
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5);
+fill.position.set(-3, 2.5, -2);
+scene.add(fill);
+
+const texLoader = new THREE.TextureLoader();
+function loadTex(url, rx, ry){
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx || 1, ry || 1);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+const floorTex = loadTex('assets/floor-wood.jpg', 3, 2.2);
+const wallTex  = loadTex('assets/wall-texture.jpg', 3, 1.2);
+
+// ---------- room ----------
+const room = new THREE.Group();
+scene.add(room);
+const W = 5.4, D = 4.0, H = 2.4;
+
+const floorPlainMat = new THREE.MeshStandardMaterial({ color:0xcfa96f, roughness:0.9 });
+const floorTexMat   = new THREE.MeshStandardMaterial({ map:floorTex, roughness:0.75 });
+const wallPlainMat  = new THREE.MeshStandardMaterial({ color:0xe8e2d6, roughness:0.95, side:THREE.DoubleSide });
+const wallTexMat    = new THREE.MeshStandardMaterial({ map:wallTex, roughness:0.95, side:THREE.DoubleSide });
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorPlainMat);
+floor.rotation.x = -Math.PI/2;
+room.add(floor);
+
+function addWall(w, x, z, ry){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, H), wallPlainMat);
+  m.position.set(x, H/2, z);
+  m.rotation.y = ry;
+  room.add(m);
+  return m;
+}
+const walls = [
+  addWall(W, 0, -D/2, 0),            // back
+  addWall(W, 0,  D/2, Math.PI),      // front
+  addWall(D, -W/2, 0,  Math.PI/2),   // left
+  addWall(D,  W/2, 0, -Math.PI/2)    // right
+];
+
+// window opening hint on back wall: bright plane
+const win = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.4, 1.3),
+  new THREE.MeshStandardMaterial({ color:0xbfe0f2, emissive:0x9fc6de, emissiveIntensity:0.55, side:THREE.DoubleSide })
+);
+win.position.set(-0.8, 1.45, -D/2 + 0.01);
+room.add(win);
+
+// ---------- simple furniture (boxes) ----------
+const furniture = new THREE.Group();
+room.add(furniture);
+function box(w, h, d, color, x, y, z, ry){
+  const m = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({ color:color, roughness:0.85 })
+  );
+  m.position.set(x, y, z);
+  if (ry) m.rotation.y = ry;
+  furniture.add(m);
+  return m;
+}
+// TV stand + TV on back wall
+box(1.9, 0.42, 0.42, 0x8a6844, 1.2, 0.21, -D/2 + 0.35);
+box(1.7, 0.95, 0.05, 0x14161a, 1.2, 0.95, -D/2 + 0.28);
+// low table
+box(1.2, 0.34, 0.65, 0x9a744e, 0.2, 0.17, -0.5);
+// rug
+const rug = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.8, 2.0),
+  new THREE.MeshStandardMaterial({ color:0xd8cfc0, roughness:1 })
+);
+rug.rotation.x = -Math.PI/2;
+rug.position.set(0.3, 0.005, -0.5);
+furniture.add(rug);
+
+// ---------- sofa billboards (pattern 2) ----------
+const sofaTex = texLoader.load('assets/sofa.webp');
+sofaTex.colorSpace = THREE.SRGBColorSpace;
+const sofaGroup = new THREE.Group();
+const sofaMat = new THREE.MeshBasicMaterial({ map:sofaTex, transparent:true, side:THREE.DoubleSide, alphaTest:0.05 });
+[0, Math.PI/2].forEach(function(a){
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 1.37), sofaMat);
+  p.rotation.y = a;
+  sofaGroup.add(p);
+});
+sofaGroup.position.set(0.25, 0.68, 0.75);
+sofaGroup.visible = false;
+room.add(sofaGroup);
+
+// ---------- panorama sphere (pattern 3) ----------
+const panoTex = texLoader.load('assets/panorama.jpg');
+panoTex.colorSpace = THREE.SRGBColorSpace;
+const pano = new THREE.Mesh(
+  new THREE.SphereGeometry(9, 48, 32),
+  new THREE.MeshBasicMaterial({ map:panoTex, side:THREE.BackSide })
+);
+pano.visible = false;
+scene.add(pano);
+
+// panorama look-around state
+let panoMode = false, yaw = 0, pitch = 0, dragging = false, px = 0, py = 0;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', function(e){ if (panoMode){ dragging = true; px = e.clientX; py = e.clientY; } });
+addEventListener('pointermove', function(e){
+  if (!panoMode || !dragging) return;
+  yaw   -= (e.clientX - px) * 0.0032;
+  pitch -= (e.clientY - py) * 0.0032;
+  pitch = Math.max(-1.1, Math.min(1.1, pitch));
+  px = e.clientX; py = e.clientY;
+});
+addEventListener('pointerup', function(){ dragging = false; });
+
+// ---------- pattern switching ----------
+const descs = [
+  '今の間取り3Dモデルと同じ、色だけの表現。寸法は正確だが、内装の質感はない。',
+  '床と壁に Nano Banana で生成した素材画像（木目フローリング・壁紙）をテクスチャとして貼った状態。寸法はそのまま、見た目だけ内装らしくなる。一番相性がいい方式。',
+  'パターン1に加えて、ソファを Nano Banana の透過切り抜き画像（十字に交差させた板）で配置。軽くて速いが、近づいたり真横から見ると「板」なのが分かる。',
+  'Nano Banana で生成した360°パノラマ内装を球体に貼り、部屋の中央から見回す方式。雰囲気は一番リアルだが、歩き回る3Dではなく写真ツアー。パノラマは21:9生成のため上下が少し引き伸ばされている。'
+];
+const descEl = document.getElementById('desc');
+const savedCam = { pos:null, tgt:null };
+
+function applyPattern(n){
+  document.querySelectorAll('.pbtn').forEach(function(b){
+    b.classList.toggle('on', Number(b.dataset.p) === n);
+  });
+  descEl.textContent = descs[n];
+  panoMode = (n === 3);
+  pano.visible = panoMode;
+  room.visible = !panoMode;
+  controls.enabled = !panoMode;
+  if (panoMode){
+    savedCam.pos = camera.position.clone();
+    savedCam.tgt = controls.target.clone();
+    camera.position.set(0, 0, 0);
+    yaw = 0; pitch = 0;
+  } else {
+    if (savedCam.pos){
+      camera.position.copy(savedCam.pos);
+      controls.target.copy(savedCam.tgt);
+      savedCam.pos = null;
+    }
+    floor.material = (n >= 1) ? floorTexMat : floorPlainMat;
+    walls.forEach(function(w){ w.material = (n >= 1) ? wallTexMat : wallPlainMat; });
+    sofaGroup.visible = (n >= 2);
+  }
+}
+document.querySelectorAll('.pbtn').forEach(function(b){
+  b.addEventListener('click', function(){ applyPattern(Number(b.dataset.p)); });
+});
+applyPattern(0);
+
+addEventListener('resize', function(){
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop(function(){
+  if (panoMode){
+    const dir = new THREE.Vector3(
+      Math.sin(yaw) * Math.cos(pitch),
+      Math.sin(pitch),
+      -Math.cos(yaw) * Math.cos(pitch)
+    );
+    camera.lookAt(dir);
+  } else {
+    controls.update();
+  }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
