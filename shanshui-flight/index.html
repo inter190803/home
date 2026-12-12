@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>山水飛行 — Shanshui Flight (PoC)</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#f4f1ea;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; touch-action:none; }
+  #vignette { position:fixed; inset:0; pointer-events:none; z-index:3;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(70,72,66,0.16) 100%); }
+  #title { position:fixed; top:18px; left:16px; z-index:5; color:#2e3138; pointer-events:none;
+    writing-mode:vertical-rl; letter-spacing:0.42em; font-size:26px; font-weight:600;
+    text-shadow:0 0 8px rgba(244,241,234,.9), 0 0 2px rgba(244,241,234,.9); }
+  #title small { font-size:11px; letter-spacing:0.3em; color:#5a5e63; }
+  #help { position:fixed; left:14px; bottom:12px; z-index:5; color:#45484d; font-size:12px;
+    line-height:1.7; pointer-events:none; text-shadow:0 0 6px rgba(244,241,234,.95); }
+  #credit { position:fixed; right:14px; bottom:12px; z-index:5; color:#7a7d80; font-size:11px;
+    pointer-events:none; text-align:right; text-shadow:0 0 6px rgba(244,241,234,.95); }
+  .btn { pointer-events:auto; cursor:pointer; user-select:none; -webkit-user-select:none;
+    background:rgba(250,248,243,.78); border:1px solid rgba(70,72,66,.35); color:#33363c;
+    border-radius:999px; padding:8px 14px; font-size:13px; font-family:inherit;
+    backdrop-filter:blur(3px); }
+  .btn:active { background:rgba(230,226,216,.9); }
+  .btn.on { background:rgba(70,78,90,.82); color:#f4f1ea; }
+  #cruiseBtn { position:fixed; top:16px; right:14px; z-index:6; }
+  #touchUI { position:fixed; z-index:6; inset:auto 0 64px 0; display:none;
+    justify-content:space-between; padding:0 14px; pointer-events:none; }
+  #touchUI .grp { display:flex; gap:10px; }
+  #touchUI .btn { font-size:16px; padding:12px 16px; }
+  @media (pointer:coarse) { #touchUI { display:flex; } #help .kb { display:none; } }
+  @media (max-width:600px) {
+    #credit { bottom:124px; font-size:10px; }
+    #help { max-width:64vw; font-size:11px; }
+    #title { font-size:21px; }
+  }
+  #loader { position:fixed; inset:0; z-index:10; background:#f4f1ea; display:flex;
+    align-items:center; justify-content:center; color:#5a5e63; letter-spacing:.5em;
+    font-size:15px; transition:opacity .9s; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="title">山水飛行<small>SHANSUI FLIGHT</small></div>
+<button id="cruiseBtn" class="btn on">自動巡航：入</button>
+<div id="touchUI">
+  <div class="grp"><div class="btn" id="btnL">◀ 左</div><div class="btn" id="btnR">右 ▶</div></div>
+  <div class="grp"><div class="btn" id="btnSlow">遅く</div><div class="btn" id="btnFast">速く</div></div>
+</div>
+<div id="help">
+  <span class="kb">ドラッグ： 旋回・昇降 ／ 矢印キー： 操縦 ／ W・S： 速度<br></span>
+  ゆっくり飛ぶだけでも、景色は流れていきます
+</div>
+<div id="credit">Nano Banana 3 の山水画 × Three.js<br>OpenShanshui 風 PoC</div>
+<div id="loader">読み込み中</div>
+
+<script src="three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var PAPER = 0xf4f1ea;
+var WORLD = 2200;              // wrap size for peaks / sprites
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(PAPER);
+scene.fog = new THREE.Fog(PAPER, 200, 2600);
+
+var camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.5, 9000);
+camera.rotation.order = "YXZ";
+camera.position.set(0, 120, 520);
+
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById("app").appendChild(renderer.domElement);
+
+var manager = new THREE.LoadingManager();
+var loader = new THREE.TextureLoader(manager);
+function tex(path){
+  var t = loader.load(path);
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+function rand(a,b){ return a + Math.random()*(b-a); }
+
+/* ---------- peaks (ink billboards) ---------- */
+var peakDefs = [
+  { file:"tex/peak-a.webp", hMin:230, hMax:540, wMul:1.00, op:0.99 },
+  { file:"tex/peak-b.webp", hMin:210, hMax:480, wMul:1.00, op:0.99 },
+  { file:"tex/peak-c.webp", hMin:130, hMax:260, wMul:1.10, op:0.97 },
+  { file:"tex/peak-d.webp", hMin:250, hMax:560, wMul:1.00, op:0.99 },
+  { file:"tex/peak-e.webp", hMin:120, hMax:250, wMul:1.05, op:0.80 }
+];
+var peakTex = peakDefs.map(function(d){ return tex(d.file); });
+var peaks = [];
+var N_PEAKS = 110;
+for (var i=0;i<N_PEAKS;i++){
+  var di = Math.floor(Math.random()*peakDefs.length);
+  var def = peakDefs[di];
+  var geo = new THREE.PlaneGeometry(1,1);
+  geo.translate(0, 0.5, 0); // origin at base
+  var mat = new THREE.MeshBasicMaterial({
+    map: peakTex[di], transparent:true, depthWrite:false,
+    side: THREE.DoubleSide, opacity: def.op, fog:true
+  });
+  var m = new THREE.Mesh(geo, mat);
+  var h = rand(def.hMin, def.hMax);
+  var bx = rand(-WORLD/2, WORLD/2), bz = rand(-WORLD/2, WORLD/2);
+  if (Math.hypot(bx - 0, bz - 520) < 320){ bx += 420; } // keep the spawn vista clear
+  m.userData = {
+    h: h, def: def, texIdx: di, bx: bx, bz: bz,
+    baseY: rand(-46, -14), flip: Math.random()<0.5 ? -1 : 1
+  };
+  m.renderOrder = 2;
+  scene.add(m); peaks.push(m);
+}
+function sizePeak(m){
+  var t = peakTex[m.userData.texIdx];
+  if (!t.image || !t.image.width) return;
+  var aspect = t.image.width / t.image.height;
+  var h = m.userData.h;
+  m.scale.set(h * aspect * m.userData.def.wMul * m.userData.flip, h, 1);
+}
+
+/* ---------- far ridge ring (follows camera) ---------- */
+var ridgeTex = tex("tex/ridge-far.webp");
+var ridgeGroup = new THREE.Group();
+(function(){
+  var R = 1850;
+  for (var k=0;k<6;k++){
+    var g = new THREE.PlaneGeometry(2900, 380);
+    var mt = new THREE.MeshBasicMaterial({ map: ridgeTex, transparent:true,
+      depthWrite:false, opacity:0.8, fog:true });
+    var p = new THREE.Mesh(g, mt);
+    var ang = (k/6)*Math.PI*2;
+    p.position.set(Math.sin(ang)*R, 30, Math.cos(ang)*R);
+    p.lookAt(0, 30, 0);
+    p.renderOrder = 1;
+    ridgeGroup.add(p);
+  }
+})();
+scene.add(ridgeGroup);
+
+/* ---------- clouds: sea + drifting mist ---------- */
+var cloudTex = tex("tex/cloud.webp");
+function makeCloud(x,y,z,sx,sy,op){
+  var sm = new THREE.SpriteMaterial({ map: cloudTex, transparent:true,
+    opacity: op, depthWrite:false, fog:true, color: 0xf7fafc });
+  var s = new THREE.Sprite(sm);
+  s.position.set(x,y,z);
+  s.scale.set(sx, sy, 1);
+  s.renderOrder = 3;
+  s.userData = { bx:x, bz:z, y:y };
+  scene.add(s);
+  return s;
+}
+var seaClouds = [], mist = [];
+for (var a=0;a<120;a++){
+  seaClouds.push(makeCloud(rand(-WORLD/2,WORLD/2), rand(-6,26), rand(-WORLD/2,WORLD/2),
+    rand(420,980), rand(120,240), rand(0.30,0.52)));
+}
+for (var a2=0;a2<50;a2++){
+  seaClouds.push(makeCloud(rand(-WORLD/2,WORLD/2), rand(30,64), rand(-WORLD/2,WORLD/2),
+    rand(300,640), rand(90,180), rand(0.16,0.30)));
+}
+for (var b=0;b<42;b++){
+  mist.push(makeCloud(rand(-WORLD/2,WORLD/2), rand(40,240), rand(-WORLD/2,WORLD/2),
+    rand(200,520), rand(70,170), rand(0.05,0.13)));
+}
+/* pale disc under the cloud sea so gaps never show void */
+var disc = new THREE.Mesh(
+  new THREE.CircleGeometry(6000, 40),
+  new THREE.MeshBasicMaterial({ color: 0xeef0ea, fog:true })
+);
+disc.rotation.x = -Math.PI/2; disc.position.y = -12;
+scene.add(disc);
+
+/* ---------- flight ---------- */
+var yaw = Math.PI, pitch = 0, bank = 0;   // start facing -Z world direction of travel
+yaw = 0;
+var speed = 60, targetSpeed = 60;
+var cruise = true, lastInput = -10, elapsed = 0;
+var keys = {};
+var turnBtn = { left:false, right:false };
+
+function markInput(){ lastInput = elapsed; }
+addEventListener("keydown", function(e){
+  keys[e.code] = true; markInput();
+  if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].indexOf(e.code)>=0) e.preventDefault();
+});
+addEventListener("keyup", function(e){ keys[e.code] = false; });
+
+var dragging = false, px=0, py=0;
+var cvs = renderer.domElement;
+cvs.addEventListener("pointerdown", function(e){ dragging=true; px=e.clientX; py=e.clientY; cvs.setPointerCapture(e.pointerId); });
+cvs.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var dx = e.clientX-px, dy = e.clientY-py; px=e.clientX; py=e.clientY;
+  yaw   -= dx*0.0030;
+  pitch -= dy*0.0026;
+  pitch = Math.max(-0.42, Math.min(0.42, pitch));
+  markInput();
+});
+addEventListener("pointerup", function(){ dragging=false; });
+
+function bindHold(id, on, off){
+  var el = document.getElementById(id);
+  el.addEventListener("pointerdown", function(e){ e.preventDefault(); on(); markInput(); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ el.addEventListener(ev, off); });
+}
+bindHold("btnL", function(){ turnBtn.left=true; },  function(){ turnBtn.left=false; });
+bindHold("btnR", function(){ turnBtn.right=true; }, function(){ turnBtn.right=false; });
+document.getElementById("btnFast").addEventListener("click", function(){ targetSpeed=Math.min(175, targetSpeed+18); markInput(); });
+document.getElementById("btnSlow").addEventListener("click", function(){ targetSpeed=Math.max(12, targetSpeed-18); markInput(); });
+var cruiseBtn = document.getElementById("cruiseBtn");
+cruiseBtn.addEventListener("click", function(){
+  cruise = !cruise;
+  cruiseBtn.textContent = cruise ? "自動巡航：入" : "自動巡航：切";
+  cruiseBtn.className = cruise ? "btn on" : "btn";
+});
+
+function wrapDelta(d){ 
+  d = d % WORLD;
+  if (d >  WORLD/2) d -= WORLD;
+  if (d < -WORLD/2) d += WORLD;
+  return d;
+}
+
+window.__camera = camera; window.__scene = scene;
+var clock = new THREE.Clock();
+var fwd = new THREE.Vector3();
+var firstFrame = true;
+
+function animate(){
+  requestAnimationFrame(animate);
+  if (window.__freeze) return;
+  var dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+  var dt60 = dt*60;
+
+  /* steering */
+  var yawRate = 0;
+  if (keys["ArrowLeft"]  || keys["KeyA"] || turnBtn.left)  { yawRate += 0.55; markInput(); }
+  if (keys["ArrowRight"] || keys["KeyD"] || turnBtn.right) { yawRate -= 0.55; markInput(); }
+  if (keys["ArrowUp"])   { pitch += 0.35*dt; markInput(); }
+  if (keys["ArrowDown"]) { pitch -= 0.35*dt; markInput(); }
+  if (keys["KeyW"]) { targetSpeed = Math.min(175, targetSpeed + 60*dt); markInput(); }
+  if (keys["KeyS"]) { targetSpeed = Math.max(12,  targetSpeed - 60*dt); markInput(); }
+  yaw += yawRate*dt;
+  pitch = Math.max(-0.42, Math.min(0.42, pitch));
+
+  /* auto cruise: gentle wander + altitude hold when hands are off */
+  if (cruise && (elapsed - lastInput) > 2.0){
+    yaw += Math.sin(elapsed*0.12)*0.00016*dt60;
+    var wantPitch = Math.sin(elapsed*0.07)*0.045 + (125 - camera.position.y)*0.0006;
+    pitch += (wantPitch - pitch)*0.012*dt60;
+  }
+
+  speed += (targetSpeed - speed)*0.03*dt60;
+  camera.rotation.y = yaw;
+  camera.rotation.x = pitch;
+  var targetBank = THREE.MathUtils.clamp(-yawRate*0.38, -0.4, 0.4);
+  bank += (targetBank - bank)*0.06*dt60;
+  camera.rotation.z = bank;
+
+  camera.getWorldDirection(fwd);
+  camera.position.addScaledVector(fwd, speed*dt);
+  if (camera.position.y < 34){ camera.position.y = 34; pitch = Math.max(pitch, 0); }
+  if (camera.position.y > 330){ camera.position.y = 330; pitch = Math.min(pitch, 0); }
+
+  var cx = camera.position.x, cz = camera.position.z;
+
+  /* peaks: wrap around camera + cylindrical billboard + soft keep-out */
+  for (var i=0;i<peaks.length;i++){
+    var m = peaks[i], u = m.userData;
+    m.position.set(cx + wrapDelta(u.bx - cx), u.baseY, cz + wrapDelta(u.bz - cz));
+    m.lookAt(cx, u.baseY, cz);
+    if (!u.sized){ sizePeak(m); u.sized = true; }
+    var dx = m.position.x - camera.position.x, dz = m.position.z - camera.position.z;
+    var rr = Math.min(100, Math.max(30, u.h*0.20));
+    var d2 = dx*dx + dz*dz;
+    if (d2 < rr*rr && camera.position.y < u.baseY + u.h*0.96){
+      var d = Math.sqrt(d2) || 0.01, push = (rr - d);
+      camera.position.x -= dx/d*push;
+      camera.position.z -= dz/d*push;
+    }
+  }
+  /* clouds: wrap (mist also drifts) */
+  for (var j=0;j<seaClouds.length;j++){
+    var s = seaClouds[j];
+    s.position.set(cx + wrapDelta(s.userData.bx - cx), s.userData.y, cz + wrapDelta(s.userData.bz - cz));
+  }
+  for (var k2=0;k2<mist.length;k2++){
+    var s2 = mist[k2];
+    s2.userData.bx += dt*3.2;
+    s2.position.set(cx + wrapDelta(s2.userData.bx - cx), s2.userData.y + Math.sin(elapsed*0.1 + k2)*4, cz + wrapDelta(s2.userData.bz - cz));
+  }
+  ridgeGroup.position.set(cx, 0, cz);
+  disc.position.x = cx; disc.position.z = cz;
+
+  renderer.render(scene, camera);
+  if (firstFrame){ firstFrame = false; window.__ready = true; }
+}
+animate();
+
+manager.onLoad = function(){
+  peaks.forEach(function(m){ sizePeak(m); m.userData.sized = true; });
+  var l = document.getElementById("loader");
+  l.style.opacity = "0";
+  setTimeout(function(){ l.style.display = "none"; }, 1000);
+};
+
+addEventListener("resize", function(){
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+})();
+</script>
+</body>
+</html>
