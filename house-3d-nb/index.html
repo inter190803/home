@@ -27,7 +27,7 @@
 <body>
 <div id="app"></div>
 <div id="hud">
-  <div id="title">間取り3D × Nano Banana ― 内装の混ぜ方パターン比較（リビング想定 5.4m × 4.0m）</div>
+  <div id="title">間取り3D × Nano Banana ― 内装の混ぜ方パターン比較（リビング想定 5.4m × 4.0m）<span style="font-size:11px; color:#9fe8d2;"> v3・見下ろし対応</span></div>
   <div id="desc"></div>
 </div>
 <div id="hint">ドラッグ: 見回す ／ ホイール・ピンチ: ズーム</div>
@@ -54,10 +54,10 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x23272c);
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.05, 100);
-camera.position.set(4.8, 4.2, 5.4);
+camera.position.set(4.4, 5.6, 5.0);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.6, 0);
+controls.target.set(0, 0.2, 0);
 controls.maxPolarAngle = Math.PI * 0.55;
 controls.enableDamping = true;
 
