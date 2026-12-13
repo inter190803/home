@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>そらガラス | 今日の空が、ひと目でわかる天気アプリ</title>
+<meta name="description" content="そらガラスは、天気をガラスのカードで静かに伝える天気アプリです。気温、雨雲、風の変化を開いた瞬間に。">
+<style>
+  :root{
+    --surface:#0b1326;
+    --on-surface:#dae2fd;
+    --on-surface-variant:#c4c7c8;
+    --text:#ffffff;
+    --text-sub:#e2e8f0;
+    --glass-1:rgba(255,255,255,.10);
+    --glass-2:rgba(255,255,255,.20);
+    --glass-edge:rgba(255,255,255,.20);
+    --shadow:0 8px 32px rgba(0,0,0,.10);
+    --r-card:1rem;
+    --r-action:1.5rem;
+    --text-heading:24px;
+    --text-body:16px;
+    --text-sm:13px;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sky-1:#1e3a8a;
+    --sky-2:#7e22ce;
+    --sky-3:#db2777;
+  }
+  body[data-phase="asa"]{ --sky-1:#274690; --sky-2:#b0528a; --sky-3:#f2a65a; }
+  body[data-phase="hiru"]{ --sky-1:#1d4ed8; --sky-2:#3b82c4; --sky-3:#7dd3fc; }
+  body[data-phase="yu"]{ --sky-1:#1e3a8a; --sky-2:#7e22ce; --sky-3:#db2777; }
+  body[data-phase="yoru"]{ --sky-1:#060e20; --sky-2:#14324e; --sky-3:#304b68; }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:var(--text-body);
+    line-height:1.5;
+    color:var(--text);
+    background:var(--surface);
+    min-height:100dvh;
+  }
+  /* Living sky: a fixed gradient canvas behind everything */
+  .sky{
+    position:fixed; inset:0; z-index:-2;
+    background:linear-gradient(160deg,var(--sky-1) 0%,var(--sky-2) 52%,var(--sky-3) 115%);
+    background-size:180% 180%;
+    animation:drift 36s ease-in-out infinite alternate;
+  }
+  .sky::after{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+    background-size:5px 5px; opacity:.25;
+  }
+  @keyframes drift{
+    from{ background-position:0% 20%; }
+    to{ background-position:90% 80%; }
+  }
+  ::view-transition-old(root),::view-transition-new(root){
+    animation-duration:.45s; animation-timing-function:ease-out;
+  }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* Header */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:10;
+    transition:background-color .2s var(--ease),backdrop-filter .2s var(--ease),border-color .2s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(11,19,38,.42);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-bottom-color:var(--glass-edge);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    min-height:64px;
+  }
+  .brand{
+    font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--text);
+    text-decoration:none; white-space:nowrap;
+  }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    color:var(--text-sub); text-decoration:none; font-size:var(--text-body);
+    padding:10px 2px; display:inline-block;
+    transition:color .18s var(--ease);
+  }
+  .nav-links a:hover{ color:var(--text); }
+
+  /* Hero */
+  .hero{ padding:152px 0 24px; text-align:center; }
+  .hero h1{
+    font-size:clamp(2.6rem,7.5vw,5.2rem);
+    line-height:1.02; letter-spacing:-.04em; font-weight:700;
+    margin:0 auto 20px; max-width:16em;
+    text-wrap:balance;
+  }
+  .hero .lead{
+    font-size:18px; line-height:1.65; color:var(--text-sub);
+    max-width:34em; margin:0 auto;
+  }
+
+  /* Weather display */
+  .display{
+    margin:48px auto 0; max-width:760px; text-align:left;
+    background:var(--glass-2);
+    backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px);
+    border:1px solid var(--glass-edge); border-radius:var(--r-action);
+    box-shadow:var(--shadow);
+    padding:28px;
+  }
+  .display-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+  }
+  .place{ font-size:var(--text-heading); font-weight:600; letter-spacing:-.02em; margin:0; }
+  .cond{ color:var(--text-sub); margin:6px 0 0; font-size:var(--text-body); }
+  .temp{
+    font-size:84px; font-weight:700; line-height:.95; letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums; margin:0;
+    text-shadow:0 2px 12px rgba(0,0,0,.18);
+  }
+  .temp small{ font-size:32px; font-weight:600; vertical-align:top; }
+  .display-note{ color:var(--text-sub); margin:18px 0 0; max-width:56ch; }
+
+  /* Segmented control */
+  .segmented{
+    display:inline-flex; gap:4px; margin-top:24px; padding:4px;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--glass-edge); border-radius:var(--r-action);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  }
+  .segmented button{
+    appearance:none; border:0; cursor:pointer;
+    min-height:48px; padding:0 22px; border-radius:calc(var(--r-action) - 4px);
+    background:transparent; color:var(--text-sub);
+    font:inherit; font-size:var(--text-sm); font-weight:600; letter-spacing:.02em;
+    transition:background-color .18s var(--ease),color .18s var(--ease);
+  }
+  .segmented button:hover{ color:var(--text); }
+  .segmented button[aria-pressed="true"]{ background:var(--text); color:#2f3131; }
+
+  /* Sections */
+  section{ padding:64px 0 8px; }
+  section h2{
+    font-size:32px; font-weight:600; line-height:1.25; letter-spacing:-.02em;
+    margin:0 0 12px; text-wrap:balance;
+  }
+  section .intro{ color:var(--text-sub); max-width:65ch; margin:0 0 32px; }
+
+  /* Metric cards: asymmetric grid, never identical rows */
+  .metrics{
+    display:grid; gap:16px;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:minmax(118px,auto);
+  }
+  .card{
+    background:var(--glass-1);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-edge); border-radius:var(--r-card);
+    box-shadow:var(--shadow);
+    padding:20px;
+  }
+  .card .label{
+    font-size:var(--text-sm); font-weight:600; letter-spacing:.02em;
+    color:var(--on-surface-variant); margin:0 0 10px;
+    text-shadow:0 2px 4px rgba(0,0,0,.15);
+  }
+  .card .value{
+    font-size:var(--text-heading); font-weight:500; margin:0;
+    font-variant-numeric:tabular-nums;
+  }
+  .card .unit{ font-size:var(--text-sm); color:var(--text-sub); margin-left:4px; }
+  .card.wide{ grid-column:span 2; }
+  .card.tall{ grid-row:span 2; }
+  .card .sub{ color:var(--text-sub); font-size:var(--text-body); margin:10px 0 0; }
+
+  /* Hourly list */
+  .hours{ list-style:none; margin:0; padding:0; }
+  .hours li{
+    display:flex; align-items:baseline; gap:20px;
+    padding:12px; border-radius:.75rem;
+    transition:background-color .18s var(--ease);
+  }
+  .hours li:hover{ background:var(--glass-1); }
+  .hours .h-time{ font-weight:600; min-width:56px; font-variant-numeric:tabular-nums; }
+  .hours .h-temp{ font-weight:500; min-width:52px; font-variant-numeric:tabular-nums; }
+  .hours .h-cond{ color:var(--text-sub); }
+
+  .split{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+  }
+  .glass-panel{
+    background:var(--glass-1);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-edge); border-radius:var(--r-card);
+    box-shadow:var(--shadow); padding:20px;
+  }
+
+  /* CTA */
+  .cta{ text-align:center; padding:88px 0 96px; }
+  .cta h2{ margin-bottom:16px; }
+  .cta p{ color:var(--text-sub); max-width:52ch; margin:0 auto 32px; }
+  .btn-primary{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:48px; padding:0 28px;
+    background:var(--text); color:#2f3131;
+    font-size:var(--text-sm); font-weight:600; letter-spacing:.02em;
+    border-radius:var(--r-action); text-decoration:none; border:1px solid transparent;
+    transition:transform .18s var(--ease),background-color .18s var(--ease);
+  }
+  .btn-primary:hover{ background:#e2e2e2; }
+  .btn-primary:active{ transform:scale(.98); }
+
+  footer{
+    border-top:1px solid var(--glass-edge);
+    padding:28px 0 40px; color:var(--text-sub); font-size:var(--text-sm);
+  }
+  .foot{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+  :focus-visible{
+    outline:2px solid #ffffff; outline-offset:3px; border-radius:4px;
+  }
+
+  /* Scroll-driven reveals (Modern Web Guidance: animation-timeline) */
+  .reveal{
+    animation:rise linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 55%;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(26px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @supports not (animation-timeline: view()){
+    .reveal{ animation:none; }
+  }
+
+  @media (max-width:760px){
+    .metrics{ grid-template-columns:repeat(2,1fr); }
+    .card.wide{ grid-column:span 2; }
+    .card.tall{ grid-row:auto; }
+    .split{ grid-template-columns:1fr; }
+    .temp{ font-size:64px; }
+    .hero{ padding-top:168px; }
+    .nav{
+      flex-direction:column; align-items:flex-start; gap:2px;
+      min-height:0; padding:12px 0 10px;
+    }
+    .nav-links{ gap:20px; }
+    .nav-links a{ white-space:nowrap; font-size:14px; padding:6px 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .sky{ animation:none; }
+    .reveal{ animation:none; }
+    .segmented button,.btn-primary,.nav-links a,.hours li,header{ transition:none; }
+    ::view-transition-old(root),::view-transition-new(root){ animation:none; }
+  }
+</style>
+</head>
+<body data-phase="yu">
+<div class="sky" aria-hidden="true"></div>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#">そらガラス</a>
+    <nav aria-label="主なメニュー">
+      <ul class="nav-links">
+        <li><a href="#metrics">今日の空</a></li>
+        <li><a href="#hours">時間ごとの予報</a></li>
+        <li><a href="#about">そらガラスについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>今日の空が、ひと目でわかる</h1>
+      <p class="lead">気温も雨雲も、開いた瞬間に。そらガラスは天気をガラスのカードで静かに伝える天気アプリです。</p>
+
+      <div class="display" role="region" aria-label="現在の天気">
+        <div class="display-top">
+          <div>
+            <p class="place">堺市</p>
+            <p class="cond" id="cond">晴れ、ときどき雲</p>
+          </div>
+          <p class="temp"><span id="temp">17</span><small>°C</small></p>
+        </div>
+        <p class="display-note" id="note">夕方の光がいちばん強い時間帯です。洗濯物の取り込みは18時までが安心です。</p>
+        <div class="segmented" role="group" aria-label="時間帯の切り替え">
+          <button type="button" data-set="asa" aria-pressed="false">朝</button>
+          <button type="button" data-set="hiru" aria-pressed="false">昼</button>
+          <button type="button" data-set="yu" aria-pressed="true">夕方</button>
+          <button type="button" data-set="yoru" aria-pressed="false">夜</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="metrics">
+      <h2>今日の空の様子</h2>
+      <p class="intro">湿度や風、紫外線まで、判断に必要な数字だけを並べました。カードの大きさは、その時間帯に大切な順に変えています。</p>
+      <div class="metrics">
+        <div class="card wide reveal">
+          <p class="label">降水確率</p>
+          <p class="value"><span id="m-rain">10</span><span class="unit">%</span></p>
+          <p class="sub" id="m-rain-sub">今夜まで雨の心配はありません。</p>
+        </div>
+        <div class="card reveal">
+          <p class="label">湿度</p>
+          <p class="value"><span id="m-hum">48</span><span class="unit">%</span></p>
+        </div>
+        <div class="card tall reveal">
+          <p class="label">風</p>
+          <p class="value"><span id="m-wind">3</span><span class="unit">m/s</span></p>
+          <p class="sub" id="m-wind-sub">北西の風。自転車でも向かい風にはならない程度です。</p>
+        </div>
+        <div class="card reveal">
+          <p class="label">紫外線</p>
+          <p class="value" id="m-uv">弱い</p>
+        </div>
+        <div class="card reveal">
+          <p class="label">気圧</p>
+          <p class="value"><span id="m-pres">1018</span><span class="unit">hPa</span></p>
+        </div>
+        <div class="card wide reveal">
+          <p class="label">日の入り</p>
+          <p class="value">16時50分</p>
+          <p class="sub">帰り道が暗くなる前に、あと少しだけ明るさが残ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="split">
+        <div>
+          <h2>時間ごとの予報</h2>
+          <p class="intro">今夜から明日の朝まで。気温の変化がゆるやかなので、服装は夕方のままで大丈夫です。</p>
+        </div>
+        <div class="glass-panel reveal">
+          <ul class="hours">
+            <li><span class="h-time">18時</span><span class="h-temp">16°C</span><span class="h-cond">晴れ</span></li>
+            <li><span class="h-time">20時</span><span class="h-temp">14°C</span><span class="h-cond">晴れ</span></li>
+            <li><span class="h-time">22時</span><span class="h-temp">12°C</span><span class="h-cond">雲が少し</span></li>
+            <li><span class="h-time">0時</span><span class="h-temp">11°C</span><span class="h-cond">雲が少し</span></li>
+            <li><span class="h-time">3時</span><span class="h-temp">9°C</span><span class="h-cond">晴れ</span></li>
+            <li><span class="h-time">6時</span><span class="h-temp">8°C</span><span class="h-cond">晴れ、冷え込みます</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>そらガラスについて</h2>
+      <p class="intro">天気アプリは数字の多さで競いがちです。そらガラスは逆に、今日の判断に必要なものだけを残しました。開いて、見て、閉じる。その数秒が静かであることを大切にしています。</p>
+    </section>
+
+    <div class="cta">
+      <h2>明日の朝の空を、受け取る</h2>
+      <p>毎朝7時、その日の天気と服装の目安を1通だけ送ります。広告メールは送りません。</p>
+      <a class="btn-primary" href="#about">無料で始める</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>そらガラス</span>
+    <span>このページはデザインキットのデモです。天気の数値はサンプルです。</span>
+  </div>
+</footer>
+
+<script>
+  var DATA = {
+    asa:  { temp:"9",  cond:"晴れ、冷え込みます", note:"朝の空気は澄んでいます。出かける前に上着を1枚足してください。", rain:"0",  rainSub:"午前中は雨の心配はありません。", hum:"62", wind:"2", windSub:"ほぼ無風。洗濯物がよく乾きます。", uv:"弱い", pres:"1021" },
+    hiru: { temp:"15", cond:"晴れ", note:"日差しが安定しています。外で過ごすのに向いた時間帯です。", rain:"0",  rainSub:"午後も雨の心配はありません。", hum:"44", wind:"3", windSub:"南の風、弱めです。", uv:"中程度", pres:"1020" },
+    yu:   { temp:"17", cond:"晴れ、ときどき雲", note:"夕方の光がいちばん強い時間帯です。洗濯物の取り込みは18時までが安心です。", rain:"10", rainSub:"今夜まで雨の心配はありません。", hum:"48", wind:"3", windSub:"北西の風。自転車でも向かい風にはならない程度です。", uv:"弱い", pres:"1018" },
+    yoru: { temp:"12", cond:"晴れ、星が見えます", note:"雲が少なく、星の見える夜です。明日の朝は冷え込むので、暖かくしてお休みください。", rain:"10", rainSub:"夜明けまで雨の心配はありません。", hum:"57", wind:"2", windSub:"風は収まっています。", uv:"なし", pres:"1019" }
+  };
+  function applyPhase(key){
+    var d = DATA[key];
+    document.body.dataset.phase = key;
+    document.getElementById("temp").textContent = d.temp;
+    document.getElementById("cond").textContent = d.cond;
+    document.getElementById("note").textContent = d.note;
+    document.getElementById("m-rain").textContent = d.rain;
+    document.getElementById("m-rain-sub").textContent = d.rainSub;
+    document.getElementById("m-hum").textContent = d.hum;
+    document.getElementById("m-wind").textContent = d.wind;
+    document.getElementById("m-wind-sub").textContent = d.windSub;
+    document.getElementById("m-uv").textContent = d.uv;
+    document.getElementById("m-pres").textContent = d.pres;
+    var btns = document.querySelectorAll(".segmented button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].dataset.set === key ? "true" : "false");
+    }
+  }
+  var buttons = document.querySelectorAll(".segmented button");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function(){
+      var key = this.dataset.set;
+      if (document.body.dataset.phase === key) return;
+      if (document.startViewTransition) {
+        document.startViewTransition(function(){ applyPhase(key); });
+      } else {
+        applyPhase(key);
+      }
+    });
+  }
+  var header = document.getElementById("site-header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+</script>
+</body>
+</html>
