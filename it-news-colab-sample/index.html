@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITニュース Colab版サンプル（品質確認用）</title>
+<style>
+body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; background: #f6f7f9; color: #1a1d21; line-height: 1.75; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+header.top { background: #123c5e; color: #fff; padding: 28px 20px; border-radius: 10px; }
+header.top h1 { margin: 0 0 8px; font-size: 1.5rem; }
+header.top p { margin: 4px 0; font-size: .92rem; opacity: .92; }
+section { background: #fff; border: 1px solid #dde1e6; border-radius: 10px; padding: 20px; margin-top: 20px; }
+h2.st { border-left: 5px solid #123c5e; padding-left: 10px; font-size: 1.2rem; margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border: 1px solid #ccd2d9; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #eef2f6; }
+.fail { color: #b3261e; font-weight: bold; }
+article.art { border-top: 1px solid #e2e6ea; padding: 14px 0; }
+.meta { font-size: .78rem; color: #5b6470; display: flex; gap: 12px; flex-wrap: wrap; }
+.cat { background: #e8eef4; border-radius: 4px; padding: 0 6px; font-weight: bold; color: #123c5e; }
+.cat2 { color: #5b6470; font-size: .78rem; }
+h4.ttl { margin: 6px 0; font-size: 1.05rem; }
+h4.sec { margin: 12px 0 4px; font-size: .95rem; color: #123c5e; }
+p.sum { color: #333; background: #f4f6f8; padding: 8px 10px; border-radius: 6px; font-size: .9rem; }
+p.bullet { margin: 2px 0 2px 1em; }
+.srcs { font-size: .8rem; color: #5b6470; margin-top: 8px; }
+.srcs ul { margin: 2px 0; padding-left: 18px; }
+ul.heads li { margin: 3px 0; }
+.dossier { font-size: .9rem; }
+.dossier h3 { background: #eef2f6; padding: 6px 10px; border-radius: 6px; font-size: 1rem; }
+.dossier h4 { color: #123c5e; margin-bottom: 4px; }
+.dossier ul { margin: 4px 0 10px; }
+.note { background: #fff8e1; border: 1px solid #e6cf8a; border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+a { color: #0b5cad; }
+details > summary { cursor: pointer; font-weight: bold; color: #123c5e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>ITニュース Colab版サンプル</h1>
+<p>ITニュース日次生産の主経路である Colab 経路（Qwen3-14B-FP8 / vLLM / Colab L4）の成果物を、加工せずそのまま掲載した品質確認用ページです。</p>
+<p>通常公開されている IT ニュースは、Colab 経路が門番チェックで不合格となったため、フォールバック（直接 agy）版です。このページは「Colab 版は実際どの水準か」を直接見るためのものです。</p>
+</header>
+
+<section>
+<h2 class="st">現状サマリー（3日分）</h2>
+<table>
+<tr><th>対象日</th><th>Colab 経路の到達点</th><th>門番チェック</th><th>実際に公開された版（フォールバック）</th></tr>
+<tr>
+<td>2026-12-11 分<br>（品質トライアル）</td>
+<td>ステージ2（執筆）まで到達。本文20本＋動画2本を生成し、機械検証も PASS。<strong>ただしこれは比較用のトライアルで、公開はされていない</strong></td>
+<td>ハード条件は充足（切替可能と判断された回）</td>
+<td>本文20本＋動画2本（同日の Antigravity 経路）</td>
+</tr>
+<tr>
+<td>2026-12-13 分<br>（対象: 12-12 07:00〜12-13 07:00）</td>
+<td>ステージ1（収集）止まり。<strong>記事は生成されていない</strong></td>
+<td><span class="fail">不合格</span>: 候補18件（ノルマ30未達）、AI関連0件、期間外候補1件が混入</td>
+<td>本文13本＋動画3本</td>
+</tr>
+<tr>
+<td>2026-12-14 分<br>（対象: 12-13 07:00〜12-14 07:00）</td>
+<td>ステージ1（収集）止まり。<strong>記事は生成されていない</strong></td>
+<td><span class="fail">不合格</span>: 記事化候補6件のみ、AI関連2件（最低10未達）。生候補49件を関連性ゲートで落とし過ぎた</td>
+<td>本文9本＋動画2本</td>
+</tr>
+</table>
+<p>つまり、本番運用の2日（12-13・12-14 分）はどちらも「収集の時点で薄すぎて記事化に進めなかった」状態です。Colab が書いた記事本文が存在するのは 12-11 のトライアル分のみで、それを次のセクションに全文掲載します。</p>
+</section>
+
+<section>
+<h2 class="st">2026-12-11 分トライアル: Colab が書いた記事（全文）</h2>
+<p>Colab ドシエ（選択20トピック＋動画2件）から生成された全22本です。機械検証（validate_integrated）は PASS でした。本文の平均文字数は Colab 版 848字に対し、同日に公開された版は 1,153字（Colab は約74%）。動画記事は特に薄く、公開版の約36%でした。タイトルの具体性（KB番号などの識別子の欠落）や「パッチ月曜日」という誤訳もトライアルで見つかっています。</p>
+<h3>本文 20本</h3>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 604 字</span><span>ID 433</span></div>
+<h4 class="ttl">IIS リモートコード実行脆弱性 CVE-2026-105519に関する注意喚起</h4>
+<p class="sum">Microsoft Internet Information Services (IIS) にリモートコード実行脆弱性が発見され、Windows環境のセキュリティ管理に直結するため、注意が必要です。</p>
+<h4 class="sec">IISのリモートコード実行脆弱性が発見</h4><p>Microsoft Internet Information Services (IIS) に、リモートコード実行（RCE）脆弱性が発見されました。この脆弱性は、不適切なパス等価性の解決により、ネットワークを介して攻撃者がコードを実行できる可能性があります。</p><h4 class="sec">脆弱性の仕組みと影響</h4><p>この脆弱性は、IISが特定のパスの処理において不適切な等価性を解決することで発生します。これにより、攻撃者は遠隔からコードを実行できるため、システムの制御を取得するリスクがあります。</p><h4 class="sec">Microsoft Security Response Center（MSRC）からの発表</h4><p>MSRCが2026年12月11日に発表した情報によると、この脆弱性はCVE-2026-105519として登録されています。詳細な影響範囲や修正方法については、Microsoftの公式情報が提供されています。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- IISを導入・運用している環境では、セキュリティアップデートの適用を優先的に検討する必要があります。</p><p>- 脆弱性の影響範囲を確認し、該当するIISのバージョンや構成を特定する。</p><p>- Microsoftの公式サポートページで、修正パッチまたはワークアラウンドの情報を確認する。</p><p>- パッチ適用後は、セキュリティ状況を監視し、異常がないかを確認する。</p>
+<div class="srcs">出典:<ul><li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519" target="_blank" rel="noopener">MSRC Blog — CVE-2026-105519 Microsoft Internet Information Services Remote Code Execution Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 652 字</span><span>ID 434</span></div>
+<h4 class="ttl">IIS脆弱性CVE-2026-105519に対応するWindows 11の更新が公開</h4>
+<p class="sum">Microsoftは、IISの重大な脆弱性CVE-2026-105519を悪用する攻撃に対応するWindows 11の更新を公開しました。対応するKB5143579の導入が急務です。</p>
+<h4 class="sec">IIS脆弱性CVE-2026-105519に対応するWindows 11の更新が公開</h4><p>Microsoftは、IIS（Internet Information Services）に存在する重大な脆弱性CVE-2026-105519を悪用する攻撃に対応するため、Windows 11向けの更新（KB5143579）を緊急に公開しました。この脆弱性は、リモートコード実行（RCE）を引き起こす可能性があり、攻撃者が利用しているとの情報も出ています。</p><h4 class="sec">Windows 11の非バンド更新が公開</h4><p>Microsoftは、サポート対象のWindows 11のバージョン向けに、2つの非バンド（OOB）更新（KB5143579とKB5143578）を公開しました。KB5143579は、IISの脆弱性CVE-2026-105519に対応するもので、導入が強く推奨されています。一方、KB5143578は、その他の改善や修正を含む更新です。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **KB5143579の導入が緊急性を持つ**。攻撃が既に確認されているため、IISを運用している環境では即時対応が求められる。</p><p>- プロダクトのバージョンに応じて、KB5143579が適用可能かどうかを確認する必要がある。</p><p>- Windows Updateを通じて自動的に適用される場合もあるが、手動で確認・適用することを推奨する。</p><p>- IISが導入されていない環境では、この更新は不要だが、導入されている場合は必ず確認すること。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.neowin.net/news/microsoft-outs-guidance-on-windows-11-kb5143579-for-exploited-iis-cve-2026-105519/?utm_source=rss" target="_blank" rel="noopener">Neowin — Microsoft outs guidance on Windows 11 KB5143579 for exploited IIS CVE-2026-105519</a></li><li><a href="https://www.neowin.net/news/microsoft-releases-windows-11-out-of-band-updates-kb5143579-and-kb5143578/?utm_source=rss" target="_blank" rel="noopener">Neowin — Microsoft releases Windows 11 out-of-band updates KB5143579 and KB5143578</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 806 字</span><span>ID 435</span></div>
+<h4 class="ttl">緊急更新でIIS脆弱性を修正 MicrosoftがWindows向けに発表</h4>
+<p class="sum">Microsoftは、アクティブに悪用されているIISの脆弱性を修正する緊急更新を公開しました。サポート対象のすべてのWindows 11、Windows 10、Windows Serverに影響があります。</p>
+<h4 class="sec">緊急更新でIISの重大な脆弱性を修正</h4><p>Microsoftは、アクティブに悪用されているInternet Information Services (IIS)の脆弱性を修正するための緊急更新を公開しました。この脆弱性（CVE-2026-105519）は、公開されており、インターネット接続されたIISサーバーや、機密アプリケーションをホストするシステムを標的とした攻撃に利用されています。</p><h4 class="sec">脆弱性の影響</h4><p>この脆弱性を悪用することで、認証されていない攻撃者が特定のアプリケーションのアクセス制限をバイパスできる可能性があります。アプリケーションの構成によっては、機密情報の暴露、保護された機能へのアクセス、サービスの停止、またはリモートコード実行が可能になります。</p><h4 class="sec">緊急更新の内容</h4><p>Microsoftは、この脆弱性に対して「out-of-band」のセキュリティ更新を公開しました。これは通常のパッチ月曜日の更新とは別に発行されたもので、IISサーバーを完全に保護するにはこの更新のインストールが必要です。</p><h4 class="sec">既存のIIS脆弱性への対応</h4><p>12月のパッチ月曜日にMicrosoftが公開した更新では、すでにIISサーバーに影響を与える2つの重大な脆弱性（CVE-2026-142748およびCVE-2026-145705）を修正していました。今回の緊急更新は、それらの修正とは別に必要です。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **緊急更新の適用が必須**：IISサーバーを運用している環境では、この更新を速やかに適用することが強く推奨されます。</p><p>- **影響範囲**：サポート対象のWindows 11、Windows 10、Windows Serverすべてに影響があります。</p><p>- **悪用の実績あり**：この脆弱性はすでに攻撃に利用されているため、セキュリティ対策の優先度は非常に高いです。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.thurrott.com/windows/344755/microsoft-releases-emergency-windows-updates-to-fix-actively-exploited-iis-vulnerability" target="_blank" rel="noopener">Thurrott.com — Microsoft Releases Emergency Windows Updates to Fix Actively Exploited IIS Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 704 字</span><span>ID 436</span></div>
+<h4 class="ttl">WindowsのMicrosoft AutoUpdateに権限昇格脆弱性が発見</h4>
+<p class="sum">Microsoft AutoUpdate (MAU) に権限昇格脆弱性 CVE-2026-145713 が発見され、Windows環境のセキュリティ管理に影響を与える可能性がある。修正パッチの適用が推奨される。</p>
+<h4 class="sec">WindowsのMicrosoft AutoUpdateに権限昇格脆弱性が発見</h4><p>Microsoft AutoUpdate (MAU) に、権限昇格脆弱性 CVE-2026-145713 が発見された。この脆弱性は、認証された攻撃者がローカルで権限を昇格できる可能性がある。</p><h4 class="sec">脆弱性の概要と影響範囲</h4><p>この脆弱性は、Microsoft AutoUpdate (MAU) に存在する相対パストラバーサルの問題によるもの。攻撃者はこの問題を悪用して、本来は制限されたアクセスを持つユーザーでも、管理者権限を取得できる可能性がある。</p><h4 class="sec">Microsoftの公式発表と対応</h4><p>Microsoft Security Response Center (MSRC) が2026年12月11日に公式にこの脆弱性を公表。修正パッチの適用が推奨されている。具体的な影響範囲については、Microsoft AutoUpdateを使用しているWindows環境が対象となる。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **修正パッチの適用が必須**：Microsoft AutoUpdateを使用している環境では、早急に修正パッチを適用する。</p><p>- **脆弱性の確認方法**：Microsoft Security Update Guideで該当するCVE情報を確認し、影響を判断。</p><p>- **セキュリティ監視の強化**：ローカルでの権限昇格を防ぐため、アクセス制限や異常なプロセスの監視を強化する。</p><p>- **アップデートの自動化設定**：Microsoft AutoUpdateの設定を確認し、自動更新が有効になっているかを確認。</p>
+<div class="srcs">出典:<ul><li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713" target="_blank" rel="noopener">MSRC Blog — CVE-2026-145713 Microsoft AutoUpdate (MAU) Elevation of Privilege Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 1146 字</span><span>ID 437</span></div>
+<h4 class="ttl">Windows 12月月例更新によるBluetooth問題</h4>
+<p class="sum">Windows 11の12月月例更新（KB5135566）でBluetoothのHands-Free Profile（HFP）機能が動作しなくなる不具合が確認された。Microsoftは原因を把握し、修正を進めている。</p>
+<h4 class="sec">Windows 12月月例更新でBluetoothのHands-Free機能が動作しない</h4><p>Microsoftは2026年12月10日に、Windows 11の12月月例更新（KB5135566）でBluetoothのHands-Free Profile（HFP）機能に不具合が生じていることを確認した。この問題により、Bluetooth経由で電話をかける機能が利用できなくなる。</p><h4 class="sec">Bluetooth Hands-Free Profileの不具合内容</h4><p>KB5135566の更新を適用した一部のWindows 11デバイスでは、Bluetooth Hands-Free Profile（HFP）の機能が正常に動作しない。これにより、Phone Linkなどのアプリで電話をかける機能が使用不可になる。ただし、Bluetoothデバイスとのペアリングや接続は問題なく行われる。</p><h4 class="sec">Microsoft Phone Linkの影響と対応</h4><p>Phone Linkアプリを使用しているユーザーでは、iPhoneやAndroid端末との接続時にダイヤルパッドが表示されなかったり、エラーメッセージ「We couldn&#x27;t connect to your mobile device」が表示される可能性がある。ただし、通知やメッセージの機能は正常に動作する。</p><h4 class="sec">Microsoftが修正を進めている</h4><p>Microsoftはこの問題を認識し、修正を進めている。また、Phone Linkアプリの更新も計画しており、Bluetooth経由での通話機能を復元する予定である。IT管理者は、回避策が必要な場合はMicrosoftのビジネスサポートチームに連絡するよう求められている。</p><h4 class="sec">他のBluetooth関連の修正も進行中</h4><p>Microsoftは、Bluetoothヘッドホンユーザーがプロファイルの切り替えにより音質が低下する問題の修正も進めている。また、過去の更新でUSBオーディオデバイスの問題や、Intel Smart Sound Technology（SST）ドライバとの不具合の修正も実施している。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **Bluetooth Hands-Free機能が動作しない**：KB5135566の更新適用後、Phone Linkなどのアプリで通話機能が利用不可になる可能性がある。</p><p>- **Microsoft Phone Linkの修正が待機中**：修正版のPhone Linkアプリがリリースされるまで、通話機能が使用できない。</p><p>- **回避策の確認が必要**：IT管理者は、Microsoftのビジネスサポートチームに連絡して回避策を確認する必要がある。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/" target="_blank" rel="noopener">BleepingComputer — Microsoft confirms Bluetooth issues after December Windows updates</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 614 字</span><span>ID 438</span></div>
+<h4 class="ttl">Windows Admin Centerに権限昇格脆弱性が発見、セキュリティ対策が求められる</h4>
+<p class="sum">Windows Admin Centerに権限昇格脆弱性CVE-2026-145711が発見され、ネットワーク経由での攻撃リスクが指摘されている。Microsoftが公式に情報公開しており、セキュリティ対策の実施が重要である。</p>
+<h4 class="sec">Windows Admin Centerに権限昇格脆弱性が発見</h4><p>Windows Admin Centerに、ネットワーク経由で権限を昇格させることが可能な脆弱性CVE-2026-145711が発見されました。Microsoft Security Response Center（MSRC）が2026年12月11日に公式に情報公開しています。</p><h4 class="sec">脆弱性の詳細と影響範囲</h4><p>この脆弱性は、相対パストラバーサル（relative path traversal）によって発生し、権限を持つユーザーがネットワーク経由でさらに高い権限を取得できる可能性があります。Microsoftが公開した情報によると、Windows Admin Centerを使用する環境が影響を受ける可能性があります。</p><h4 class="sec">対応策とパッチ情報</h4><p>Microsoftは、この脆弱性を修正するためのセキュリティアップデートを提供しています。具体的なアップデートの公開日や適用条件については、MSRCの公式情報やMicrosoft Update Guideを参照してください。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- 脆弱性の修正パッチを適用しているか確認する。</p><p>- Windows Admin Centerを運用している環境がある場合、影響を受ける可能性があるため、セキュリティ状況を点検する。</p><p>- パッチ適用のスケジュールを確認し、緊急性に応じて優先的に適用する。</p>
+<div class="srcs">出典:<ul><li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711" target="_blank" rel="noopener">MSRC Blog — CVE-2026-145711 Windows Admin Center Elevation of Privilege Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 610 字</span><span>ID 439</span></div>
+<h4 class="ttl">Windows DFSに権限昇格脆弱性CVE-2026-145712が発見</h4>
+<p class="sum">Windows Distributed File System (DFS) に権限昇格脆弱性が発見され、Microsoftが修正パッチを公開しました。セキュリティ管理者は早急な対応が求められます。</p>
+<h4 class="sec">Windows DFSに権限昇格脆弱性が発見</h4><p>Microsoft Security Response Center（MSRC）は、Windows Distributed File System（DFS）に権限昇格脆弱性が存在することを発表しました。この脆弱性は、ローカルにアクセスできる攻撃者が、適切な権限を持つユーザーとして動作する可能性があります。</p><h4 class="sec">脆弱性の概要</h4><p>この脆弱性は、DFSのメモリ操作に起因する「Out-of-bounds read」によって引き起こされます。攻撃者は、この問題を悪用してシステム上で管理者権限を取得できる可能性があります。</p><h4 class="sec">対応情報と修正状況</h4><p>Microsoftは、この脆弱性を修正するためのセキュリティアップデートを公開しています。具体的な修正内容や影響を受けるWindowsのバージョンについては、MSRCの公式サイトで確認できます。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- 修正パッチを適用していない環境では、DFSを介した攻撃に脆弱性があります。</p><p>- 環境にDFSが導入されている場合、修正パッチの適用が必須です。</p><p>- Microsoftの公式サイト（https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712）で、影響を受けるWindowsのバージョンと修正方法を確認してください。</p>
+<div class="srcs">出典:<ul><li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712" target="_blank" rel="noopener">MSRC Blog — CVE-2026-145712 Windows Distributed File System (DFS) Elevation of Privilege Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 962 字</span><span>ID 440</span></div>
+<h4 class="ttl">Windows Server 2025 帯域外ホットパッチ「KB5143439」に関する情報</h4>
+<p class="sum">Windows Server 2025向けの帯域外ホットパッチ「KB5143439」が公開され、IISの脆弱性を修正する。管理者はこの更新を早期に適用することを推奨される。</p>
+<h4 class="sec">Windows Server 2025 帯域外ホットパッチ「KB5143439」の公開</h4><p>Microsoftは、Windows Server 2025向けの帯域外ホットパッチ「KB5143439」を公開しました。この更新は、Internet Information Services (IIS)に存在する脆弱性を修正するもので、セキュリティ上の緊急性が高いため、早期適用が推奨されています。</p><h4 class="sec">帯域外ホットパッチの特徴と適用方法</h4><p>帯域外ホットパッチは通常の月次更新とは異なり、緊急性が高いセキュリティ修正を迅速に提供するための手段です。この更新は、Windows Server 2025を管理するIT管理者が、Microsoftの公式リリース情報ページから直接入手可能です。適用方法は、通常のWindows Updateプロセスと同様に、グループポリシーやWindows Update for Businessを通じて実施できます。</p><h4 class="sec">修正対象の脆弱性の概要</h4><p>修正対象のIIS脆弱性については、具体的な詳細は公式情報に記載されていませんが、帯域外ホットパッチが発行されたことから、攻撃者がリモートでコードを実行できる可能性がある深刻な問題と推測されます。IISはWebサーバーとして広く利用されており、この脆弱性が悪用されると、多くのシステムに影響を及ぼす可能性があります。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **脆弱性修正の適用期限**: 帯域外ホットパッチは通常の月次更新よりも優先的に適用されるべきです。IISを稼働させる環境では、直ちにこの更新を適用することを推奨します。</p><p>- **適用方法の確認**: Windows Updateの設定やグループポリシーの構成が、帯域外ホットパッチを適切に取得・適用できる状態であるかを確認してください。</p><p>- **影響範囲の確認**: IISを使用しているサーバーが存在する場合、該当のホストにこのホットパッチを適用する必要があります。</p><p>Microsoftは、Windows Server 2025のセキュリティと安定性を維持するため、継続的に更新を提供しています。管理者は、公式リリース情報ページを定期的に確認し、最新のセキュリティ修正を適用することが重要です。</p>
+<div class="srcs">出典:<ul><li><a href="https://learn.microsoft.com/en-us/windows/release-health/" target="_blank" rel="noopener">Windows Release Health — Message center</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 1274 字</span><span>ID 441</span></div>
+<h4 class="ttl">Windows印刷バグ修正（2026年12月）</h4>
+<p class="sum">Microsoftは2026年11月のセキュリティアップデートで発生した印刷バグを、12月のPatch Tuesdayで修正した。このバグにより、複雑なフォーマットを持つドキュメントの印刷が失敗する可能性があった。</p>
+<h4 class="sec">Windows印刷バグ修正（2026年12月）</h4><p>Microsoftは2026年11月のセキュリティアップデートで発生した印刷バグを、12月のPatch Tuesdayで修正した。このバグにより、複雑なフォーマットを持つドキュメントの印刷が失敗する可能性があった。</p><h4 class="sec">2026年11月のアップデートで発生した印刷問題</h4><p>2026年11月に公開されたセキュリティアップデートにより、Windows 10以降およびWindows Server 2016以降で印刷エラーが発生した。特に、Microsoft WordドキュメントをWindows GDI経由で印刷する際に、画面では正常に表示されるが印刷時に失敗するケースがあった。</p><h4 class="sec">バグの原因</h4><p>この問題は、ドキュメント内にゼロの高さまたは幅を持つ画像が含まれている場合に発生した。このような画像は、水印やレイアウトの位置決め、ドキュメント生成ツールで使用されることがある。このため、画面では正常に見えるドキュメントでも印刷時に失敗する可能性があった。</p><h4 class="sec">修正方法</h4><p>Microsoftは2026年12月の累積アップデートでこの問題を修正した。修正は以下のアップデートに含まれている。</p><p>| OS | 修正アップデート |</p><p>|---|---|</p><p>| Windows 11 | https://support.microsoft.com/help/5135566 |</p><p>| Windows Server 2025 | https://support.microsoft.com/help/5134635 |</p><p>| Windows Server 2022 | https://support.microsoft.com/help/5133464 |</p><p>| Windows 10 | http://support.microsoft.com/help/5134642 |</p><h4 class="sec">類似の過去の問題</h4><p>これはMicrosoftがWindowsアップデートで印刷関連の問題を引き起こしたわけではない初めてのケースではない。2025年3月にはUSBプリンタがランダムなテキストを印刷する問題があり、2025年7月には「Print to PDF」機能の不具合が修正された。さらに2026年8月の.NET Frameworkのアップデートでは、Windows Presentation Foundation（WPF）で構築されたアプリケーションの印刷やPDF出力が失敗する問題もあった。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **印刷が失敗するドキュメントが存在する場合**、2026年12月の累積アップデートを適用することを確認する。</p><p>- **ゼロの高さまたは幅を持つ画像を含むドキュメント**が業務で使用されている場合は、アップデート後も問題が発生する可能性があるため、テスト環境での確認を推奨する。</p><p>- **ドキュメント生成ツールやフォーマットツール**を使用している場合、アップデート後も正常に動作するかを確認する。</p>
+<div class="srcs">出典:<ul><li><a href="https://petri.com/windows-printing-bug-in-november-security-updates-fixed/" target="_blank" rel="noopener">Petri IT Knowledgebase — Windows Printing Bug in November Security Updates Fixed</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 572 字</span><span>ID 442</span></div>
+<h4 class="ttl">Microsoft EdgeでManifest V2拡張機能サポートが廃止へ</h4>
+<p class="sum">Microsoft EdgeがManifest V2拡張機能のサポートを2027年4月までに廃止し、Manifest V3への移行が進む。Windows環境での管理に影響を与えるため、準備が必要。</p>
+<h4 class="sec">Microsoft EdgeでManifest V2拡張機能サポートが廃止へ</h4><p>Microsoft Edgeは、2027年4月までにManifest V2（MV2）拡張機能のサポートを完全に廃止し、Manifest V3（MV3）への移行を進める。移行の開始は2027年1月から行われる。</p><h4 class="sec">廃止スケジュールと対象環境</h4><p>Microsoft EdgeのMV2サポート廃止は、2027年1月から開始され、2027年4月までにすべての環境で完了する予定。対象となる環境には、一般向け、GCC、GCC High、DoDが含まれる。</p><h4 class="sec">オーガナイゼーションへの影響</h4><p>MV2拡張機能は、企業環境でも2027年4月までに動作しなくなるため、拡張機能の動作確認や移行準備が必要。Microsoft 365 Message CenterのMC1467356で詳細情報を確認できる。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- 2027年4月までにMV2拡張機能が動作しなくなるため、導入済みの拡張機能がMV3に適合しているか確認する。</p><p>- 拡張機能の開発者やベンダーに連絡し、更新・代替手段を確認する。</p><p>- Microsoft 365 Message CenterのMC1467356で、具体的な移行ガイドラインを確認する。</p><h4 class="sec">実務への影響と確認ポイント</h4>
+<div class="srcs">出典:<ul><li><a href="https://mc.merill.net/message/MC1585913" target="_blank" rel="noopener">Microsoft 365 Message Center Archive（mc.merill.net） — MC1585913: Reminder: Deprecation for Manifest V2 (MV2) browser extensions support in Microsoft Edge</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 557 字</span><span>ID 443</span></div>
+<h4 class="ttl">Windows 11 OOBE設定の管理強化がMicrosoftから発表</h4>
+<p class="sum">MicrosoftはWindows 11の初期設定（OOBE）におけるIT管理者の制御を強化する更新を発表しました。この変更により、更新経験をより効率的に管理できるようになります。</p>
+<h4 class="sec">Windows 11 OOBE設定の管理強化がMicrosoftから発表</h4><p>Microsoftは、Windows 11の初期設定（OOBE）におけるIT管理者の制御を強化する更新を発表しました。この変更により、更新経験をより効率的に管理できるようになります。</p><h4 class="sec">OOBEにおけるIT管理者の制御強化</h4><p>OOBE（Out-of-Box Experience）は、ユーザーが初めてWindowsを起動した際に実行される初期設定プロセスです。Microsoftは、このプロセスにおけるIT管理者の制御を強化し、企業環境における導入・運用の効率化を図るとしています。</p><h4 class="sec">更新経験の最適化</h4><p>今回の変更により、IT管理者はOOBEの進行をより柔軟に制御できるようになります。例えば、特定の設定を事前に構成したり、ユーザーが設定を変更できる項目を制限したりすることが可能になります。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- OOBEの管理設定を変更する際は、最新のグループポリシーや設定テンプレートを確認すること。</p><p>- 新しい管理機能を有効にするために、Windows 11の最新バージョンへのアップグレードを検討すること。</p><p>- IT管理者の操作手順に合わせて、OOBEのカスタマイズ設定をテスト環境で事前に確認すること。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.neowin.net/news/microsoft-gives-it-admins-more-control-in-windows-11-oobe/?utm_source=rss" target="_blank" rel="noopener">Neowin — Microsoft gives IT admins more control in Windows 11 OOBE</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">windows</span><span>本文</span><span>本文 827 字</span><span>ID 444</span></div>
+<h4 class="ttl">AI時代のWindows業務開発におけるセキュリティ対応の重要性</h4>
+<p class="sum">AI時代のWindows業務開発において、セキュリティ対応の重要性が高まっている。過去の技術と最新のセキュリティリスクの両方を考慮した対応が求められている。</p>
+<h4 class="sec">AI時代のWindows業務開発におけるセキュリティ対応の重要性</h4><p>AI時代のWindows業務開発において、セキュリティ対応の重要性が高まっている。最近の技術動向では、Node.js、Java、VBScriptなど、多くの基盤技術にセキュリティ脆弱性が発見され、対応が急務となっている。</p><h4 class="sec">最近のセキュリティリスクと対応</h4><p>2026年12月のWindows Updateでは、1,329件の脆弱性が修正され、そのうち107件が「緊急」レベルと判定されている。このように、セキュリティリスクは日に日に増加しており、特に過去の技術やサポート終了したバージョンの使用は、リスクの増大につながる。</p><h4 class="sec">サポート終了バージョンのリスク</h4><p>Node.jsの公式発表によると、サポート終了（EoL）バージョンは、セキュリティリリースのたびに影響を受け続ける。つまり、EoLバージョンを継続的に使用する場合、今後もすべてのセキュリティリスクに晒され続けることになる。</p><h4 class="sec">AIによる差分解析の影響</h4><p>AIはセキュリティ修正の差分解析を迅速かつ正確に行えるため、攻撃側にとっても有利に働く。これにより、防御側は常に最新の情報と対応を検討する必要がある。</p><h4 class="sec">旧技術のリスクと対応</h4><p>VBScriptやASPなど、30年以上前の技術も今なお一部の現場で使われている。これらは「IT業界の付喪神」と呼ばれるが、セキュリティリスクが高いため、今後は最新技術への移行が求められている。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- サポート終了バージョンの使用は、セキュリティリスクが高いため、移行を検討する。</p><p>- Windows Server 2028では、WSUSやSMB 1.0、VBScriptなどが削除されるため、事前に代替手段を検討する。</p><p>- 定期的なセキュリティアップデートと脆弱性の確認を徹底する。</p><p>- 旧技術の使用は、リスクが高いため、技術移行の検討が必要である。</p>
+<div class="srcs">出典:<ul><li><a href="https://forest.watch.impress.co.jp/docs/serial/aistream/2163567.html" target="_blank" rel="noopener">窓の杜 — 「Node.js」「 Java」「VB」……。セキュリティの嵐のなかで“付喪神”を祓うには ――AI時代のWindows業務開発の過去未来（2）【生成AIストリーム】</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">defender</span><span>本文</span><span>本文 1363 字</span><span>ID 445</span></div>
+<h4 class="ttl">Microsoft Defender対象のASP.NET脆弱性「NemesIIS」（CVE-2026-142748）緊急対応が必要</h4>
+<p class="sum">Microsoft .NET FrameworkとASP.NETに影響を与える重大なコードインジェクション脆弱性「NemesIIS」（CVE-2026-142748）が発見され、CISAが緊急対応を呼びかけている。未対応の環境ではリモートコード実行が可能で、セキュリティ対策が求められる。</p>
+<h4 class="sec">ASP.NETと.NET Frameworkに影響する重大な脆弱性が発見</h4><p>Microsoft .NET FrameworkとASP.NETに影響を与える重大なコードインジェクション脆弱性「NemesIIS」（CVE-2026-142748）が発見され、CISAが緊急対応を呼びかけている。この脆弱性は、インターネット経由で特別に構成されたHTTPリクエストを送信するだけで、リモートコード実行が可能となる。</p><h4 class="sec">脆弱性の影響範囲とリスク</h4><p>この脆弱性は、インターネット情報サービス（IIS）上で動作するASP.NETを搭載したMicrosoft .NET Frameworkのバージョンに影響を与える。具体的には、.NET Framework 3.5、4.6.2、4.7、4.7.1、4.7.2、4.8、4.8.1が対象となる。攻撃者は、この脆弱性を悪用してデータの盗難やオンラインサービスの中断を引き起こす可能性がある。</p><h4 class="sec">緊急対応が求められる理由</h4><p>CISAは、この脆弱性を「Known Exploited Vulnerabilities（KEV）カタログ」に追加しており、既に攻撃が確認されている。これにより、未対応の環境では攻撃が実際に発生している可能性が高く、迅速な対応が求められる。</p><h4 class="sec">対応策と補償手段</h4><p>CISAが推奨する対応策は以下の通り。</p><p>- 2026年12月8日に公開された.NET Frameworkのセキュリティアップデートを適用し、影響を受けるシステムを再起動する。</p><p>- インターネット接続可能なIISサーバー（デフォルト構成を含む）を優先的に対応する。</p><p>- パッチ適用が難しい場合、Webアプリケーションファイアウォール（WAF）ルールを設定し、既知の攻撃パターンをブロックする。</p><p>- WAFルールは一時的な補償手段であり、パッチ適用を代替することはできない。</p><p>- 第三者アプリケーションが影響を受ける場合、ベンダーの更新情報を確認し、適用する。</p><h4 class="sec">その他の対応策</h4><p>パッチ適用後は、ASP.NETのマシンキーラテーションを行い、IISを再起動する必要がある。また、攻撃の兆候を監視するため、WAF、リバースプロキシ、IISログ（HTTPERRログを含む）を確認する。異常なHTTPリクエスト（エンコードされたクォーテーション、Unicode記号、URLパス内の改行記号など）の有無をチェックする。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **パッチ適用の期限**: 2026年12月8日に公開されたセキュリティアップデートを速やかに適用する。</p><p>- **影響を受けるバージョン**: .NET Framework 3.5、4.6.2、4.7、4.7.1、4.7.2、4.8、4.8.1。</p><p>- **WAFの設定**: パッチ適用が困難な場合、WAFルールで攻撃をブロックする。ただし、一時的な対応であり、根本的な対応ではない。</p><p>- **マシンキーラテーション**: パッチ適用後、ASP.NETのマシンキーを変更し、IISを再起動する。</p><p>- **ログ監視**: HTTPERRログやWAFログで、異常なリクエストパターン（エンコードされたクォーテーション、Unicode記号など）を確認する。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching" target="_blank" rel="noopener">CISA Cybersecurity Alerts &amp; Advisories — Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">defender</span><span>本文</span><span>本文 687 字</span><span>ID 446</span></div>
+<h4 class="ttl">Windows IISのパス等価性解決不備脆弱性（CVE-2026-105519）がCISA KEVに掲載</h4>
+<p class="sum">Microsoft Windows IISに存在するパス等価性解決不備の脆弱性（CVE-2026-105519）がCISA KEVに掲載され、ネットワーク経由でコード実行が可能になることが判明した。</p>
+<h4 class="sec">Windows IISのパス等価性解決不備脆弱性がCISA KEVに掲載</h4><p>Microsoft Windows Internet Information Services (IIS)に存在するパス等価性解決不備の脆弱性（CVE-2026-105519）が、CISA KEV（Known Exploited Vulnerabilities）に掲載された。この脆弱性は、認証されていない攻撃者がネットワーク経由でコードを実行できる可能性がある。</p><h4 class="sec">脆弱性の要件と影響</h4><p>この脆弱性の悪用には、以下の条件が求められる。</p><p>- 適切なアプリケーションがASP.NET Forms認証を使用していること</p><p>- 保護されたエンドポイントで構成ベースのアクセス制限が設定されていること</p><p>これらの条件が満たされると、攻撃者はリモートからコードを実行できるため、深刻なセキュリティリスクとなる。</p><h4 class="sec">CISAの対応ガイドライン</h4><p>CISAは、ベンダーの指示に従って緩和策を適用するよう推奨している。また、BOD 26-04に基づき、リスクに応じたセキュリティアップデートの優先順位付けが求められている。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- **脆弱性の修正状況**を確認し、適用可能なパッチや設定変更を速やかに実施すること。</p><p>- **ASP.NET Forms認証**を使用している環境において、保護されたエンドポイントに構成ベースのアクセス制限が設定されているかを確認すること。</p><p>- **CISA KEVに掲載された脆弱性**については、セキュリティの観点から優先的に対応が必要である。</p>
+<div class="srcs">出典:<ul><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener">CISA KEV Catalog — [CISA KEV] CVE-2026-105519 (Microsoft Windows): Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">defender</span><span>本文</span><span>本文 947 字</span><span>ID 447</span></div>
+<h4 class="ttl">Microsoft 12月更新で修正されなかった脆弱性、Defender対策が必要</h4>
+<p class="sum">Microsoftは2026年12月のセキュリティ更新で、Windows 11など10製品ファミリーの脆弱性を修正したが、既に悪用が確認されている脆弱性が1件修正されなかった。緩和策が必要な製品も含まれている。</p>
+<h4 class="sec">Microsoft 12月更新で修正されなかった脆弱性、Defender対策が必要</h4><p>Microsoftは2026年12月の月例セキュリティ更新プログラムを公開し、Windows 11など10製品ファミリーの「緊急」の脆弱性を修正した。一方で、既に悪用が確認されている脆弱性が1件修正されなかった。</p><h4 class="sec">修正された脆弱性と対象製品</h4><p>Microsoftは2026年12月の更新プログラムで、Windows 11、Windows Server、Microsoft Office、Microsoft Exchange Server、Microsoft SQL Server、Microsoft Dynamics 365、Microsoft Azure、Microsoft .NET、Microsoft Visual Studio、Microsoft Defenderなど、10製品ファミリーの「緊急」の脆弱性を修正した。</p><h4 class="sec">修正されなかった脆弱性と影響</h4><p>修正されなかった脆弱性は、Microsoft Exchange ServerのCVE-2026-145693。この脆弱性は既に悪用が確認されており、Microsoftが緩和策を求める対象となっている。この脆弱性は、リモートコード実行（RCE）を可能にするため、深刻なリスクがある。</p><h4 class="sec">緩和策と対応</h4><p>Microsoftは、修正されなかった脆弱性に対して、公式に緩和策を提供している。Exchange Serverの管理者は、公式のガイドラインに従って、対応するセキュリティ設定やネットワーク構成を調整する必要がある。また、Microsoftの公式ドキュメントを参照し、最新の緩和策を確認するべきである。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- 修正されなかった脆弱性（CVE-2026-145693）の緩和策を確認し、適用する。</p><p>- Microsoft Exchange Serverの管理者は、公式の緩和策ガイドラインを参照し、セキュリティ設定を調整する。</p><p>- 修正された脆弱性の適用状況を確認し、未適用の環境を特定して対応する。</p><p>- Microsoft Defenderなどのセキュリティ製品の更新状況を確認し、最新の保護を確保する。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.itmedia.co.jp/enterprise/articles/2612/10/news027.html" target="_blank" rel="noopener">ITmedia（エンタープライズ／AI） — Microsoftの12月更新、悪用済みで「修正なし」の脆弱性が1件　緩和策が必要な製品は</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">defender</span><span>本文</span><span>本文 984 字</span><span>ID 448</span></div>
+<h4 class="ttl">Microsoft Defender Perceptionの運用ガイドラインが公開</h4>
+<p class="sum">Microsoft Defenderの新機能「Perception」に関する運用ガイドラインが公式に公開され、セキュリティチームの導入ステップが明らかになった。5段階の運用プロセスが提示されている。</p>
+<h4 class="sec">Microsoft Defender Perceptionの運用ガイドラインが公開</h4><p>Microsoft Defenderの新機能「Perception」に関する運用ガイドラインが公式に公開された。このガイドラインは、セキュリティチームがPerceptionを効果的に導入・運用するための5段階のプロセスを提示している。</p><h4 class="sec">5段階の運用プロセスが提示</h4><p>ガイドラインでは、Perceptionの導入を5つのステップに分けて説明している。それぞれのステップは、初期準備、SOCでの導入、積極的な防御の拡張、導入後の検証、効果の測定とスケーリングである。このプロセスを通じて、セキュリティチームはPerceptionを日常的な運用に統合できる。</p><h4 class="sec">初期準備の重要性</h4><p>最初のステップとして「操作準備の確立」が挙げられている。これは、プラットフォーム管理者が導入要件とエージェントの前提条件を確認し、アクセス権限や権限設定を構築することを含む。また、見つかった結果のレビュー、アクションの承認、変更の実行、結果の検証の責任者を明確にすることが求められる。</p><h4 class="sec">SOCでの導入から始める</h4><p>次に、高価値のSOCシナリオから導入を開始することを推奨している。具体的には、アラートのトリエージと攻撃調査を対象にしている。Perceptionは、サポートされているワークロードやアラートタイプにわたってアラートを自動的にトリエージし、誤検知を自動的に閉じ、真のポジティブなアラートを調査用に残す。</p><h4 class="sec">攻撃調査の加速</h4><p>攻撃調査を加速させるために、Perceptionは「Investigate attack」プレイブックを提供している。このプレイブックは、現在のトリエージの範囲を超えたシナリオでも対応可能であり、インシデントの分類、信頼度、タイムライン、影響範囲、影響などを再構築し、次のステップを推奨する。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>Perceptionの導入には、初期準備の段階でライセンスやデータの可用性、アクセス権限の設定が必須である。また、導入後1週間以内での効果の検証が推奨されており、導入の成果を測定・スケーリングするためのメトリクスの設定が重要となる。さらに、プレイブックの実行に必要な権限や、エージェントの動作に必要な環境設定も確認が必要である。</p>
+<div class="srcs">出典:<ul><li><a href="https://techcommunity.microsoft.com/blog/perception-blog/from-first-alert-to-verified-outcome-how-to-operationalize-microsoft-perception/4580424" target="_blank" rel="noopener">Microsoft Security Blog — From first alert to verified outcome: How to operationalize Microsoft Perception</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">defender</span><span>本文</span><span>本文 891 字</span><span>ID 449</span></div>
+<h4 class="ttl">Microsoft Defender for Office 365: Advanced Huntingに新テーブルが追加</h4>
+<p class="sum">Microsoft Defender for Office 365は、Advanced HuntingにSubmissionEventsとSubmissionResultsの2つの新テーブルを追加する予定。2026年12月からプレビューが始まり、2027年1月に一般利用可能となる。</p>
+<h4 class="sec">Microsoft Defender for Office 365: Advanced Huntingに新テーブルが追加</h4><p>Microsoft Defender for Office 365は、Advanced HuntingにSubmissionEventsとSubmissionResultsの2つの新テーブルを追加する予定です。このアップデートにより、メール送信のイベントと結果に関するデータを取得し、セキュリティ運用チームがより詳細な可視化と分析を行うことが可能になります。</p><h4 class="sec">プレビューと一般利用のスケジュール</h4><p>- プレビュー：2026年12月から開始し、2027年2月までに完了予定</p><p>- 一般利用：2027年1月から開始し、2027年3月までに完了予定</p><p>これらのスケジュールは、過去の予定から変更されています。</p><h4 class="sec">新しいテーブルの概要</h4><p>- **SubmissionEvents**：メール送信に関するイベント情報を提供</p><p>- **SubmissionResults**：送信結果に関する情報を提供</p><p>セキュリティチームは、これらのテーブルを用いて、他のMicrosoft Defender XDRのデータと連携させ、カスタムの検出ルールを作成できます。</p><h4 class="sec">対象となるユーザー</h4><p>- Advanced Huntingを使用しているセキュリティ運用チーム</p><p>- メール送信のイベントや結果を調査する管理者やアナリスト</p><h4 class="sec">行動が必要な点</h4><p>- 現在のところ、即時の対応や変更は不要です。</p><p>- 新しいテーブルに関するドキュメントは、リリース時に提供されます。</p><p>- 合規性に関する考慮事項は見つかっていませんが、組織に応じて確認することを推奨します。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- プレビュー開始日：2026年12月</p><p>- 一般利用開始日：2027年1月</p><p>- ドキュメントの提供がリリースに伴って行われるため、リリース後に確認が必要</p><p>- 新しいテーブルを活用するには、Advanced Huntingの知識やカスタム検出の設定が求められるため、事前にスキル確認を推奨</p>
+<div class="srcs">出典:<ul><li><a href="https://mc.merill.net/message/MC1484009" target="_blank" rel="noopener">Microsoft 365 Message Center Archive（mc.merill.net） — MC1484009: Microsoft Defender for Office 365: New email submissions data in Advanced Hunting</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">m365-copilot</span><span>本文</span><span>本文 826 字</span><span>ID 450</span></div>
+<h4 class="ttl">AI コーディングエージェントが新たな攻撃ベクターに</h4>
+<p class="sum">AI コーディングエージェントがサイバー攻撃の標的となるリスクが顕在化しています。Microsoft Copilot と OpenCode が攻撃対象となるセキュリティリスクが報告されています。</p>
+<h4 class="sec">AI コーディングエージェントが新たな攻撃ベクターに</h4><p>AI コーディングエージェントを悪用した攻撃が顕在化しています。Microsoft は、Cryptocurrency ユーザーを標的とした ClickFix キャンペーンについて明らかにしました。このキャンペーンでは、偽の CAPTCHA を用いて、ターゲットに PowerShell コマンドを Windows の「Run」ダイアログに貼り付けるよう指示しています。</p><h4 class="sec">偽の CAPTCHA を通じた悪意ある指示</h4><p>偽の CAPTCHA を利用して、ユーザーに悪意のある PowerShell コマンドを実行させる手法が用いられています。このコマンドは、悪意のある PDF インストーラーをダウンロードし、ブラウザ拡張機能をインストールするものとされています。この拡張機能は、さらに悪意のあるコードを実行し、ユーザーのシステムを乗っ取る可能性があります。</p><h4 class="sec">Microsoft Copilot と OpenCode が攻撃対象</h4><p>Microsoft Copilot や OpenCode といった AI コーディングエージェントが、攻撃に悪用されているケースが報告されています。これらのツールは、開発プロセスを効率化するための重要なツールですが、悪意のあるユーザーによって悪用されるリスクが高まっています。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- AI コーディングエージェントの使用時に、ユーザーが偽の CAPTCHA を提示された場合、注意が必要です。</p><p>- PowerShell コマンドの実行は、管理者権限を持つユーザーに限って行うべきです。</p><p>- ウェブサイトやアプリケーションで CAPTCHA を導入する際は、信頼できるプロバイダーを使用することを推奨します。</p><p>- 悪意のあるブラウザ拡張機能をインストールした場合、直ちに削除し、システムのセキュリティを再評価することが重要です。</p>
+<div class="srcs">出典:<ul><li><a href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html" target="_blank" rel="noopener">The Hacker News — Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">m365-copilot</span><span>本文</span><span>本文 1342 字</span><span>ID 451</span></div>
+<h4 class="ttl">Microsoft 365管理者向けCopilot設定ページがリネームされ操作性向上</h4>
+<p class="sum">Microsoft 365管理者向けのCopilot設定ページが「All settings」とリネームされ、フィルタ機能が追加され操作性が向上しました。既存設定は変更されず、管理者の操作は不要です。</p>
+<h4 class="sec">Microsoft 365管理者向けCopilot設定ページがリネームされ操作性向上</h4><p>Microsoft 365管理者向けのCopilot設定ページが、「View all」から「All settings」とリネームされ、フィルタ機能が追加され、設定の見つけやすさと管理性が向上しました。今回の変更では、設定の表示方法や分類が見直され、管理者が設定をより効率的に操作できるようになっています。</p><h4 class="sec">リネームとフィルタ機能の追加</h4><p>設定ページの「View all」タブは「All settings」にリネームされました。このページには、Chat、Cowork、Code、Autopilotの4つの経験に応じたフィルタが追加され、それぞれのフィルタで該当する設定を絞り込むことができます。また、設定は5つのカテゴリに分類されており、カテゴリごとにフィルタをかけられるようになりました。</p><h4 class="sec">カテゴリと設定の分類</h4><p>設定は以下の5つのカテゴリに分類され、それぞれのカテゴリをフィルタとして使用できます。</p><p>| カテゴリ | 内容 |</p><p>|---|---|</p><p>| User and data access | Copilotの利用者と使用できるデータのアクセス権 |</p><p>| User experiences | 利用者がCopilotを発見・操作・フィードバックする方法 |</p><p>| Automation and extensibility | エージェント、オーケストレーション、パッケージアップロード、自動化アクション |</p><p>| AI providers and models | 利用可能なAIプロバイダとモデル |</p><p>| Other | 他の管理センターで設定される設定や、他のカテゴリに該当しない設定 |</p><h4 class="sec">Applies to列の更新</h4><p>「Applies to（適用対象）」列が更新され、設定が影響を与える具体的なCopilotの経験（Chat、Cowork、Code、Autopilotなど）が表示されるようになりました。これにより、設定がどの経験に影響を与えるかを明確に把握できるようになりました。</p><h4 class="sec">検索機能の強化</h4><p>設定ページには検索ボックスが追加され、特定の設定を素早く見つけることが可能になりました。</p><h4 class="sec">既存設定への影響</h4><p>今回の変更は、設定の表示方法と分類に限定されており、既存の設定構成やデフォルト値、ユーザー体験は変更されていません。管理者の操作は不要です。</p><h4 class="sec">ロールアウトスケジュール</h4><p>グローバルでの一般提供は、2026年11月下旬から開始され、2026年11月下旬までに完了予定です。GCCとGCC Highでは、2026年11月下旬から開始し、2026年12月中旬までに完了予定です。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- リネームされた「All settings」タブを確認し、新しいフィルタやカテゴリに慣れる。</p><p>- 内部ドキュメントやトレーニング資料に「View all」タブの記載がある場合は、更新する。</p><p>- 既存の設定構成やデフォルト値は変更されていないため、特に確認や対応は不要。ただし、設定の表示が変わっているため、管理チームとの共有が推奨される。</p>
+<div class="srcs">出典:<ul><li><a href="https://mc.merill.net/message/MC1585918" target="_blank" rel="noopener">Microsoft 365 Message Center Archive（mc.merill.net） — MC1585918: Updated All settings experience for Copilot settings</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">m365-copilot</span><span>本文</span><span>本文 605 字</span><span>ID 452</span></div>
+<h4 class="ttl">Microsoft Edgeにスキルレコーダー機能が導入</h4>
+<p class="sum">Microsoft Edgeにスキルレコーダー機能が導入され、Copilot Coworkにブラウザワークフローを教えることが可能になった。この機能は、ユーザーの動作を記録し再利用可能なスキルとして保存できる。</p>
+<h4 class="sec">Microsoft Edgeにスキルレコーダー機能が導入</h4><p>Microsoft Edgeに新たなスキルレコーダー機能が導入され、Copilot Coworkにブラウザワークフローを教えることが可能になった。この機能は、ユーザーがブラウザで行う繰り返しの作業を記録し、再利用可能なスキルとして保存できる。</p><h4 class="sec">スキルレコーダー機能の概要</h4><p>スキルレコーダー機能は、ユーザーがMicrosoft Edgeで行う操作を自動的に記録し、それをCopilot Coworkに教えることで、将来的に自動化されたワークフローを実行できる。この機能は、**個人のスキル**として保存可能で、必要に応じて確認や編集が可能。</p><h4 class="sec">ワークフローの自動化が可能になる</h4><p>この機能により、ブラウザ上で繰り返し行われる作業を、Copilot Coworkに学習させることで自動化が可能になる。例えば、特定のWebフォームへの入力やデータの収集プロセスなど、手動で行っていた作業を自動化できる。</p><h4 class="sec">実務への影響と確認ポイント</h4><p>- スキルレコーダー機能は、Microsoft Edgeでのみ利用可能。</p><p>- 今後の拡張や、他のブラウザへの対応は未定。</p><p>- Copilot Coworkの利用には、Microsoft 365の適切なライセンスが必要。</p><p>- ユーザーがスキルを保存・共有する際の権限管理やセキュリティ設定を確認する必要がある。</p>
+<div class="srcs">出典:<ul><li><a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=582978" target="_blank" rel="noopener">Microsoft 365 Roadmap — Microsoft Edge: Skills Recorder</a></li></ul></div>
+</article>
+<h3>動画 2本</h3>
+<article class="art">
+<div class="meta"><span class="cat">ai-related</span><span>動画</span><span>本文 778 字</span><span>ID 458</span></div>
+<h4 class="ttl">AI時代におけるコミュニティの価値と今後の立ち回り方</h4>
+<p class="sum">AIエージェントの進化が加速する中、コミュニティの重要性が高まっている。オンラインやSNSだけでは信頼関係を築きにくいが、ローカルなオフラインでの交流が人間関係を深め、仕事のチャンスにつながる。今後の立ち回りでは、コミュニティの構築と信頼の構築が鍵となる。</p>
+<h4 class="sec">今回のハイライト</h4><p class="bullet">・AIエージェントの進化により、コミュニティの価値が高まっている</p><p class="bullet">・SNSやオンラインだけでは信頼関係が築きにくい</p><p class="bullet">・ローカルなオフラインでの交流が仕事のチャンスにつながる</p><p class="bullet">・自由、信頼、協力の3つの軸を掲げた活動が今後の方向性</p><h4 class="sec">ニュース部分</h4><p class="bullet">・AIエージェントの進化により、多くの業務が自動化される</p><p class="bullet">・AIエージェントに仕事を任せる理由が薄れ、人間同士の信頼関係が重要になる</p><p class="bullet">・SNSやYouTubeでは信頼の構築が難しい</p><p class="bullet">・ローカルなオフラインでの交流が信頼の構築に最適</p><p class="bullet">・SNSの利用が減り、リアルな友人との交流が重要になる</p><p class="bullet">・AIとは真逆の方向性で、人間関係を重視した活動が注目される</p><h4 class="sec">ノウハウ部分</h4><p class="bullet">・コミュニティの構築方法</p><p>①オンラインコミュニティ：プロセボという名前で勉強会を開催</p><p>②ローカルコミュニティ：千葉、福岡、埼玉、兵庫、静岡など各地で会を開催</p><p>③学生向けコミュニティ：小さなグループで交流を深める</p><p class="bullet">・信頼の構築方法</p><p>①オフラインでの交流を重視</p><p>②オンラインではアーカイブ後の見返しに偏りがち</p><p>③ローカルでの交流は熱量が高く、信頼が築きやすい</p><p class="bullet">・協力の重要性</p><p>①個人事業主やフリーランスでもジョイントベンチャーが当たり前になる</p><p>②企業は協力し合う文化が流行っている</p><p>③協力することで、プロジェクトの効率が上がり、収益も増える</p><h4 class="sec">実務への影響と確認ポイント</h4><p class="bullet">・AIエージェントの進化に伴い、人間同士の信頼関係が重要になる</p><p class="bullet">・SNSやオンラインでの信頼構築は難しいため、ローカルでの交流を推奨</p><p class="bullet">・コミュニティの構築は、個人事業主やフリーランスにとって新たなビジネスチャンス</p><p class="bullet">・自由、信頼、協力の3つの軸を意識した活動が今後の方向性</p><p class="bullet">・ローカルでの交流は、信頼関係を築くための最適な手段</p>
+<div class="srcs">出典:<ul><li><a href="https://www.youtube.com/watch?v=P8F-DcqEcBI" target="_blank" rel="noopener">次のAI時代を生き残るために大事な考えだと思うこと</a></li></ul></div>
+</article>
+<article class="art">
+<div class="meta"><span class="cat">jitsumu-related</span><span>動画</span><span>本文 839 字</span><span>ID 459</span></div>
+<h4 class="ttl">SharePointでフォルダとメタデータを両立させるビューの使い方</h4>
+<p class="sum">SharePointにおいて、フォルダ階層とメタデータの両方を活用する方法を紹介。グループ化機能やビューの切り替えにより、検索性と見やすさを両立させることができる。</p>
+<h4 class="sec">今回のハイライト</h4><p class="bullet">・グループ化機能でフォルダ階層感を再現</p><p class="bullet">・ビューの切り替えで特定の資料を効率的に検索</p><p class="bullet">・メタデータを活用したライブラリ設計のヒント</p><h4 class="sec">ニュース部分</h4><p class="bullet">・フォルダ階層とメタデータのどちらが良いかという議論は、資料の使われ方や探され方によって使い分けられる</p><p class="bullet">・グループ化機能を2段階利用することで、フォルダ感覚に近い見え方を実現できる</p><p class="bullet">・ビューの切り替えにより、特定の資料（例：研修教材）をフィルターで抽出し、検索性を向上させる</p><h4 class="sec">ノウハウ部分</h4><p class="bullet">・グループ化機能の使い方</p><p>① ビュー編集画面に移動し、グループ化する列（例：会社名）をクリック</p><p>② 「グループ化」ボタンを押すことで、フォルダのような階層が作成される</p><p>③ 2段階目のグループ化（例：ドキュメントの種類）を追加し、階層を深める</p><p>④ ビューを保存して、階層構造を維持したままメタデータを活用できる</p><p class="bullet">・ビューの切り替え機能の使い方</p><p>① 「ビューの追加」から新規ビューを作成</p><p>② フィルター条件を設定（例：「研修教材」を含むドキュメントのみ表示）</p><p>③ ビューを保存し、検索したい資料を効率的に抽出できるようにする</p><p class="bullet">・メタデータの表示設定</p><p>① 「オールドキュメント」ビューではメタデータをシンプルに表示</p><p>② 検索用ビューでは、多くのメタデータ列を表示し、情報の可視化を高める</p><p>③ メタデータの種類（例：会社、種類、テーマ、基準日、更新日）を事前に設定しておく</p><h4 class="sec">実務への影響と確認ポイント</h4><p class="bullet">・フォルダ階層感を維持しつつ、メタデータによる検索性を確保できるため、ライブラリの設計が柔軟になる</p><p class="bullet">・グループ化機能は2段階までしか利用できないため、設計時に階層構造を考慮する必要がある</p><p class="bullet">・ビューの切り替えにより、特定の資料を効率的に探しやすくなるため、業務効率が向上する</p><p class="bullet">・メタデータの表示列数は、ビューの目的に応じて調整することで、ノイズを減らすことができる</p>
+<div class="srcs">出典:<ul><li><a href="https://www.youtube.com/watch?v=fVuwU-iAIeI" target="_blank" rel="noopener">【SharePoint】「フォルダ」と「メタデータ」どっちが正解？ビューで両立する方法</a></li></ul></div>
+</article>
+<details>
+<summary>参考: 同日（2026-12-11 分）に実際に公開された版の見出し一覧（本文20本＋動画2本）</summary>
+<ul class="heads"><li>Windows 11 運用・更新トピック3選――OOBE 管理者制御強化、12月更新「KB5135566」Bluetooth 通話不具合確認、11月更新の印刷不具合修正完了 <span class="cat2">windows</span></li><li>Sysinternals 一斉アップデート（ProcMon v4.2 CLI・Agent Skills 対応／Sysmon v15.3／macOS 版 Process Explorer）＆ Edge MV2 廃止リマインド・UniGetUI Store 更新対応 <span class="cat2">windows</span></li><li>Windows 11／10／Server 向け緊急帯域外（OOB）更新「KB5143579／KB5143578」公開――悪用済み IIS RCE 脆弱性「CVE-2026-105519」修正＆CISA KEV 追加（対応期限 12月13日） <span class="cat2">wsus</span></li><li>Microsoft 365 Apps 更新管理2選――Windows 10 端末の Version 2608 へのロールバック通知（MC1585908）＆ Cloud Update 配信スケジュール改善（Roadmap 582983） <span class="cat2">wsus</span></li><li>Microsoft Intune 2026年12月更新――非承認 AI エージェントを検知し条件付きアクセスで遮断する「ソフトウェアコンプライアンスポリシー（Public Preview）」＆ iOS／iPadOS 宣言型アプリ直接インストール <span class="cat2">intune</span></li><li>ASP.NET／.NET Framework 緊急脆弱性「NemesIIS」（CVE-2026-142748）続報――JPCERT/CC・IPA・CISA が緊急警告、2,200ホスト超で悪用・ExamSoft 障害も発生 <span class="cat2">defender</span></li><li>Microsoft 12月セキュリティ更新「悪用済み・修正なし」ゼロデイ緩和策 ＆ MSRC 追加アドバイザリ 6件（MAU／DFS／WAC 権限昇格、Exchange／Teams SDK なりすまし） <span class="cat2">defender</span></li><li>企業境界・エンドポイントの重大脅威4選――Google GTIG「PLUME CASTLE」ファイルレス Windows 常駐（FLASHHILL／COLDSTART）＆ Fortinet・Cisco・Palo Alto 悪用済みゼロデイ 3件 <span class="cat2">defender</span></li><li>Microsoft セキュリティ＆コンプライアンス運用強化3選――Perception SOC 運用5ステップ、Defender for O365 Advanced Hunting メール送信データ追加（MC1484009）、Purview アダプティブスコープ強化（MC1450128） <span class="cat2">defender</span></li><li>Microsoft 365 Copilot 管理・機能更新4選（Cowork ブラウザ既定オン MC1585902・All settings 刷新・Brand Kits・SharePoint HTML レポート）＆ GitHub Copilot デスクトップの Office 文書編集対応 <span class="cat2">m365-copilot</span></li><li>Microsoft Graph 2026年12月更新（Cloud Printing API GA・IT 管理者向け MCP Server の CIMD 対応＆権限簡素化）＆ PowerShell＋Graph によるコンパニオンアプリ自作実践 <span class="cat2">graph</span></li><li>Microsoft Entra ID 保護・ガバナンス強化2選――Backup and Recovery Premium（30日保持・Hard Deletion Protection）＆ クロステナント「ロール割り当て可能グループ同期」（Public Preview） <span class="cat2">entra</span></li><li>Apple「HomeView Software Version 27.3」公開――ChatGPT・Gemini・Claude などサードパーティ AI アシスタント連携に対応 <span class="cat2">apple</span></li><li>Microsoft 365 業務アプリ・プライバシー更新まとめ――Teams 会議強化2件（MC1585921・Roadmap 582831）、Outlook Mobile 2大機能強化、サブプロセッサ開示更新（MC1585699） <span class="cat2">m365-other</span></li><li>MC1505609：Microsoft 365 Copilot／Power Apps「App Builder agent」および vibe.powerapps.com の提供終了（Retirement）予告 <span class="cat2">power-platform</span></li><li>Google Workspace 3大アップデート――Google Drive 共有ドライブ上限を 100万件へ倍増、HTML ネイティブプレビュー＆Google Sites 直接編集、Gemini アプリ新規プラグイン展開 <span class="cat2">workspace</span></li><li>Google「Geminiエージェント」日本含む世界展開＆AI 社員「minis」プレビュー ＆ Agent Platform 更新2選（Harbor サンドボックス評価・Verify AI GA） <span class="cat2">gemini-enterprise</span></li><li>Google Gemini 最新アップデート3選――「Gemini Transcribe 1／Live 1」発表、Gemini Notebook 根拠検証強化＆連携アプリ70超拡大、AI Ultra 他社コーディングエージェントでの Gemini 4 試験開放 <span class="cat2">gemini</span></li><li>Google Antigravity 向け Looker プラグイン公開――セマンティックレイヤーへ直接接続しクエリ・ダッシュボード・LookML 保守を実行可能に <span class="cat2">antigravity</span></li><li>企業向け AI エージェント標準化・隔離・ガバナンス動向4選――認可標準「WAG」、Azure Container Apps 実行隔離、レビュー AI 架空 CVE 対策6原則、Cloudflare CLI v1.0 <span class="cat2">ai-industry</span></li><li>【動画】AI エージェント時代に選ばれ続けるための生存戦略――オフライン・ローカルのコミュニティ形成と「自由・信頼・協力」の3軸 <span class="cat2">ai-related</span></li><li>【動画】SharePoint ドキュメントライブラリ「フォルダ派」と「メタデータ派」をビューで両立する実践設計――2段階グループ化・用途別フィルター・表示列最適化の手順 <span class="cat2">jitsumu-related</span></li></ul>
+</details>
+</section>
+
+<section>
+<h2 class="st">2026-12-13 分: Colab 版ドシエ（収集結果の全文）</h2>
+<div class="note">この日はステージ1で門番不合格となり、<strong>Colab 版の記事は存在しません</strong>。以下は Colab が生候補51件から選んだ候補一覧と判定メモ（ドシエ）の全文です。候補18件・AI関連0件という薄さが不合格の理由です。</div>
+<div class="dossier">
+<h2>ITニュース日次統合記事 ドシエ（2026-12-13 ステージ1・Colab経路）</h2>
+<ul>
+<li><strong>対象期間</strong>: <code>2026-12-12 07:00</code> 〜 <code>2026-12-13 07:00</code> JST（24時間）</li>
+<li><strong>入力データ</strong>: ステージ0生候補 51件、動画 prefetch 4本</li>
+<li><strong>収集経路</strong>: Colab（Qwen/Qwen3-14B-FP8、vLLM）による関連性ゲート判定・カテゴリ付け・束ね。Web補充探索は含まない</li>
+</ul>
+<hr>
+<h3>動画候補（別枠・4本採用／0本除外）</h3>
+<ul>
+<li><strong>OpenAIの最新AIモデル「GPT-6.3 Astra(アストラ)」の概要・Codex(ChatGPT Work)での使い方・作れるアプリや3Dゲーム、動画を徹底解説！</strong>（AI大学〖AI&amp;ChatGPT最新情報〗、<code>20261212</code>）: <a href="https://www.youtube.com/watch?v=3n4XLUjjHNY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=3n4XLUjjHNY</a></li>
+<li><strong>【Claude Code × Nano Banana 3】AIでWebサイトを作る時の流れ！バーチャル試着室から3D本棚まで</strong>（KEITO【AI&amp;WEB ch】、<code>20261212</code>）: <a href="https://www.youtube.com/watch?v=ycnq_SKtEoA" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ycnq_SKtEoA</a></li>
+<li><strong>【現場アプリ公開】見積もりから報告書までほぼ自動！？牛乳屋のハウスクリーニングをAppSheetで仕組み化。</strong>（cooker8 by 明治クッカー、<code>20261212</code>）: <a href="https://www.youtube.com/watch?v=F0SA4sCk5Os" target="_blank" rel="noopener">https://www.youtube.com/watch?v=F0SA4sCk5Os</a></li>
+<li><strong>【Excel在庫管理】AIに頼らず業務を自動化！Power Queryで実現するデータ管理の仕組み</strong>（ユースフル / 実務変革のプロ、<code>20261212</code>）: <a href="https://www.youtube.com/watch?v=6KGFrk6PCy8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=6KGFrk6PCy8</a></li>
+</ul>
+<h3>カテゴリ別 記事化候補（全18件）</h3>
+<h4>仕事に直結（18件）</h4>
+<h5>1. <code>windows</code>（5件）</h5>
+<ul>
+<li><strong>Bluetooth ハンズフリー通話の不具合へのOOB更新</strong>（記事化対象、score 5）</li>
+<li>MC1588616: Out-of-band update released to address an issue affecting applications using Bluetooth hands-free calling（Microsoft 365 Message Center Archive（mc.merill.net） <code>12-12 07:12</code>）: <a href="https://mc.merill.net/message/MC1588616" target="_blank" rel="noopener">https://mc.merill.net/message/MC1588616</a></li>
+<li>関連性メモ: Windows で Bluetooth ハンズフリー通話の不具合を修正する OOB 更新が公開</li>
+<li><strong>Windows 11 12月月例更新「KB5135566」適用後の Windows Hello サインイン不具合</strong>（記事化対象、score 5）</li>
+<li>Microsoft admits Windows 11 December KB5135566 install fails linked to previous update（Neowin <code>12-13 03:15</code>）: <a href="https://www.neowin.net/news/microsoft-admits-windows-11-december-kb5135566-install-fails-linked-to-previous-update/?utm_source=rss" target="_blank" rel="noopener">https://www.neowin.net/news/microsoft-admits-windows-11-december-kb5135566-install-fails-linked-to-previous-update/?utm_source=rss</a></li>
+<li>関連性メモ: Windows 11の月例更新適用後の不具合に関する情報</li>
+<li><strong>Windows 11 Task Manager CPU speed bug</strong>（記事化対象、score 5）</li>
+<li>Windows 11 Task Manager CPU speed bug confirmed by Microsoft（Neowin <code>12-12 13:36</code>）: <a href="https://www.neowin.net/news/windows-11-task-manager-cpu-speed-bug-confirmed-by-microsoft/?utm_source=rss" target="_blank" rel="noopener">https://www.neowin.net/news/windows-11-task-manager-cpu-speed-bug-confirmed-by-microsoft/?utm_source=rss</a></li>
+<li>関連性メモ: Windows 11のタスクマネージャーにおけるCPU速度のバグに関するMicrosoftの確認と今後の修正計画</li>
+<li><strong>Windows 11 帯域外更新 KB5143899／KB5143901</strong>（記事化対象、score 5）</li>
+<li>Microsoft releases out-of-band updates KB5143899 and KB5143901 for Windows 11（Neowin <code>12-12 08:40</code>）: <a href="https://www.neowin.net/news/microsoft-releases-out-of-band-updates-kb5143899-and-kb5143901-for-windows-11/?utm_source=rss" target="_blank" rel="noopener">https://www.neowin.net/news/microsoft-releases-out-of-band-updates-kb5143899-and-kb5143901-for-windows-11/?utm_source=rss</a></li>
+<li>関連性メモ: Windows 11 に対する緊急の帯域外更新が公開</li>
+<li><strong>OOB 更新に関するメッセージセンター情報</strong>（記事化対象、score 4）</li>
+<li>Message center（Windows Release Health <code>日時不明</code>）: <a href="https://learn.microsoft.com/en-us/windows/release-health/" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/windows/release-health/</a></li>
+<li>関連性メモ: Bluetooth ハンズフリー通話の不具合への OOB 更新が記載されたページ差分</li>
+</ul>
+<h5>2. <code>defender</code>（4件）</h5>
+<ul>
+<li><strong>.NET 脆弱性修正後の影響（NemesIIS）</strong>（記事化対象、score 5）</li>
+<li>After ExamSoft, HotSchedules confirms outage hit following Microsoft .NET flaw fix（Neowin <code>12-12 22:34</code>）: <a href="https://www.neowin.net/news/hotschedules-confirms-outage-struck-after-confirmed-microsoft-net-flaw-fix/?utm_source=rss" target="_blank" rel="noopener">https://www.neowin.net/news/hotschedules-confirms-outage-struck-after-confirmed-microsoft-net-flaw-fix/?utm_source=rss</a></li>
+<li>関連性メモ: Microsoft .NET 脆弱性修正後の影響が報じられている</li>
+<li><strong>AI-enabled attacks like ARTEX</strong>（記事化対象、score 5）</li>
+<li>Beyond patching: Protecting your business against AI-enabled attacks like ARTEX（Microsoft Security Blog <code>12-12 12:20</code>）: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/" target="_blank" rel="noopener">https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/</a></li>
+<li>関連性メモ: Microsoft Security BlogがAIを活用したサイバー攻撃（例：ARTEX）への対策を紹介し、Defenderの管理対象となる</li>
+<li><strong>NemesIIS 脆弱性の悪用と ARTEX AI の関与</strong>（記事化対象、score 5）</li>
+<li>NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access（The Hacker News <code>12-12 19:10</code>）: <a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html</a></li>
+<li>関連性メモ: NemesIIS 脆弱性の悪用と AI フレームワークの関与が報じられている</li>
+<li><strong>ShadowWraith Windows Backdoor 該当記事</strong>（記事化対象、score 5）</li>
+<li>Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory（The Hacker News <code>12-12 18:44</code>）: <a href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html</a></li>
+<li>関連性メモ: MicrosoftがShadowWraithバックドアに関する情報を公開し、セキュリティ上の脅威としてDefenderの管理対象となる</li>
+</ul>
+<h5>3. <code>m365-copilot</code>（2件）</h5>
+<ul>
+<li><strong>Teams における Copilot メeting ポリシーの変更</strong>（記事化対象、score 4）</li>
+<li>MC1532253: Enhanced Copilot and AI controls for meetings（Microsoft 365 Message Center Archive（mc.merill.net） <code>12-12 07:26</code>）: <a href="https://mc.merill.net/message/MC1532253" target="_blank" rel="noopener">https://mc.merill.net/message/MC1532253</a></li>
+<li>関連性メモ: Teams が Copilot メーティングポリシーを MeetingAI と TranscriptionWithMeetingAI に置き換え</li>
+<li><strong>Work IQ における Microsoft 365 プロファイル読み込み機能</strong>（記事化対象、score 3）</li>
+<li>Work IQ: Enterprise profiles in Work IQ（Microsoft 365 Roadmap <code>12-12 08:02</code>）: <a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=579901" target="_blank" rel="noopener">https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=579901</a></li>
+<li>関連性メモ: Work IQ が Microsoft 365 プロファイルを読み込み、AI レスポンスを強化</li>
+</ul>
+<h5>4. <code>entra</code>（1件）</h5>
+<ul>
+<li><strong>Purview 新しいロールとロールグループの導入</strong>（記事化対象、score 4）</li>
+<li>MC1588801: Microsoft Purview: Introducing a new role and role group to support long-running operations（Microsoft 365 Message Center Archive（mc.merill.net） <code>12-12 09:43</code>）: <a href="https://mc.merill.net/message/MC1588801" target="_blank" rel="noopener">https://mc.merill.net/message/MC1588801</a></li>
+<li>関連性メモ: Microsoft Purview における新しいロールとロールグループの導入</li>
+</ul>
+<h5>5. <code>m365-other</code>（3件）</h5>
+<ul>
+<li><strong>SharePoint Site Builder with Copilot</strong>（記事化対象、score 5）</li>
+<li>MC1588807: Microsoft SharePoint: Create sites with Copilot using Site Builder（Microsoft 365 Message Center Archive（mc.merill.net） <code>12-12 09:50</code>）: <a href="https://mc.merill.net/message/MC1588807" target="_blank" rel="noopener">https://mc.merill.net/message/MC1588807</a></li>
+<li>関連性メモ: Microsoft SharePoint で Copilot を利用したサイト作成機能の導入</li>
+<li><strong>Microsoft Purview DLP for Cowork prompts and web search</strong>（記事化対象、score 3）</li>
+<li>Microsoft Purview: Data Loss Prevention-Protect sensitive files in Cowork prompts and web search（Microsoft 365 Roadmap <code>12-12 08:02</code>）: <a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=580459" target="_blank" rel="noopener">https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=580459</a></li>
+<li>関連性メモ: Microsoft Purview DLP が Cowork でのファイル処理を制御し、機密情報の漏洩を防ぐ</li>
+<li><strong>Teams でのプレゼン資料のリアルタイム更新</strong>（記事化対象、score 3）</li>
+<li>Microsoft Teams: Refresh your deck without resharing（Microsoft 365 Roadmap <code>12-12 08:02</code>）: <a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=582951" target="_blank" rel="noopener">https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=582951</a></li>
+<li>関連性メモ: Microsoft Teams でプレゼン資料をリアルタイムで更新可能に</li>
+</ul>
+<h5>6. <code>power-platform</code>（1件）</h5>
+<ul>
+<li><strong>Teams Workflows での自然言語によるワークフロー作成</strong>（記事化対象、score 4）</li>
+<li>Microsoft Teams: Build workflows from scratch with natural language in Teams Workflows（Microsoft 365 Roadmap <code>12-12 08:02</code>）: <a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=583104" target="_blank" rel="noopener">https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=583104</a></li>
+<li>関連性メモ: Microsoft Teams で自然言語でワークフローを作成可能に</li>
+</ul>
+<h5>7. <code>gemini-enterprise</code>（1件）</h5>
+<ul>
+<li><strong>Gemini Enterprise Agent Platform 12月11日更新</strong>（記事化対象、score 3）</li>
+<li>December 11, 2026（Gemini Enterprise Agent Platform Release Notes <code>12-11 00:00</code>）: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#December_11_2026" target="_blank" rel="noopener">https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#December_11_2026</a></li>
+<li>関連性メモ: Gemini Enterprise で Provisioned Throughput のコンテキストキャッシュが GA に</li>
+</ul>
+<h5>8. <code>chatgpt-enterprise</code>（1件）</h5>
+<ul>
+<li><strong>GPT-6.3 Astra リリース</strong>（記事化対象、score 5）</li>
+<li>OpenAI、「GPT-6.3 Astra」リリース　動画・音声を直接理解、同料金で6.2の約3倍使える（ITmedia（エンタープライズ／AI） <code>12-12 09:26</code>）: <a href="https://www.itmedia.co.jp/news/article/2612/12/2000003979/" target="_blank" rel="noopener">https://www.itmedia.co.jp/news/article/2612/12/2000003979/</a></li>
+<li>関連性メモ: OpenAI が GPT-6.3 Astra をリリースし、ChatGPT Enterprise に影響</li>
+</ul>
+<h4>AI・その他（動向）（0件）</h4>
+<h3>落とした候補と理由</h3>
+<h4>関連性ゲート対象外（33件）</h4>
+<ul>
+<li><code>AI大学〖AI&amp;ChatGPT最新情報〗</code> (1件): 「OpenAIの最新AIモデル「GPT-6.3 Astra(アストラ)」の概要・Codex(ChatGPT Work)での使い方・作れるアプリや3Dゲーム、動画を徹底解説！」</li>
+<li><code>BleepingComputer</code> (3件): 「EVE Online data breach exposes players&#x27; real-world identities」、「AI-powered cyberattacks can be disrupted by Tetris, Breakout」、「Mobile Apps Are on the Front Line of Financial Cybercrime」</li>
+<li><code>ChatGPT Work and Codex（Enterprise &amp; Edu）</code> (1件): 「Reduce visual elements」</li>
+<li><code>KEITO @keitoaiweb</code> (1件): 「【Claude Code × Nano Banana 3】AIでWebサイトを作る時の流れ！バーチャル試着室から3D本棚まで」</li>
+<li><code>Microsoft 365 Roadmap</code> (3件): 「Microsoft Clipchamp: A seamless new recording experience with voiceovers in Clipchamp」、「Dynamics 365 Project Operations: Optimize Project Operations - Modern Invoicing」、「Dynamics 365 Business Central: Governance &amp; Administration - Match sandbox database configuration to production」</li>
+<li><code>Neowin</code> (6件): 「Apple AirPods 5 gets biggest ever discount」、「Save 68% on 8TB of Drime Secure Cloud Storage (Advanced+ plan)」、「Microsoft Weekly: December Patch Tuesday, emergency updates, and GTA VI on Samsung TVs」、「Google Fitbit Versa 4 fitness smartwatch drops to lowest price with 40% off」、「Weekend PC Game Deals: BioShock, Armored Core, Witchfire, and more」、「OpenAI releases GPT-6.3 Astra to challenge Gemini 4 Neon and Claude Fable 5.2」</li>
+<li><code>PC Watch</code> (3件): 「Qwen4で賢くなった判断AI「Clef 2」。Jev互換・無償のまま精度急伸」、「【今すぐ読みたい！人気記事】WindowsマシンにUbuntuを入れた！使い方さっぱり分かんない！なんて人のためのUbuntu入門 - PC Watch」、「【今すぐ読みたい！人気記事】若者は知らないかもしれない、おじさんおすすめのフリーソフト - PC Watch」</li>
+<li><code>Simon Willison&#x27;s Weblog</code> (1件): 「Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)」</li>
+<li><code>The Hacker News</code> (1件): 「HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline」</li>
+<li><code>The Verge（AI／Microsoft）</code> (8件): 「Researchers derailed AI cyberattacks with video games」、「I tested a bunch of Switch 2 screen protectors, and these are the best」、「OpenAI’s new water and power numbers are missing the big picture」、「Ledger tells Taproot users to move funds」、「Teenage Engineering’s KO-Amp is almost a knockout」、「Why the SpaceX-Tesla merger fell apart」 ほか2件</li>
+<li><code>Thurrott.com</code> (2件): 「My Favorite Books and Audiobooks of 2026 ⭐」、「Kagi Open Sources Orion Web Browser for Linux and Windows」</li>
+<li><code>いけともch</code> (1件): 「超小型の調査専用ローカルAI「DR Tulu 2」で費用9割削減｜Mac mini 10並列実測」</li>
+<li><code>たく丸工房</code> (1件): 「Copilot Studio のライセンスガイド12月版、キャパシティパックが月250ドルに値上げ、事前購入プランの割引終了と AI Flex Plan」</li>
+<li><code>ユースフル / 実務変革のプロ</code> (1件): 「【Excel在庫管理】AIに頼らず業務を自動化！Power Queryで実現するデータ管理の仕組み」</li>
+</ul>
+<h3>出典別の採用記録</h3>
+<p>| 出典 | 経路 | 生候補 | 採用 | 落選 |</p>
+<p>|---|---|---|---|---|</p>
+<p>| AI大学〖AI&amp;ChatGPT最新情報〗 | youtube | 1 | 0 | 1 |</p>
+<p>| BleepingComputer | site | 3 | 0 | 3 |</p>
+<p>| ChatGPT Work and Codex（Enterprise &amp; Edu） | page-diff | 1 | 0 | 1 |</p>
+<p>| Gemini Enterprise Agent Platform Release Notes | page-diff | 1 | 1 | 0 |</p>
+<p>| ITmedia（エンタープライズ／AI） | site | 1 | 1 | 0 |</p>
+<p>| KEITO @keitoaiweb | youtube | 1 | 0 | 1 |</p>
+<p>| Microsoft 365 Message Center Archive（mc.merill.net） | site | 4 | 4 | 0 |</p>
+<p>| Microsoft 365 Roadmap | site | 7 | 4 | 3 |</p>
+<p>| Microsoft Security Blog | site | 1 | 1 | 0 |</p>
+<p>| Neowin | site | 10 | 4 | 6 |</p>
+<p>| PC Watch | site | 3 | 0 | 3 |</p>
+<p>| Simon Willison&#x27;s Weblog | site | 1 | 0 | 1 |</p>
+<p>| The Hacker News | site | 3 | 2 | 1 |</p>
+<p>| The Verge（AI／Microsoft） | site | 8 | 0 | 8 |</p>
+<p>| Thurrott.com | site | 2 | 0 | 2 |</p>
+<p>| Windows Release Health | page-diff | 1 | 1 | 0 |</p>
+<p>| いけともch | youtube | 1 | 0 | 1 |</p>
+<p>| たく丸工房 | youtube | 1 | 0 | 1 |</p>
+<p>| ユースフル / 実務変革のプロ | youtube | 1 | 0 | 1 |</p>
+<h3>自己チェック</h3>
+<ul>
+<li>候補総数: 18件（トピック18件、記事化対象18件）</li>
+<li>カテゴリ別件数: windows 5、defender 4、m365-copilot 2、entra 1、m365-other 3、power-platform 1、gemini-enterprise 1、chatgpt-enterprise 1</li>
+<li>AI関連候補: 0件（広義 4件）</li>
+<li>24時間チェック: 期間外だが採用した候補 1件（「December 11, 2026」）</li>
+<li>落とした候補: 33件（gate 33 / old 0 / dup 0 / 判定不能 0）</li>
+</ul>
+</div>
+<details>
+<summary>参考: 同日に実際に公開されたフォールバック版の見出し一覧（本文13本＋動画3本）</summary>
+<ul class="heads"><li>Microsoft、Windows 11（24H2〜26H2）タスクマネージャーの CPU 速度誤表示バグを公式確認 <span class="cat2">windows</span></li><li>Microsoft、Windows 11 向け帯域外（OOB）更新「KB5143899」「KB5143901」を公開――12月更新後の Bluetooth ハンズフリー通話不具合を修正 <span class="cat2">wsus</span></li><li>Windows 11 12月月例更新「KB5135566」のインストール失敗（エラー 0x800f081f）を Microsoft が公式確認――10月プレビュー更新「KB5127936」適用環境に起因 <span class="cat2">wsus</span></li><li>Microsoft Security Blog：自律型 AI 攻撃フレームワーク「ARTEX」を悪用した NemesIIS 鍵探索の実態とパッチ以外の多層防御指針 <span class="cat2">defender</span></li><li>HashiCorp、HCP Terraform の不正アクセス侵害による一部顧客への影響を確認――サービス全面停止が継続 <span class="cat2">defender</span></li><li>Microsoft 365 Copilot・Cowork ガバナンス強化2選――Teams 会議 AI ポリシー分割刷新（MC1532253）＆ Purview DLP の Cowork 機密保護対応（Roadmap 580459） <span class="cat2">m365-copilot</span></li><li>Microsoft 365 Copilot 機能展開2選――SharePoint「Site Builder with Copilot」12月下旬 GA 完了（MC1588807）＆ Work IQ MCP 組織プロフィール参照パス追加（Roadmap 579901） <span class="cat2">m365-copilot</span></li><li>Microsoft 365 運用アップデート2選――Purview 長時間処理ロール「Data Classification Contributor」新設（MC1588801）＆ Teams PowerPoint Live の再共有なし更新（Roadmap 582951） <span class="cat2">m365-other</span></li><li>Microsoft Teams Workflows で自然言語からワークフローをゼロから構築可能に（Roadmap 583104） <span class="cat2">power-platform</span></li><li>OpenAI Enterprise／Edu 向け管理・UI 更新2選――Admin Console「定期サインイン頻度」強制設定＆ ChatGPT Work「Visual answers &gt; Simple」追加 <span class="cat2">chatgpt-enterprise</span></li><li>Google「SynthID Detector」が C2PA コンテンツクレデンシャル検査に対応――AI 生成・編集メディアの真贋検証範囲を拡大 <span class="cat2">google-other</span></li><li>Claude Platform Release Notes（12月11日更新）――Compliance API でプロジェクトおよび関連ファイルの削除に対応 <span class="cat2">claude</span></li><li>OpenAI Codex／Responses API：GPT-6.3 Astra「Persistent Mode（最大24時間自律実行）」の設定方法と API 仕様を公開 <span class="cat2">codex</span></li><li>【動画】GPT-6.3 Astra の実力・利用枠3倍＆Claude Code × Nano Banana 3 × Blender で構築する次世代インタラクティブ Web 制作ワークフロー <span class="cat2">ai-related</span></li><li>【動画】Google Workspace × AppSheet で訪問サービス業務を一気通貫化――見積もり自動算出からカレンダー連携・電子サイン・ビフォーアフター報告書 PDF まで <span class="cat2">shigodeki</span></li><li>【動画】Excel Power Query で在庫の二重管理を脱却――出荷実績 CSV・在庫マスター・取引先キープ情報を統合しワンクリックで自動更新する構築手順 <span class="cat2">jitsumu-related</span></li></ul>
+</details>
+</section>
+
+<section>
+<h2 class="st">2026-12-14 分: Colab 版ドシエ（収集結果の全文）</h2>
+<div class="note">この日もステージ1で門番不合格となり、<strong>Colab 版の記事は存在しません</strong>。以下はドシエ全文です。記事化候補は6件のみで、生候補49件の多くが関連性ゲートで落とされました（Anthropic 等の AI 関連も落選しています）。</div>
+<div class="dossier">
+<h2>ITニュース日次統合記事 ドシエ（2026-12-14 ステージ1・Colab経路）</h2>
+<ul>
+<li><strong>対象期間</strong>: <code>2026-12-13 07:00</code> 〜 <code>2026-12-14 07:00</code> JST（24時間）</li>
+<li><strong>入力データ</strong>: ステージ0生候補 55件、動画 prefetch 7本</li>
+<li><strong>収集経路</strong>: Colab（Qwen/Qwen3-14B-FP8、vLLM）による関連性ゲート判定・カテゴリ付け・束ね。Web補充探索は含まない</li>
+</ul>
+<hr>
+<h3>動画候補（別枠・7本採用／0本除外）</h3>
+<ul>
+<li><strong>【今週のAIツール・ニュース総まとめ】Googleの画像生成AI「Nano Banana 3」/OpenAIの最新AI「GPT-6.3 Astra」/新動画生成AI「HappyWan」</strong>（AI大学〖AI&amp;ChatGPT最新情報〗、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=rP-StulysgY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=rP-StulysgY</a></li>
+<li><strong>注目AIニュース13選～GoogleのGemini Agent登場、Nano Banana 3画像分解、GPT-6.3 Astra、Claude Duet</strong>（いけともch、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=OW_Oqz-c0uI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=OW_Oqz-c0uI</a></li>
+<li><strong>【覚醒】Gemini 4 NeonでAntigravityが超絶進化しました【徹底解説】</strong>（ここなのAI大学、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=0mC8ZhdTXoU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=0mC8ZhdTXoU</a></li>
+<li><strong>GPT-6.3が凄い！動画・音声にネイティブ対応して、クリエイティブ最強に【検証】</strong>（KEITO【AI&amp;WEB ch】、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=DctbWbRa23w" target="_blank" rel="noopener">https://www.youtube.com/watch?v=DctbWbRa23w</a></li>
+<li><strong>【追いついた！】Gemini 4でAntigravityがとうとう覚醒！｜PCを作業場にすればエージェントは別次元へ【Gemini/Google Workspace】</strong>（NI-WORK、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=IqxUXCm0Mb8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=IqxUXCm0Mb8</a></li>
+<li><strong>【ついに企業版で使える】Geminiエージェントで仕事が変わる！｜Antigravityなしで十分なのか、実際の画面で検証</strong>（ぐっさんの生成AI Lab、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=45ngbnlTG_E" target="_blank" rel="noopener">https://www.youtube.com/watch?v=45ngbnlTG_E</a></li>
+<li><strong>大手から20人規模のベンチャーへ、なぜ？｜社員が語るユースフルの入社理由</strong>（ユースフル / 実務変革のプロ、<code>20261213</code>）: <a href="https://www.youtube.com/watch?v=giL4Qo_t7II" target="_blank" rel="noopener">https://www.youtube.com/watch?v=giL4Qo_t7II</a></li>
+</ul>
+<h3>カテゴリ別 記事化候補（全6件）</h3>
+<h4>仕事に直結（4件）</h4>
+<h5>1. <code>windows</code>（1件）</h5>
+<ul>
+<li><strong>VBScript の廃止進展</strong>（記事化対象、score 3）</li>
+<li>VBScript on Windows is entering Phase 2 of deprecation, here is what you need to know（Neowin <code>12-14 05:00</code>）: <a href="https://www.neowin.net/news/vbscript-on-windows-is-entering-phase-2-of-deprecation-here-is-what-you-need-to-know/?utm_source=rss" target="_blank" rel="noopener">https://www.neowin.net/news/vbscript-on-windows-is-entering-phase-2-of-deprecation-here-is-what-you-need-to-know/?utm_source=rss</a></li>
+<li>関連性メモ: Windows における VBScript の廃止に関するMicrosoftの発表が関連する</li>
+</ul>
+<h5>2. <code>wsus</code>（1件）</h5>
+<ul>
+<li><strong>Windows 11 OOB更新 Bluetoothハンズフリー通話不具合修正</strong>（記事化対象、score 5）</li>
+<li>Microsoft、Windows 11の定例外（OOB）パッチをリリース ～今月はこれで2回目／Bluetoothハンズフリー通話の不具合に対処（窓の杜 <code>12-14 00:05</code>）: <a href="https://forest.watch.impress.co.jp/docs/news/2164343.html" target="_blank" rel="noopener">https://forest.watch.impress.co.jp/docs/news/2164343.html</a></li>
+<li>関連性メモ: Windows 11のOOB更新プログラムに関する情報で、更新管理に関連するため対象環境に直結する</li>
+</ul>
+<h5>3. <code>entra</code>（1件）</h5>
+<ul>
+<li><strong>Microsoft Entra 週刊ニュース</strong>（記事化対象、score 3）</li>
+<li>Entra 🆔 News #179 → This week in Microsoft Entra（Entra.News（Merill Fernando） <code>12-13 16:44</code>）: <a href="https://entra.news/p/entra-news-179-this-week-in-microsoft" target="_blank" rel="noopener">https://entra.news/p/entra-news-179-this-week-in-microsoft</a></li>
+<li>関連性メモ: Microsoft Entra に関する最新情報が掲載されているため</li>
+</ul>
+<h5>4. <code>gemini-enterprise</code>（1件）</h5>
+<ul>
+<li><strong>Geminiエージェントで仕事が変わる！</strong>（記事化対象、score 4）</li>
+<li>【ついに企業版で使える】Geminiエージェントで仕事が変わる！｜Antigravityなしで十分なのか、実際の画面で検証（ぐっさんの生成AI Lab <code>12-13 18:53</code>）: <a href="https://www.youtube.com/watch?v=45ngbnlTG_E" target="_blank" rel="noopener">https://www.youtube.com/watch?v=45ngbnlTG_E</a></li>
+<li>関連性メモ: Gemini Enterpriseに関する情報で、企業向けAIモデルの利用可能性について述べている</li>
+</ul>
+<h4>AI・その他（動向）（2件）</h4>
+<h5>1. <code>antigravity</code>（1件）</h5>
+<ul>
+<li><strong>Antigravityの進化と利用方法</strong>（記事化対象、score 4）</li>
+<li>【覚醒】Gemini 4 NeonでAntigravityが超絶進化しました【徹底解説】（ここなのAI大学 <code>12-13 18:00</code>）: <a href="https://www.youtube.com/watch?v=0mC8ZhdTXoU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=0mC8ZhdTXoU</a></li>
+<li>関連性メモ: Antigravityに関する情報で、AIエージェントの進化と仕事での利用可能性について述べている</li>
+</ul>
+<h5>2. <code>chatgpt</code>（1件）</h5>
+<ul>
+<li><strong>GPT-6.3の動画・音声ネイティブ対応検証</strong>（記事化対象、score 4）</li>
+<li>GPT-6.3が凄い！動画・音声にネイティブ対応して、クリエイティブ最強に【検証】（KEITO @keitoaiweb <code>12-13 18:00</code>）: <a href="https://www.youtube.com/watch?v=DctbWbRa23w" target="_blank" rel="noopener">https://www.youtube.com/watch?v=DctbWbRa23w</a></li>
+<li>関連性メモ: GPT-6.3に関する情報で、動画・音声処理能力の検証とクリエイティブ用途について述べている</li>
+</ul>
+<h3>落とした候補と理由</h3>
+<h4>関連性ゲート対象外（49件）</h4>
+<ul>
+<li><code>AI大学〖AI&amp;ChatGPT最新情報〗</code> (1件): 「【今週のAIツール・ニュース総まとめ】Googleの画像生成AI「Nano Banana 3」/OpenAIの最新AI「GPT-6.3 Astra」/新動画生成AI「HappyWan」」</li>
+<li><code>BleepingComputer</code> (1件): 「Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2」</li>
+<li><code>ITmedia（エンタープライズ／AI）</code> (1件): 「Anthropic、AI研究自動化のリスク評価を引き上げ　RSIによる能力急加速の論文も公開」</li>
+<li><code>John Savill&#x27;s Technical Training</code> (1件): 「What is Hybrid Cryptography?」</li>
+<li><code>Microsoft Tech Community Blog</code> (1件): 「Common Semantic Model Challenges: Path to AI-Ready Data in Microsoft Fabric」</li>
+<li><code>NI-WORK @ni-work</code> (1件): 「【追いついた！】Gemini 4でAntigravityがとうとう覚醒！｜PCを作業場にすればエージェントは別次元へ【Gemini/Google Workspace】」</li>
+<li><code>Neowin</code> (9件): 「Samsung Galaxy Book6 Windows laptop gets massive 38% discount」、「Get Windows 11 Pro + Office Professional Plus 2024 for cheap」、「I run Qwen4 at over 40 tokens per second on my six-year-old laptop, and so can you」、「KDE Plasma 6.9 will make everyday laptop use less fiddly」、「AMD releases new 26.10.60 GPU driver to fully support new Ryzen 9000 APUs」、「LG wants to make robot faces feel a lot less creepy at CES 2027」 ほか3件</li>
+<li><code>PC Watch</code> (2件): 「30万円台でVRAM 32GBのArc Pro B70、NAS全文検索で価値を検証」、「【西川和久の不定期コラム】同じQwen4-35B-A3Bでも速度13倍差！推論エンジン5本を実測」</li>
+<li><code>Publickey</code> (2件): 「HashiCorp、社内の開発システムとクラウドサービスへの不正アクセス検知を発表。ユーザーは念のため設定や監視の強化を」、「Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開」</li>
+<li><code>SANS Internet Storm Center (ISC)</code> (1件): 「ArtexPot: Defensive Deception, (Sun, Dec 13th)」</li>
+<li><code>SHIFT AI ニュース</code> (1件): 「【会社員必見の裏技】Google Workspaceのヤバイ神機能5選」</li>
+<li><code>Simon Willison&#x27;s Weblog</code> (2件): 「Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)」、「datasette-auth-atproto 0.1」</li>
+<li><code>The Hacker News</code> (1件): 「China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200」</li>
+<li><code>The Verge（AI／Microsoft）</code> (7件): 「Justice made more music for GTA VI than the rest of their albums combined」、「My favorite albums of 2026」、「Why I’m returning the hottest cameras of the year」、「Boox’s Picco takes the tiny e-reader crown」、「Dune vs. Avengers is a fight for the soul of blockbuster movies」、「Nintendo’s Switch 2 Sports Resort bundle is $30 off for the holidays」 ほか1件</li>
+<li><code>Thurrott.com</code> (2件): 「Hermes Agent 1.0 is Here」、「The Markdown Book: Multitasking Is A Lie ⭐」</li>
+<li><code>cooker8 by 明治クッカー</code> (1件): 「【まわりくどい】結局どっち？思わずツッコみたくなるハッキリしない日本語 #ビジネス #ありよりのあり #shorts」</li>
+<li><code>いけともch</code> (2件): 「注目AIニュース13選～GoogleのGemini Agent登場、Nano Banana 3画像分解、GPT-6.3 Astra、Claude Duet」、「AIに商売を任せたら、77時間で12件の注文。Claude・GPT・Geminiは何を売った？」</li>
+<li><code>ユースフル / 実務変革のプロ</code> (1件): 「大手から20人規模のベンチャーへ、なぜ？｜社員が語るユースフルの入社理由」</li>
+<li><code>日経クロステック</code> (10件): 「ドライバーの隣にIT人材、ヤマト運輸の理想は「現場と会話しサービス開発」」、「煩わしい操作をマウスジェスチャーで快適に、右ボタンで画面上に軌跡を描く」、「電力を確保しやすいデータセンターに処理を割り振る「ワット・ビット連携」」、「「ファーウェイ、電波干渉緩和でエネルギー効率4割向上」など5本」、「2位は「空港工事で排水管の深さ勝手に変更、照明基礎も不備　五洋建設など指名停止」経営層の注目トップ10」、「KDDIがドローンのオンデマンドサービス、全国1000カ所のポート設置を目指す」 ほか4件</li>
+<li><code>窓の杜</code> (2件): 「今、個人情報を守るために、あなたのPCとスマホでできること[Sponsored]」、「「Microsoft 365」（Office）デスクトップアプリのライセンス認証でエラー／現在はすでに解消【やじうまの杜】」</li>
+</ul>
+<h3>出典別の採用記録</h3>
+<p>| 出典 | 経路 | 生候補 | 採用 | 落選 |</p>
+<p>|---|---|---|---|---|</p>
+<p>| AI大学〖AI&amp;ChatGPT最新情報〗 | youtube | 1 | 0 | 1 |</p>
+<p>| BleepingComputer | site | 1 | 0 | 1 |</p>
+<p>| Entra.News（Merill Fernando） | site | 1 | 1 | 0 |</p>
+<p>| ITmedia（エンタープライズ／AI） | site | 1 | 0 | 1 |</p>
+<p>| John Savill&#x27;s Technical Training | youtube | 1 | 0 | 1 |</p>
+<p>| KEITO @keitoaiweb | youtube | 1 | 1 | 0 |</p>
+<p>| Microsoft Tech Community Blog | site | 1 | 0 | 1 |</p>
+<p>| NI-WORK @ni-work | youtube | 1 | 0 | 1 |</p>
+<p>| Neowin | site | 10 | 1 | 9 |</p>
+<p>| PC Watch | site | 2 | 0 | 2 |</p>
+<p>| Publickey | site | 2 | 0 | 2 |</p>
+<p>| SANS Internet Storm Center (ISC) | site | 1 | 0 | 1 |</p>
+<p>| SHIFT AI ニュース | youtube | 1 | 0 | 1 |</p>
+<p>| Simon Willison&#x27;s Weblog | site | 2 | 0 | 2 |</p>
+<p>| The Hacker News | site | 1 | 0 | 1 |</p>
+<p>| The Verge（AI／Microsoft） | site | 7 | 0 | 7 |</p>
+<p>| Thurrott.com | site | 2 | 0 | 2 |</p>
+<p>| cooker8 by 明治クッカー | youtube | 1 | 0 | 1 |</p>
+<p>| いけともch | youtube | 2 | 0 | 2 |</p>
+<p>| ぐっさんの生成AI Lab | youtube | 1 | 1 | 0 |</p>
+<p>| ここなのAI大学 | youtube | 1 | 1 | 0 |</p>
+<p>| ユースフル / 実務変革のプロ | youtube | 1 | 0 | 1 |</p>
+<p>| 日経クロステック | site | 10 | 0 | 10 |</p>
+<p>| 窓の杜 | site | 3 | 1 | 2 |</p>
+<h3>自己チェック</h3>
+<ul>
+<li>候補総数: 6件（トピック6件、記事化対象6件）</li>
+<li>カテゴリ別件数: windows 1、wsus 1、entra 1、gemini-enterprise 1、antigravity 1、chatgpt 1</li>
+<li>AI関連候補: 2件（広義 3件）</li>
+<li>24時間チェック: 期間外だが採用した候補 0件</li>
+<li>落とした候補: 49件（gate 49 / old 0 / dup 0 / 判定不能 0）</li>
+</ul>
+</div>
+<details>
+<summary>参考: 同日に実際に公開されたフォールバック版の見出し一覧（本文9本＋動画2本）</summary>
+<ul class="heads"><li>Windows の VBScript 廃止が Phase 2（既定無効化）へ――2027年機能更新に向けた IT 管理者向け移行ポイント <span class="cat2">windows</span></li><li>SANS ISC「ArtexPot」分析――自律型 AI 攻撃フレームワーク「ARTEX」に対抗する防御用デコイの仕組みと導入時の攻撃面リスク <span class="cat2">defender</span></li><li>HashiCorp 社内 CI システム侵害・署名基盤検証（HCSEC-2026-64）と HCP Terraform 不正アクセスの続報――設定・監視強化の推奨事項 <span class="cat2">defender</span></li><li>Entra.News #179 総括――予防的ガードレール「Entra Resource Policy（Preview）」、Agent ID ライフサイクル自動化 GA、パスワードレス更新＆Maester 検証 <span class="cat2">entra</span></li><li>「Microsoft 365」（Office）デスクトップアプリのライセンス認証エラー（OP1589375）が復旧――解消確認と残留時のキャッシュ対処手順 <span class="cat2">m365-other</span></li><li>Microsoft 公式：Fabric Direct Lake セマンティックモデルのアンチパターンと AI-Ready データ設計（「モデルがシステムプロンプト」） <span class="cat2">power-platform</span></li><li>Anthropic、AI 研究開発自動化のリスク評価を「低」から「不確実」へ引き上げ・次期モデル事前学習を2027年1月へ延期＆RSI論文を公開 <span class="cat2">claude</span></li><li>Grafana Labs、オブザーバビリティ特化オープンウェイト AI モデル「Grafana O11y-1 Flash」（Apache 2.0・MCP 連携・ローカル実行対応）を公開 <span class="cat2">ai-industry</span></li><li>Nous Research、モデル非依存のオープンソース自律型 AI エージェント「Hermes Agent 1.0（The Olympus Release）」を正式公開 <span class="cat2">ai-industry</span></li><li>【動画】企業版「Gemini エージェント」＆「GPT-6.3 Astra」動画・音声ネイティブ検証、Nano Banana 3 SVG 分解と常駐 AI 実用ワークフロー総まとめ <span class="cat2">ai-related</span></li><li>【動画】Gemini 4 搭載で実用水準へ到達したローカルエージェント「Antigravity」――AI 活用3段階比較と操作動画からの手順書・動画編集自動化ノウハウ <span class="cat2">antigravity-video</span></li></ul>
+</details>
+</section>
+
+<section>
+<h2 class="st">このページについて</h2>
+<p>掲載内容はすべて実在する生産成果物（Colab 経路のドシエ・記事 JSON）からの転載で、文章の加筆・修正はしていません。作成: 2026-12-14。</p>
+</section>
+</div>
+</body>
+</html>
