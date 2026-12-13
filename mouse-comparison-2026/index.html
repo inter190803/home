@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ワイヤレスゲーミングマウス4機種 純粋性能比較 | Orochi V2 / VXE R1 / X3 / AJ159</title>
+<meta name="description" content="Razer Orochi V2、VXE Dragonfly R1、Attack Shark X3、AJAZZ AJ159。公式スペックだけで並べた、ワイヤレスゲーミングマウス4機種の純粋性能比較。">
+<style>
+  :root{
+    --bg:#f5f5f1;
+    --surface:#ffffff;
+    --ink:#17191d;
+    --muted:#545b64;
+    --line:#dddcd4;
+    --accent:#2440d8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* header */
+  header{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:20px 0 18px;
+  }
+  .wordmark{font-size:16px;font-weight:700;letter-spacing:.02em;}
+  .wordmark span{color:var(--accent);}
+  .date{font-size:13px;color:var(--muted);white-space:nowrap;}
+
+  /* hero */
+  .hero{padding:56px 0 0;}
+  .hero h1{
+    font-size:clamp(38px,6.4vw,64px);
+    line-height:1.22;font-weight:800;letter-spacing:-.03em;
+    max-width:16em;
+  }
+  .hero .lead{
+    margin-top:24px;max-width:65ch;font-size:16px;color:var(--ink);
+  }
+  .hero .lead strong{color:var(--accent);font-weight:700;}
+  .hero-visual{margin-top:40px;}
+  .hero-visual img{width:100%;height:auto;}
+  .hero-visual figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+
+  /* sections */
+  section{padding:72px 0 0;}
+  section h2{
+    font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+    padding-bottom:14px;border-bottom:2px solid var(--ink);
+  }
+  .section-lead{margin-top:18px;max-width:65ch;}
+
+  /* cards */
+  .cards{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px;
+  }
+  .card{
+    background:var(--surface);
+    display:flex;flex-direction:column;
+    transition:transform 180ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .card:hover{transform:translateY(-3px);}
+  .card-media{height:230px;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .card-media.dark{background:#101114;}
+  .card-media img{width:100%;height:100%;object-fit:contain;}
+  .card-media img.cover{object-fit:cover;}
+  .card-body{padding:20px 20px 24px;border-top:1px solid var(--line);}
+  .card-body h3{font-size:16px;font-weight:700;line-height:1.5;}
+  .card-body .maker{font-size:13px;color:var(--muted);margin-top:2px;}
+  .card-body dl{margin-top:14px;}
+  .card-body .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;}
+  .card-body dt{color:var(--muted);white-space:nowrap;}
+  .card-body dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+
+  /* table */
+  .table-scroll{margin-top:32px;overflow-x:auto;background:var(--surface);}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px;line-height:1.6;}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{font-size:16px;font-weight:700;border-bottom:2px solid var(--ink);white-space:nowrap;}
+  thead th .maker{display:block;font-size:13px;font-weight:400;color:var(--muted);}
+  tbody th{font-weight:600;color:var(--muted);white-space:nowrap;width:150px;}
+  td{font-variant-numeric:tabular-nums;}
+  td.best{color:var(--accent);font-weight:700;}
+  .table-notes{margin-top:16px;font-size:13px;color:var(--muted);max-width:75ch;}
+  .table-notes li{margin-left:1.2em;margin-top:4px;}
+
+  /* reviews */
+  .review{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+    padding:44px 0;border-bottom:1px solid var(--line);
+  }
+  .review:last-child{border-bottom:none;}
+  .review:nth-child(even) .review-media{order:2;}
+  .review-media img{width:100%;height:auto;}
+  .review-media figcaption{font-size:13px;color:var(--muted);margin-top:10px;}
+  .review-text h3{font-size:16px;font-weight:700;}
+  .review-text .maker{font-size:13px;color:var(--muted);margin-top:2px;}
+  .review-text p{margin-top:14px;max-width:65ch;}
+  .review-text .keyline{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  }
+
+  /* notes */
+  .notes p{margin-top:18px;max-width:65ch;}
+  .notes p strong{font-weight:700;}
+  .prices{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.9;}
+
+  /* footer */
+  footer{
+    margin-top:80px;padding:32px 0 48px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+  }
+  footer h2{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}
+  footer li{margin-left:1.2em;margin-top:4px;}
+  footer .fine{margin-top:20px;}
+
+  /* scroll reveal */
+  @supports (animation-timeline: view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%;}
+    @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{animation:none;}
+    .card{transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:960px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:640px){
+    .hero{padding-top:36px;}
+    section{padding-top:52px;}
+    .cards{grid-template-columns:1fr;}
+    .card-media{height:210px;}
+    .review{grid-template-columns:1fr;gap:20px;padding:32px 0;}
+    .review:nth-child(even) .review-media{order:0;}
+    header{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="wordmark">マウス性能比較<span>.</span></div>
+    <div class="date">2026年12月13日 確認</div>
+  </header>
+
+  <div class="hero">
+    <h1>性能の数字だけで、4機種を並べた。</h1>
+    <p class="lead">センサー、ポーリングレート、スイッチ、重さ。公式スペックだけで比べると、<strong>PAW3395を積む3機種がセンサー性能で肩を並べ</strong>、Orochi V2は小ささと電池持ちという別の土俵に立つことが分かる。価格やサイズの好みをいったん外した、純粋性能の比較である。</p>
+    <figure class="hero-visual">
+      <img src="images/orochi-main.webp" alt="Razer Orochi V2（ブラック）" width="1920" height="700">
+      <figcaption>Razer Orochi V2。4機種で唯一、長さ108mmの小型シェルを採用する。</figcaption>
+    </figure>
+  </div>
+
+  <section id="cards">
+    <h2>4機種の要点</h2>
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="card-media dark"><img class="cover" src="images/orochi-main.webp" alt="Razer Orochi V2"></div>
+        <div class="card-body">
+          <h3>Razer Orochi V2</h3>
+          <p class="maker">Razer</p>
+          <dl>
+            <div class="row"><dt>センサー</dt><dd>Focus X 18K</dd></div>
+            <div class="row"><dt>最大DPI</dt><dd>18,000</dd></div>
+            <div class="row"><dt>重さ</dt><dd>60g未満（電池除く）</dd></div>
+            <div class="row"><dt>ポーリング</dt><dd>1,000Hz</dd></div>
+            <div class="row"><dt>電池</dt><dd>乾電池・最大445時間</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media"><img src="images/r1-main.jpg" alt="VXE Dragonfly R1（ブラック）"></div>
+        <div class="card-body">
+          <h3>VXE Dragonfly R1</h3>
+          <p class="maker">ATK / VXE</p>
+          <dl>
+            <div class="row"><dt>センサー</dt><dd>PAW3395</dd></div>
+            <div class="row"><dt>最大DPI</dt><dd>26,000</dd></div>
+            <div class="row"><dt>重さ</dt><dd>51g</dd></div>
+            <div class="row"><dt>ポーリング</dt><dd>1,000Hz（最大2,000Hz）</dd></div>
+            <div class="row"><dt>電池</dt><dd>内蔵・最大40時間</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media"><img src="images/x3-main.jpg" alt="Attack Shark X3（ブラック）"></div>
+        <div class="card-body">
+          <h3>Attack Shark X3</h3>
+          <p class="maker">ATTACK SHARK</p>
+          <dl>
+            <div class="row"><dt>センサー</dt><dd>PAW3395</dd></div>
+            <div class="row"><dt>最大DPI</dt><dd>26,000</dd></div>
+            <div class="row"><dt>重さ</dt><dd>49g（公称）</dd></div>
+            <div class="row"><dt>ポーリング</dt><dd>1,000Hz</dd></div>
+            <div class="row"><dt>電池</dt><dd>内蔵・最大200時間</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media"><img src="images/aj159-main.jpg" alt="AJAZZ AJ159（ホワイト）"></div>
+        <div class="card-body">
+          <h3>AJAZZ AJ159</h3>
+          <p class="maker">AJAZZ</p>
+          <dl>
+            <div class="row"><dt>センサー</dt><dd>PAW3395</dd></div>
+            <div class="row"><dt>最大DPI</dt><dd>26,000</dd></div>
+            <div class="row"><dt>重さ</dt><dd>56g</dd></div>
+            <div class="row"><dt>ポーリング</dt><dd>1,000Hz</dd></div>
+            <div class="row"><dt>電池</dt><dd>内蔵・最大200時間</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="table">
+    <h2>性能比較表</h2>
+    <p class="section-lead">数値が最も優れるセルは青字で示した。バッテリー持続時間は各社で測定条件が異なるため、優劣の強調はしていない（詳細は末尾の注記）。</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">Orochi V2<span class="maker">Razer</span></th>
+            <th scope="col">Dragonfly R1<span class="maker">ATK / VXE</span></th>
+            <th scope="col">X3<span class="maker">ATTACK SHARK</span></th>
+            <th scope="col">AJ159<span class="maker">AJAZZ</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">センサー</th>
+            <td>Razer Focus X 18K オプティカル</td>
+            <td>PixArt PAW3395</td>
+            <td>PixArt PAW3395</td>
+            <td>PixArt PAW3395</td>
+          </tr>
+          <tr>
+            <th scope="row">最大DPI</th>
+            <td class="num">18,000</td>
+            <td class="num best">26,000</td>
+            <td class="num best">26,000</td>
+            <td class="num best">26,000</td>
+          </tr>
+          <tr>
+            <th scope="row">最大速度</th>
+            <td class="num">450 IPS</td>
+            <td class="num best">650 IPS</td>
+            <td class="num best">650 IPS</td>
+            <td class="num best">650 IPS</td>
+          </tr>
+          <tr>
+            <th scope="row">最大加速度</th>
+            <td class="num">40G</td>
+            <td class="num best">50G</td>
+            <td class="num best">50G</td>
+            <td class="num best">50G</td>
+          </tr>
+          <tr>
+            <th scope="row">ポーリングレート</th>
+            <td>最大1,000Hz（2.4GHz）</td>
+            <td class="best">1,000Hz（同梱ドングル）／最大2,000Hz（別売2Kドングル）</td>
+            <td>1,000Hz（有線・2.4GHz）</td>
+            <td>1,000Hz（有線・2.4GHz）</td>
+          </tr>
+          <tr>
+            <th scope="row">スイッチ</th>
+            <td>第2世代 Razer メカニカルマウススイッチ</td>
+            <td>Huano Ice Berry Pink Dot</td>
+            <td>Kailh GM 8.0 Black Mamba</td>
+            <td>Huano Blue Shell Pink Dot</td>
+          </tr>
+          <tr>
+            <th scope="row">スイッチ耐久</th>
+            <td class="num">6,000万回</td>
+            <td class="num best">9,000万回</td>
+            <td class="num">8,000万回</td>
+            <td class="num">8,000万回</td>
+          </tr>
+          <tr>
+            <th scope="row">重さ</th>
+            <td>60g未満（電池除く）</td>
+            <td class="num">51g</td>
+            <td class="num best">49g ±3g（公称）</td>
+            <td class="num">56g ±2g</td>
+          </tr>
+          <tr>
+            <th scope="row">サイズ（長×幅×高）</th>
+            <td class="num">108 × 62.6 × 38.5 mm</td>
+            <td class="num">120.6 × 64.1 × 37.6 mm</td>
+            <td class="num">118.5 × 61 × 39.7 mm</td>
+            <td class="num">118.1 × 63.1 × 37.7 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">バッテリー</th>
+            <td>単3/単4乾電池1本（交換式）／最大445時間（2.4GHz）、最大1,100時間（Bluetooth）</td>
+            <td>内蔵250mAh／最大40時間（1,000Hz時）</td>
+            <td>内蔵300mAh／最大200時間（公称）</td>
+            <td>内蔵400mAh／最大200時間（公称）</td>
+          </tr>
+          <tr>
+            <th scope="row">接続</th>
+            <td>2.4GHz / Bluetooth</td>
+            <td>2.4GHz / Bluetooth / 有線</td>
+            <td>2.4GHz / Bluetooth / 有線</td>
+            <td>2.4GHz / 有線</td>
+          </tr>
+          <tr>
+            <th scope="row">形状・サイドボタン</th>
+            <td>左右対称／左側面に2個（全6ボタン）</td>
+            <td>左右対称／左側面に2個</td>
+            <td>左右対称／左側面に2個</td>
+            <td>左右対称／左側面に2個</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="table-notes">
+      <li>Orochi V2のバッテリー持続時間は、現行のRazer公式ページに掲載のリチウム単3使用時の値。発売当初は2.4GHzで最大425時間、Bluetoothで最大950時間と案内されていた。</li>
+      <li>Dragonfly R1の最大2,000Hzは別売の2Kドングル使用時（公式マニュアルの仕様表による）。シリーズ上位のR1 Pro / Pro Maxは4Kドングルで最大4,000Hzに対応するが、標準R1は対象外。</li>
+      <li>X3の重さは公称49g ±3g。実測では約54gだったというレビューもあり、個体差や測定条件で変わる。</li>
+    </ul>
+  </section>
+
+  <section id="reviews">
+    <h2>機種ごとの短評</h2>
+
+    <article class="review reveal">
+      <figure class="review-media">
+        <img src="images/orochi-hero.webp" alt="Razer Orochi V2 のカラーバリエーション" loading="lazy">
+        <figcaption>Orochi V2のカラーバリエーション（ブラック、ホワイト、クォーツ）。</figcaption>
+      </figure>
+      <div class="review-text">
+        <h3>Razer Orochi V2</h3>
+        <p class="maker">Razer</p>
+        <p>センサーの数字は4機種で最も控えめだ。18,000 DPI、450 IPS、40GはいずれもPAW3395勢を下回る。とはいえポーリング1,000Hzとスイッチ6,000万回は実用上不足のない水準で、カタログ数値の差がそのまま体感差になるわけではない。性能面の独自性はむしろ電源にある。乾電池式で2.4GHz接続でも最大445時間という持続時間は、内蔵バッテリー勢の数倍から10倍にあたる。</p>
+        <p class="keyline">Focus X 18K ・ 60g未満（電池除く） ・ 1,000Hz ・ 乾電池式</p>
+      </div>
+    </article>
+
+    <article class="review reveal">
+      <figure class="review-media">
+        <img src="images/r1-sub.jpg" alt="VXE Dragonfly R1 の斜めからの写真" loading="lazy">
+        <figcaption>Dragonfly R1。シェルはシリーズ共通で、上位モデルと外観はほぼ同じ。</figcaption>
+      </figure>
+      <div class="review-text">
+        <h3>VXE Dragonfly R1</h3>
+        <p class="maker">ATK / VXE</p>
+        <p>PAW3395の上限性能（26,000 DPI、650 IPS、50G）を51gの筐体に収め、スイッチ耐久9,000万回は4機種で最も高い。同梱ドングルは1,000Hz止まりだが、別売の2Kドングルで最大2,000Hzまで引き上げる余地を残す。明確な弱点はバッテリーで、1,000Hz使用時で最大40時間と、4機種の中で突出して短い。</p>
+        <p class="keyline">PAW3395 ・ 51g ・ 最大2,000Hz（別売ドングル） ・ Huano 9,000万回</p>
+      </div>
+    </article>
+
+    <article class="review reveal">
+      <figure class="review-media">
+        <img src="images/x3-sub.jpg" alt="Attack Shark X3（ホワイト）の上面" loading="lazy">
+        <figcaption>X3（ホワイト）。カラーはほかにブラック、レッド、パープルなどがある。</figcaption>
+      </figure>
+      <div class="review-text">
+        <h3>Attack Shark X3</h3>
+        <p class="maker">ATTACK SHARK</p>
+        <p>数値の顔ぶれはR1とほぼ同じPAW3395のフルスペックで、重さは公称49gと4機種最軽量。スイッチはKailh GM 8.0で8,000万回をうたう。バッテリーの公称最大200時間は断続使用を含むラボ条件の数値で、連続使用の条件が明示されたR1の40時間とは単純に並べて比べられない。ポーリングは1,000Hz止まりで、上位のX3 Pro（8K対応）との差別化点になっている。</p>
+        <p class="keyline">PAW3395 ・ 49g（公称） ・ 1,000Hz ・ Kailh GM 8.0</p>
+      </div>
+    </article>
+
+    <article class="review reveal">
+      <figure class="review-media">
+        <img src="images/aj159-sub.jpg" alt="AJAZZ AJ159 と磁気充電ドック" loading="lazy">
+        <figcaption>写真は磁気充電ドック付き構成（AJ159P）のイメージ。本ページの仕様はドックなしのAJ159が基準。</figcaption>
+      </figure>
+      <div class="review-text">
+        <h3>AJAZZ AJ159</h3>
+        <p class="maker">AJAZZ</p>
+        <p>PAW3395、26,000 DPI、650 IPS、50Gと、センサー性能はR1、X3と完全に同格。400mAhと4機種で最も大きいバッテリーを積み、持続時間は公称最大200時間。性能面で他と違うのは接続で、2.4GHzと有線のみのデュアルモードとなり、Bluetoothを持たない。スイッチはHuano製で8,000万回。</p>
+        <p class="keyline">PAW3395 ・ 56g ・ 1,000Hz ・ 400mAh ・ デュアルモード</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section id="notes" class="notes">
+    <h2>この比較の前提</h2>
+    <p><strong>サイズと性能は無関係である。</strong>この4機種がその実例で、最も小さいOrochi V2（長さ108mm）がセンサー数値では最も低く、118〜121mmの3機種が同じPAW3395で並ぶ。性能を決めるのは筐体の大きさではなく、搭載センサーと実装だ。大きいから速いわけでも、小さいから遅いわけでもない。</p>
+    <p><strong>バッテリーの数字は条件つきで読む必要がある。</strong>Orochi V2はリチウム単3使用時の公称値、X3とAJ159は断続使用を含むラボ条件の公称値、R1は1,000Hz連続使用という条件が明示された値で、測定の前提がそろっていない。持続時間の順位づけはしていない。</p>
+    <p><strong>バリエーションの注記。</strong>AJ159には磁気充電ドック付きのAJ159P、スイッチやセンサーを強化したPRO、APEXなどの兄弟モデルがあり、本ページは素のAJ159を基準にした。VXE Dragonflyもシリーズ内にSE、Pro、Pro Maxがあり、標準R1とは仕様が異なる。</p>
+    <p class="prices">参考価格（2026年12月13日確認。実売価格は変動する）<br>
+    Razer Orochi V2: 5,980円（Razer公式ストア）<br>
+    VXE Dragonfly R1: 4,200円（ATK公式ストア）／国内販売店では5,436〜5,980円<br>
+    Attack Shark X3: 4,981円（公式JPストア）<br>
+    AJAZZ AJ159: 5,800円（Epomaker JP）</p>
+  </section>
+
+  <footer>
+    <h2>出典</h2>
+    <ul>
+      <li>仕様と画像: <a href="https://www.razer.com/jp-jp/gaming-mice/razer-orochi-v2">Razer公式 Orochi V2 製品ページ</a>（スイッチ耐久・バッテリー値を含む）／ Razer公式マスターガイド（450 IPS、40G、ポーリングレート）</li>
+      <li>仕様と画像: <a href="https://www.atk.store/en-jp/products/vxe-dragonfly-r1-series-wireless-mouse">ATK公式ストア VXE Dragonfly R1 シリーズ製品ページ</a>（スイッチ耐久9,000万回を含む）／ 公式ユーザーマニュアル（ポーリングレート最大2,000Hz）</li>
+      <li>仕様と画像: <a href="https://attackshark.ca/products/attack-shark-x3-wireless-gaming-mouse-paw3395?variant=47108328128810">ATTACK SHARK公式ストア X3 製品ページ</a></li>
+      <li>仕様と画像: <a href="https://ajazzbrand.com/products/ajazz-aj159-series">AJAZZ公式ストア AJ159 シリーズ製品ページ</a>／ <a href="https://epomaker.jp/ja/products/ajazz-aj159-series">Epomaker JP AJ159 シリーズ製品ページ</a>（AJ159の接続方式・ポーリングレート）</li>
+    </ul>
+    <p class="fine">掲載した製品画像の権利は各メーカーに帰属する。仕様は2026年12月13日に各公式ページで確認したもので、メーカーの予告なく変更される場合がある。</p>
+  </footer>
+
+</div>
+</body>
+</html>
