@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>深度3Dサンプル① 路地 ― 昼→夕暮れ→雨のネオン夜</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#0b0e13; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #vignette { position:fixed; inset:0; pointer-events:none; z-index:3; background:radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,.42) 100%); }
+  #hud { position:fixed; top:10px; left:10px; right:10px; pointer-events:none; z-index:5; }
+  #title { color:#fff; font-size:15px; font-weight:700; text-shadow:0 1px 4px rgba(0,0,0,.7); }
+  #desc { color:#e8e8e8; font-size:12px; margin-top:4px; max-width:620px; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  #bar { position:fixed; left:0; right:0; bottom:0; z-index:6; display:flex; gap:6px; padding:10px; background:rgba(10,12,15,.72); backdrop-filter:blur(6px); }
+  .pbtn { flex:1; padding:10px 6px; border-radius:10px; border:1px solid #4a5058; background:#22272e; color:#cfd6dd; font-size:13px; cursor:pointer; }
+  .pbtn.on { background:#0f4d5f; border-color:#22a7c7; color:#eafcff; }
+  #hint { position:fixed; right:10px; top:10px; z-index:5; color:#cfd6dd; font-size:11px; background:rgba(10,12,15,.55); padding:5px 8px; border-radius:8px; }
+  #back { position:fixed; left:10px; bottom:64px; z-index:6; color:#9fd8e8; font-size:12px; text-decoration:none; background:rgba(10,12,15,.55); padding:5px 9px; border-radius:8px; }
+  #loading { position:fixed; inset:0; z-index:9; display:flex; align-items:center; justify-content:center; color:#cfd6dd; font-size:13px; background:#0b0e13; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./assets/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="hud">
+  <div id="title">深度3Dサンプル① 路地（屋外）</div>
+  <div id="desc">1枚絵 → Depth Anything V2 で深度推定 → 深度で変位させたメッシュ（480×320点＝153,600点 / 305,642面）に貼って Three.js で描画。ドラッグで視差つきに見回せます（破綻しない範囲に制限）。下のボタンで昼→夕暮れ→雨のネオン夜へリライティング。</div>
+</div>
+<div id="hint">ドラッグ: 見回す ／ ホイール・ピンチ: ズーム</div>
+<a id="back" href="./index.html">← サンプル一覧へ</a>
+<div id="bar">
+  <button class="pbtn on" data-phase="0">☀ 昼</button>
+  <button class="pbtn" data-phase="1">🌆 夕暮れ</button>
+  <button class="pbtn" data-phase="2">🌧 雨のネオン夜</button>
+</div>
+<div id="loading">読み込み中…</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0e13);
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 20);
+
+const BASE_Z = 2.45, MIN_Z = 1.8, MAX_Z = 2.6;
+let target = { yaw:0, pitch:0, z:BASE_Z };
+let cur = { yaw:0, pitch:0, z:BASE_Z };
+let phase = 0, phaseTarget = 0;
+let lastTouch = performance.now();
+
+const uniforms = {
+  uMap:   { value: null },
+  uDepth: { value: null },
+  uDepthStrength: { value: 0.55 },
+  uPhase: { value: 0 },
+  uTime:  { value: 0 },
+  uRes:   { value: new THREE.Vector2(innerWidth, innerHeight) },
+};
+
+const mat = new THREE.ShaderMaterial({
+  uniforms,
+  vertexShader: `
+    varying vec2 vUv;
+    uniform sampler2D uDepth;
+    uniform float uDepthStrength;
+    void main(){
+      vUv = uv;
+      vec3 p = position;
+      float d = texture2D(uDepth, uv).r;
+      p.z += (d - 0.45) * uDepthStrength;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uMap;
+    uniform float uPhase;
+    uniform float uTime;
+    uniform vec2 uRes;
+    float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+    vec3 gradeDusk(vec3 c, vec2 uv){
+      vec3 g = c * vec3(1.14, 0.82, 0.56) * 0.80;
+      float sky = smoothstep(0.55, 1.0, uv.y) * (1.0 - smoothstep(0.5, 0.9, lum(c)));
+      g = mix(g, vec3(0.95, 0.42, 0.16), sky * 0.30);
+      return g;
+    }
+    vec3 gradeNight(vec3 c, vec2 uv){
+      float l = lum(c);
+      float mx = max(c.r, max(c.g, c.b));
+      float mn = min(c.r, min(c.g, c.b));
+      float sat = mx - mn;
+      vec3 g = c * vec3(0.30, 0.40, 0.66) * 0.85;
+      float neon = smoothstep(0.30, 0.80, sat * (0.35 + l * 1.4));
+      g += c * neon * 1.7;
+      g += vec3(1.0, 0.82, 0.55) * smoothstep(0.72, 1.0, l) * 0.22;
+      float ground = smoothstep(0.42, 0.02, uv.y);
+      g += c * ground * neon * 1.1;
+      return g;
+    }
+    float rainLayer(vec2 uv, float t, float cols, float rows, float speed){
+      vec2 g = vec2(uv.x * cols, uv.y * rows);
+      float colId = floor(g.x);
+      float rnd = fract(sin(colId * 127.1) * 43758.5453);
+      float y = fract(g.y + t * (speed + rnd * 0.8) + rnd * 11.0);
+      float x = abs(fract(g.x) - 0.5);
+      float streak = smoothstep(0.10, 0.0, x) * smoothstep(0.0, 0.18, y) * smoothstep(0.95, 0.45, y);
+      return streak * step(0.35, rnd);
+    }
+    void main(){
+      vec3 c = texture2D(uMap, vUv).rgb;
+      vec3 day = c;
+      vec3 dusk = gradeDusk(c, vUv);
+      vec3 night = gradeNight(c, vUv);
+      vec3 col = uPhase < 1.0 ? mix(day, dusk, smoothstep(0.0, 1.0, uPhase))
+                              : mix(dusk, night, smoothstep(1.0, 2.0, uPhase));
+      float nw = smoothstep(1.25, 2.0, uPhase);
+      if (nw > 0.003) {
+        vec2 ruv = gl_FragCoord.xy / uRes;
+        float r = rainLayer(ruv, uTime, 110.0, 5.0, 0.55)
+                + rainLayer(ruv + vec2(0.43, 0.21), uTime * 1.35, 170.0, 7.0, 0.8) * 0.7;
+        col += vec3(0.62, 0.74, 0.92) * r * nw * 0.33;
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+
+const SEG_X = 479, SEG_Y = 319;
+const geo = new THREE.PlaneGeometry(3, 2, SEG_X, SEG_Y);
+const mesh = new THREE.Mesh(geo, mat);
+mesh.scale.set(1.35, 1.35, 1);
+scene.add(mesh);
+
+const loader = new THREE.TextureLoader();
+let loaded = 0;
+function onLoad(){ if (++loaded === 2) document.getElementById('loading').style.display = 'none'; }
+loader.load('./assets/alley.jpg', t => { uniforms.uMap.value = t; onLoad(); });
+loader.load('./assets/alley-depth.png', t => { uniforms.uDepth.value = t; onLoad(); });
+
+// ---- controls: drag look-around (clamped), wheel/pinch zoom ----
+const pointers = new Map();
+let pinchDist = 0;
+const el = renderer.domElement;
+el.style.touchAction = 'none';
+el.addEventListener('pointerdown', e => { pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); el.setPointerCapture(e.pointerId); lastTouch = performance.now(); });
+el.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  lastTouch = performance.now();
+  if (pointers.size === 1) {
+    target.yaw   = THREE.MathUtils.clamp(target.yaw   - dx * 0.0011, -0.16, 0.16);
+    target.pitch = THREE.MathUtils.clamp(target.pitch - dy * 0.0011, -0.10, 0.10);
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0) target.z = THREE.MathUtils.clamp(target.z - (d - pinchDist) * 0.004, MIN_Z, MAX_Z);
+    pinchDist = d;
+  }
+});
+function endPointer(e){ pointers.delete(e.pointerId); if (pointers.size < 2) pinchDist = 0; }
+el.addEventListener('pointerup', endPointer);
+el.addEventListener('pointercancel', endPointer);
+el.addEventListener('wheel', e => { e.preventDefault(); target.z = THREE.MathUtils.clamp(target.z + e.deltaY * 0.0016, MIN_Z, MAX_Z); lastTouch = performance.now(); }, { passive:false });
+
+document.querySelectorAll('.pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    phaseTarget = parseFloat(btn.dataset.phase);
+  });
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  uniforms.uRes.value.set(innerWidth, innerHeight);
+});
+
+const clock = new THREE.Clock();
+let prevT = 0;
+function tick(){
+  requestAnimationFrame(tick);
+  const t = clock.getElapsedTime();
+  const dt = Math.min(t - prevT, 0.1); prevT = t;
+  phase += (phaseTarget - phase) * Math.min(1, dt * 2.6);
+  uniforms.uPhase.value = phase;
+  uniforms.uTime.value = t;
+  // gentle idle sway after 2.5s without interaction
+  const idle = performance.now() - lastTouch > 2500;
+  const swayYaw = idle ? Math.sin(t * 0.35) * 0.018 : 0;
+  const swayPitch = idle ? Math.cos(t * 0.27) * 0.010 : 0;
+  cur.yaw   += (target.yaw   - cur.yaw)   * 0.06;
+  cur.pitch += (target.pitch - cur.pitch) * 0.06;
+  cur.z     += (target.z     - cur.z)     * 0.08;
+  camera.position.set(Math.sin(cur.yaw + swayYaw) * 1.35, Math.sin(cur.pitch + swayPitch) * 0.95, cur.z);
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
+tick();
+</script>
+</body>
+</html>

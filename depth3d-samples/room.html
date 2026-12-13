@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>深度3Dサンプル② リビング ― 室内で深度メッシュはどこまで持つか</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#14100c; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #vignette { position:fixed; inset:0; pointer-events:none; z-index:3; background:radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,.38) 100%); }
+  #hud { position:fixed; top:10px; left:10px; right:10px; pointer-events:none; z-index:5; }
+  #title { color:#fff; font-size:15px; font-weight:700; text-shadow:0 1px 4px rgba(0,0,0,.7); }
+  #desc { color:#f0e9e0; font-size:12px; margin-top:4px; max-width:620px; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  #bar { position:fixed; left:0; right:0; bottom:0; z-index:6; display:flex; gap:6px; padding:10px; background:rgba(14,12,10,.72); backdrop-filter:blur(6px); }
+  .pbtn { flex:1; padding:10px 6px; border-radius:10px; border:1px solid #59524a; background:#2a251f; color:#e2d9cc; font-size:13px; cursor:pointer; }
+  .pbtn.on { background:#6b4a1f; border-color:#d29a3a; color:#fff6e6; }
+  #hint { position:fixed; right:10px; top:10px; z-index:5; color:#e2d9cc; font-size:11px; background:rgba(14,12,10,.55); padding:5px 8px; border-radius:8px; }
+  #back { position:fixed; left:10px; bottom:64px; z-index:6; color:#f0cf9a; font-size:12px; text-decoration:none; background:rgba(14,12,10,.55); padding:5px 9px; border-radius:8px; }
+  #loading { position:fixed; inset:0; z-index:9; display:flex; align-items:center; justify-content:center; color:#e2d9cc; font-size:13px; background:#14100c; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./assets/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="hud">
+  <div id="title">深度3Dサンプル② リビング（室内）</div>
+  <div id="desc">同じ仕組み（Depth Anything V2 → 480×320点＝153,600点 / 305,642面の深度メッシュ）を室内写真に適用。部屋の中を見回す感覚を優先し、ホイール／ピンチで前後移動（ズーム）も効かせています。視点を大きく動かすと家具の側面が伸びる ― 室内で深度メッシュがどこまで持つかを見るための参考サンプルです。</div>
+</div>
+<div id="hint">ドラッグ: 見回す ／ ホイール・ピンチ: 前後移動</div>
+<a id="back" href="./index.html">← サンプル一覧へ</a>
+<div id="bar">
+  <button class="pbtn on" data-phase="0">☀ 昼</button>
+  <button class="pbtn" data-phase="1">🌇 夕方</button>
+  <button class="pbtn" data-phase="2">🌙 夜（ランプ）</button>
+</div>
+<div id="loading">読み込み中…</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14100c);
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 20);
+
+const BASE_Z = 2.45, MIN_Z = 1.35, MAX_Z = 2.6;
+let target = { yaw:0, pitch:0, z:BASE_Z };
+let cur = { yaw:0, pitch:0, z:BASE_Z };
+let phase = 0, phaseTarget = 0;
+let lastTouch = performance.now();
+
+const uniforms = {
+  uMap:   { value: null },
+  uDepth: { value: null },
+  uDepthStrength: { value: 0.50 },
+  uPhase: { value: 0 },
+};
+
+const mat = new THREE.ShaderMaterial({
+  uniforms,
+  vertexShader: `
+    varying vec2 vUv;
+    uniform sampler2D uDepth;
+    uniform float uDepthStrength;
+    void main(){
+      vUv = uv;
+      vec3 p = position;
+      float d = texture2D(uDepth, uv).r;
+      p.z += (d - 0.45) * uDepthStrength;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uMap;
+    uniform float uPhase;
+    float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+    vec3 gradeEvening(vec3 c, vec2 uv){
+      vec3 g = c * vec3(1.10, 0.84, 0.60) * 0.82;
+      float win = smoothstep(0.42, 0.0, uv.x) * smoothstep(0.25, 0.75, uv.y);
+      g += vec3(0.95, 0.45, 0.15) * win * lum(c) * 0.55;
+      return g;
+    }
+    vec3 gradeNight(vec3 c, vec2 uv){
+      vec3 g = c * vec3(0.30, 0.34, 0.50) * 0.62;
+      vec2 asp = vec2(1.5, 1.0);
+      float dLamp = distance(uv * asp, vec2(0.665, 0.865) * asp);
+      float lamp = exp(-dLamp * dLamp * 9.0);
+      g += vec3(1.0, 0.72, 0.38) * lamp * (0.35 + lum(c) * 0.9);
+      float dTv = distance(uv * asp, vec2(0.50, 0.46) * asp);
+      g += vec3(0.35, 0.5, 0.85) * exp(-dTv * dTv * 22.0) * 0.20;
+      return g;
+    }
+    void main(){
+      vec3 c = texture2D(uMap, vUv).rgb;
+      vec3 eve = gradeEvening(c, vUv);
+      vec3 night = gradeNight(c, vUv);
+      vec3 col = uPhase < 1.0 ? mix(c, eve, smoothstep(0.0, 1.0, uPhase))
+                              : mix(eve, night, smoothstep(1.0, 2.0, uPhase));
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+
+const SEG_X = 479, SEG_Y = 319;
+const geo = new THREE.PlaneGeometry(3, 2, SEG_X, SEG_Y);
+const mesh = new THREE.Mesh(geo, mat);
+mesh.scale.set(1.35, 1.35, 1);
+scene.add(mesh);
+
+const loader = new THREE.TextureLoader();
+let loaded = 0;
+function onLoad(){ if (++loaded === 2) document.getElementById('loading').style.display = 'none'; }
+loader.load('./assets/room.jpg', t => { uniforms.uMap.value = t; onLoad(); });
+loader.load('./assets/room-depth.png', t => { uniforms.uDepth.value = t; onLoad(); });
+
+// ---- controls: drag look-around (clamped), wheel/pinch dolly ----
+const pointers = new Map();
+let pinchDist = 0;
+const el = renderer.domElement;
+el.style.touchAction = 'none';
+el.addEventListener('pointerdown', e => { pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); el.setPointerCapture(e.pointerId); lastTouch = performance.now(); });
+el.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  lastTouch = performance.now();
+  if (pointers.size === 1) {
+    target.yaw   = THREE.MathUtils.clamp(target.yaw   - dx * 0.0011, -0.17, 0.17);
+    target.pitch = THREE.MathUtils.clamp(target.pitch - dy * 0.0011, -0.11, 0.11);
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0) target.z = THREE.MathUtils.clamp(target.z - (d - pinchDist) * 0.004, MIN_Z, MAX_Z);
+    pinchDist = d;
+  }
+});
+function endPointer(e){ pointers.delete(e.pointerId); if (pointers.size < 2) pinchDist = 0; }
+el.addEventListener('pointerup', endPointer);
+el.addEventListener('pointercancel', endPointer);
+el.addEventListener('wheel', e => { e.preventDefault(); target.z = THREE.MathUtils.clamp(target.z + e.deltaY * 0.0016, MIN_Z, MAX_Z); lastTouch = performance.now(); }, { passive:false });
+
+document.querySelectorAll('.pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    phaseTarget = parseFloat(btn.dataset.phase);
+  });
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+const clock = new THREE.Clock();
+let prevT = 0;
+function tick(){
+  requestAnimationFrame(tick);
+  const t = clock.getElapsedTime();
+  const dt = Math.min(t - prevT, 0.1); prevT = t;
+  phase += (phaseTarget - phase) * Math.min(1, dt * 2.6);
+  uniforms.uPhase.value = phase;
+  const idle = performance.now() - lastTouch > 2500;
+  const swayYaw = idle ? Math.sin(t * 0.35) * 0.016 : 0;
+  const swayPitch = idle ? Math.cos(t * 0.27) * 0.009 : 0;
+  cur.yaw   += (target.yaw   - cur.yaw)   * 0.06;
+  cur.pitch += (target.pitch - cur.pitch) * 0.06;
+  cur.z     += (target.z     - cur.z)     * 0.08;
+  camera.position.set(Math.sin(cur.yaw + swayYaw) * 1.35, Math.sin(cur.pitch + swayPitch) * 0.95, cur.z);
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
+tick();
+</script>
+</body>
+</html>
