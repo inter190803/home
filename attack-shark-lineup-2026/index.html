@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attack Shark ワイヤレスマウス ラインナップ比較 2026 | レベル感の地図とドック付きモデル</title>
+<meta name="description" content="Attack Shark のワイヤレスゲーミングマウス14機種をレベル別に整理。センサー、ポーリングレート、重さ、充電ドックの有無、Amazon.co.jp 価格まで一枚で比較。">
+<style>
+:root{
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --ink:#14181d;
+  --muted:#55606e;
+  --line:#dde2e8;
+  --accent:#cf1f14;
+  --hero-bg:#0d1319;
+  --hero-ink:#f2f5f8;
+  --hero-muted:#a7b3c0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:10;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav.main{display:flex;gap:22px;font-size:13px}
+nav.main a{color:var(--ink);font-weight:600;white-space:nowrap}
+nav.main a:hover{color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:64px 0 56px}
+.hero h1{
+  font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+  max-width:20em;
+}
+.hero .lead{color:var(--hero-muted);margin-top:16px;max-width:65ch}
+.map{margin-top:40px;border-top:1px solid #26313d}
+.map-row{
+  display:grid;grid-template-columns:170px 1fr auto;gap:8px 24px;
+  padding:16px 0;border-bottom:1px solid #26313d;align-items:baseline;
+}
+.map-row .tier{font-weight:800}
+.map-row .models{color:var(--hero-muted)}
+.map-row .models b{color:var(--hero-ink);font-weight:700}
+.map-row .price{font-weight:700;white-space:nowrap}
+.hero .note{margin-top:24px;font-size:13px;color:var(--hero-muted)}
+
+/* sections */
+section.level{padding:56px 0 8px}
+section.level h2{font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
+section.level .intro{color:var(--muted);max-width:65ch;margin-top:8px}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:20px;margin-top:28px;
+}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card figure{background:#eceff3;aspect-ratio:1/1;overflow:hidden}
+.card figure img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:16px;font-weight:800;letter-spacing:-0.01em}
+.card h3 .sub{color:var(--muted);font-weight:600}
+.card .pos{color:var(--muted)}
+.spec{list-style:none;font-size:13px;border-top:1px solid var(--line)}
+.spec li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.spec li .k{color:var(--muted);white-space:nowrap}
+.spec li .v{font-weight:600;text-align:right}
+.spec li .v.dock-yes{color:var(--accent);font-weight:800}
+.price-box{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.price-box .row{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.price-box .k{color:var(--muted)}
+.price-box .v{font-weight:800}
+.price-box .v.na{font-weight:600;color:var(--muted)}
+.price-box .src{color:var(--muted);font-size:13px}
+
+/* table */
+section.table-sec{padding:56px 0 8px}
+section.table-sec h2{font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
+section.table-sec .intro{color:var(--muted);max-width:65ch;margin-top:8px}
+.table-scroll{overflow-x:auto;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table.compare{border-collapse:collapse;width:100%;min-width:1180px;font-size:13px;line-height:1.55}
+table.compare th,table.compare td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+table.compare thead th{background:#eceff3;font-weight:700}
+table.compare tbody th{font-weight:800;background:var(--surface)}
+table.compare td.dock-yes{color:var(--accent);font-weight:800}
+table.compare tr:last-child th,table.compare tr:last-child td{border-bottom:none}
+
+/* dock section */
+section.dock-sec{padding:56px 0 8px}
+section.dock-sec h2{font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1.4}
+section.dock-sec .intro{color:var(--muted);max-width:65ch;margin-top:8px}
+.verdict{background:var(--hero-bg);color:var(--hero-ink);border-radius:12px;padding:28px;margin-top:28px}
+.verdict .big{font-size:16px;font-weight:800}
+.verdict p{color:var(--hero-muted);margin-top:8px;max-width:65ch}
+.verdict p b{color:var(--hero-ink)}
+.tradeoff{margin-top:24px;max-width:65ch}
+.tradeoff li{margin-left:1.2em;margin-bottom:8px}
+
+/* footer */
+footer.site{margin-top:64px;border-top:1px solid var(--line);background:var(--surface)}
+footer.site .wrap{padding:32px 20px 40px;font-size:13px;color:var(--muted)}
+footer.site h2{font-size:13px;color:var(--ink);font-weight:800;margin-bottom:8px}
+footer.site ul{margin:0 0 16px 1.2em}
+footer.site li{margin-bottom:4px}
+
+@media (max-width:640px){
+  .hero{padding:44px 0 40px}
+  .hero h1{font-size:31px}
+  .map-row{grid-template-columns:1fr;gap:2px}
+  .map-row .price{white-space:normal}
+  nav.main{gap:14px}
+  section.level,section.table-sec,section.dock-sec{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">ATTACK SHARK <span>ラインナップ 2026</span></div>
+    <nav class="main">
+      <a href="#levels">レベル別</a>
+      <a href="#compare">全機種比較表</a>
+      <a href="#dock">ドック付きで選ぶ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Attack Shark のワイヤレスマウスは、センサーと「ドック付きかどうか」で選ぶと迷わない</h1>
+    <p class="lead">現行14機種を4つのレベルに分けた。性能の階段は PAW3311 → PAW3395 → PAW3395PRO → PAW3950MAX → PAW3955MAX の5段。充電ドック付きは4機種だけで、最上位センサーとは両立しない。その地図を先に置く。</p>
+    <div class="map">
+      <div class="map-row">
+        <div class="tier">フラッグシップ</div>
+        <div class="models"><b>RS3 Ultra</b> / <b>X11 Ultra</b> / <b>R11 Ultra</b>。PAW3950MAX 級、デュアル8K かカーボンボディが条件</div>
+        <div class="price">公式 ¥13,079〜</div>
+      </div>
+      <div class="map-row">
+        <div class="tier">ハイ</div>
+        <div class="models"><b>R5 Ultra</b> / <b>R6</b> / <b>X8 Ultra</b> / <b>X8 Pro</b>。無線8K の実戦クラス。39g の R 系が軽さで抜ける</div>
+        <div class="price">公式 ¥7,847〜</div>
+      </div>
+      <div class="map-row">
+        <div class="tier">ミドル</div>
+        <div class="models"><b>X1</b> / <b>X6</b> / <b>X3 Max</b> / <b>X3 Pro</b>。ドック付き最上位の X1 と、X3 シェルの強化版が並ぶ帯</div>
+        <div class="price">公式 ¥5,482〜</div>
+      </div>
+      <div class="map-row">
+        <div class="tier">エントリー</div>
+        <div class="models"><b>X3</b> / <b>X11</b> / <b>V3 Pro</b>。5,000円前後で PAW3395 かドック付きが手に入る帯</div>
+        <div class="price">公式 ¥4,161〜</div>
+      </div>
+    </div>
+    <p class="note">価格は 2026年12月13日時点の確認値。Amazon 価格は変動が大きいため、各機種カードに出典と確認日を付けた。</p>
+  </div>
+</div>
+
+<main class="wrap" id="levels">
+
+  <!-- エントリー -->
+  <section class="level">
+    <h2>エントリー: まず1台、失敗しない帯</h2>
+    <p class="intro">PAW3311 でも実用性能は十分にある。ここでの分かれ目は「ドック付きで置くだけ充電にするか」「49g の PAW3395 を取るか」。</p>
+    <div class="cards">
+
+      <article class="card">
+        <figure><img src="images/x11.jpg" alt="ATTACK SHARK X11（充電ドック付き）" loading="lazy"></figure>
+        <div class="body">
+          <h3>X11 <span class="sub">ドック付き最安クラス</span></h3>
+          <p class="pos">置くだけ充電の入門機。センサーは控えめだが、RGB マグネットドックが標準で付く唯一の4,000円台。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3311 / 22,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">63g / 128×64×40mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">300mAh / 約65時間</span></li>
+            <li><span class="k">充電</span><span class="v dock-yes">ドック付き（RGBマグネット）</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v">¥4,599</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥4,161</span></div>
+            <p class="src">Amazon は web-price.info の最終確認 2026-12-10 時点。ブラックフライデー時は ¥3,096 まで下落。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/v3pro.jpg" alt="ATTACK SHARK V3 Pro（充電ドック付き）" loading="lazy"></figure>
+        <div class="body">
+          <h3>V3 Pro <span class="sub">大きめシェル＋ドック</span></h3>
+          <p class="pos">幅 70.2mm のゆったりしたシェルに RGB ドックと 500mAh を積んだ、かぶせ持ち寄りのドック付き。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3311 / 25,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">62g / 127.4×70.2×42.5mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">500mAh</span></li>
+            <li><span class="k">充電</span><span class="v dock-yes">ドック付き（RGBマグネット）</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">国内価格の目安</span><span class="v">¥5,588</span></div>
+            <p class="src">目安は mouselog.jp の国内価格。海外公式（カナダ）は CAD $45.16〜。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x3.jpg" alt="ATTACK SHARK X3" loading="lazy"></figure>
+        <div class="body">
+          <h3>X3 <span class="sub">49g の基準機</span></h3>
+          <p class="pos">PAW3395 を 49g に詰めた同社の顔。ドックはないが、センサー性能では上の帯と互角の場面が多い。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3395 / 26,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">49g / 118.5×61×39.7mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">300mAh / 200時間</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v">¥5,299</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥4,978〜</span></div>
+            <p class="src">Amazon は 2026-12-11〜12 の価格確認サイト経由で確認。販売元 ATTACK SHARK US。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ミドル -->
+  <section class="level">
+    <h2>ミドル: ドック付き最上位と、X3 強化版の帯</h2>
+    <p class="intro">ドック派はこの帯が天井になる。X1 がドック付きの頂点で、X3 Pro と X3 Max は同じシェルのまま「8K 化」か「センサー強化」かを選ぶ形。</p>
+    <div class="cards">
+
+      <article class="card">
+        <figure><img src="images/x1.jpg" alt="ATTACK SHARK X1（タッチパッド付き充電ドック）" loading="lazy"></figure>
+        <div class="body">
+          <h3>X1 <span class="sub">ドック付き最上位</span></h3>
+          <p class="pos">PAW3395PRO、700 IPS、Omron 1億回。ドックには RGB 切替タッチパッドまで付く、ドック付きの全部入り。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3395PRO / 40,000 DPI*</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">53g / 121.8×61.2×38mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">容量は公式未確認</span></li>
+            <li><span class="k">充電</span><span class="v dock-yes">ドック付き（タッチパッド付きRGB）</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥5,538</span></div>
+            <p class="src">*40,000 DPI はオーバークロック時で、素の上限は 26,000 DPI。国内価格の目安 ¥7,181（mouselog.jp）。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x6.jpg" alt="ATTACK SHARK X6（充電ドック付き）" loading="lazy"></figure>
+        <div class="body">
+          <h3>X6 <span class="sub">X3＋ドック</span></h3>
+          <p class="pos">X3 と同じ PAW3395・49g のまま、マグネット充電ドックが付いた一台。ドック派の本命はここか X1。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3395 / 26,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">49g / 118.3×62×37.3mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">200時間（容量は未確認）</span></li>
+            <li><span class="k">充電</span><span class="v dock-yes">ドック付き（マグネット・RGB）</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥5,482</span></div>
+            <p class="src">Amazon では MAMBASNAKE 名義の出品があるが、価格を確定できなかった。国内価格の目安 ¥7,137（mouselog.jp）。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x3pro.jpg" alt="ATTACK SHARK X3 Pro" loading="lazy"></figure>
+        <div class="body">
+          <h3>X3 Pro <span class="sub">X3 の 8K 版</span></h3>
+          <p class="pos">X3 と同じシェル・同じセンサーで、ポーリングを最大 8K に引き上げた版。代わりに重さは 59g に増える。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3395 / 26,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">最大 8K*</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">59g / 118.5×61×39.7mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">300mAh / 200時間</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥9,274〜</span></div>
+            <p class="src">*ポーリングは公式内でも表記が揺れる（有線4K/無線8K とする資料と、両方8K とする資料がある）。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x3max.jpg" alt="ATTACK SHARK X3 Max" loading="lazy"></figure>
+        <div class="body">
+          <h3>X3 Max <span class="sub">X3 のセンサー強化版</span></h3>
+          <p class="pos">49g の X3 シェルに PAW3950MAX を載せた異色の一台。センサーは最上位級だが、ポーリングは 1,000Hz 止まり。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">1,000 Hz</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">49g / 118.5×61×39.7mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">300mAh / 200時間</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥5,706〜</span></div>
+            <p class="src">C06 コイルケーブル同梱版は ¥6,300。国内価格の目安 ¥7,720（mouselog.jp）。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ハイ -->
+  <section class="level">
+    <h2>ハイ: 無線8K が標準になる帯</h2>
+    <p class="intro">PAW3950MAX と無線 8K が揃い始める。分かれ目は軽さ（39g の R 系）か、シェルの大きさ（125mm 級の X8 系）か。</p>
+    <div class="cards">
+
+      <article class="card">
+        <figure><img src="images/r6.jpg" alt="ATTACK SHARK R6" loading="lazy"></figure>
+        <div class="body">
+          <h3>R6 <span class="sub">39g・8K のコスパ核</span></h3>
+          <p class="pos">PAW3950MAX、無線 8K、39g を公式 7,000円台で出す、価格破壊の中心。迷ったらまずここから。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">無線 8K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">39g / 118×60×38mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">容量は公式未確認</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v">¥10,199</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥7,847</span></div>
+            <p class="src">Amazon は web-price.info の最終確認 2026-10-20 時点（販売 LexonTech）。公式ストアの方が明確に安い。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/r5ultra.jpg" alt="ATTACK SHARK R5 Ultra" loading="lazy"></figure>
+        <div class="body">
+          <h3>R5 Ultra <span class="sub">カーボン 39g</span></h3>
+          <p class="pos">カーボンファイバーシェルで 39g と無線 8K を両立。119.5mm 級と小さめで、手が小さくても届くフラッグシップ性能。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">無線 8K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">39g / 約119.5mm級</span></li>
+            <li><span class="k">バッテリー</span><span class="v">容量は公式未確認</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v">¥12,599</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥9,511</span></div>
+            <p class="src">Amazon は 2026-12-07 時点（EAA FPS News 調べ）。ブラックフライデー時は ¥7,559 まで下落した。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x8pro.jpg" alt="ATTACK SHARK X8 Pro" loading="lazy"></figure>
+        <div class="body">
+          <h3>X8 Pro <span class="sub">大型シェルの 8K 入門</span></h3>
+          <p class="pos">125.5mm の大型シェルに PAW3395PRO と無線 8K。大きな手で、まず 8K を試したい人向け。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3395PRO / 40,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">無線 8K / 有線 1K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">55g / 125.5×63×40mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">500mAh</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア（US）</span><span class="v">$53.54</span></div>
+            <p class="src">国内価格の目安 ¥9,101（mouselog.jp）。C06 ケーブル同梱版の価格。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x8ultra.jpg" alt="ATTACK SHARK X8 Ultra" loading="lazy"></figure>
+        <div class="body">
+          <h3>X8 Ultra <span class="sub">大型シェル＋3950MAX</span></h3>
+          <p class="pos">X8 Pro のシェルのままセンサーを PAW3950MAX に上げた版。Nordic 52840 搭載で無線の素性も良い。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">無線 8K / 有線 1K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">55g / 125×63×39.7mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">500mAh</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア（US）</span><span class="v">$56.94</span></div>
+            <p class="src">楽天の公式ストアでは ¥9,999。国内価格の目安 ¥10,698（mouselog.jp）。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- フラッグシップ -->
+  <section class="level">
+    <h2>フラッグシップ: 数字の天井を取る帯</h2>
+    <p class="intro">カーボンボディ、デュアル 8K、最新 MCU の Nordic 54 系。価格は公式でも 13,000円台からで、R5 Ultra との体感差は小さい。素材と所有感に払う帯。</p>
+    <div class="cards">
+
+      <article class="card">
+        <figure><img src="images/r11ultra.jpg" alt="ATTACK SHARK R11 Ultra" loading="lazy"></figure>
+        <div class="body">
+          <h3>R11 Ultra <span class="sub">カーボン 49g・大型</span></h3>
+          <p class="pos">124mm の大型カーボンシェルで 49g。大きな手で最軽量級を狙うならこれ。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">無線 8K / 有線 1K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">49g / 124×65.5×38mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">最大200時間（容量は未確認）</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥13,079</span></div>
+            <p class="src">C06 ケーブル付きは ¥13,556。楽天の公式ストアでは ¥13,999。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/x11ultra.jpg" alt="ATTACK SHARK X11 Ultra" loading="lazy"></figure>
+        <div class="body">
+          <h3>X11 Ultra <span class="sub">デュアル8K＋表示付きレシーバー</span></h3>
+          <p class="pos">有線・無線とも 8K のデュアル 8K。シャークフィン型レシーバーは残量や DPI を表示するが、充電ドックではない点に注意。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3950MAX / 42,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">デュアル 8K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">63g / 約124mm級</span></li>
+            <li><span class="k">バッテリー</span><span class="v">500mAh</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ*</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア</span><span class="v">¥13,079</span></div>
+            <p class="src">*表示付きレシーバースタンド同梱。充電はケーブル接続のみ。楽天の公式ストアでは ¥13,899。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="images/rs3ultra.jpg" alt="ATTACK SHARK RS3 Ultra" loading="lazy"></figure>
+        <div class="body">
+          <h3>RS3 Ultra <span class="sub">絶対最上位</span></h3>
+          <p class="pos">PAW3955MAX は同社で唯一この機種だけ。52,000 DPI、850 IPS、75G、デュアル 8K と全数字が天井。</p>
+          <ul class="spec">
+            <li><span class="k">センサー</span><span class="v">PAW3955MAX / 52,000 DPI</span></li>
+            <li><span class="k">ポーリング</span><span class="v">デュアル 8K</span></li>
+            <li><span class="k">重さ / サイズ</span><span class="v">63g / 125.6×62×40mm</span></li>
+            <li><span class="k">バッテリー</span><span class="v">500mAh</span></li>
+            <li><span class="k">充電</span><span class="v">USB-C のみ*</span></li>
+          </ul>
+          <div class="price-box">
+            <div class="row"><span class="k">Amazon.co.jp</span><span class="v na">確認できず</span></div>
+            <div class="row"><span class="k">公式ストア（US）</span><span class="v">$99.44</span></div>
+            <p class="src">*表示付きシャークフィン型レシーバー同梱。充電ドックではない。価格は C06 ケーブル同梱版（定価 $116.99）。</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 比較表 -->
+  <section class="table-sec" id="compare">
+    <h2>全機種比較表</h2>
+    <p class="intro">全機種トライモード（2.4GHz / Bluetooth / 有線）対応。充電方式の列が、このラインナップ最大の分かれ目になる。</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>機種</th><th>レベル</th><th>センサー</th><th>DPI / IPS / G</th><th>ポーリング</th>
+            <th>スイッチ</th><th>重さ</th><th>サイズ（mm）</th><th>バッテリー</th><th>充電ドック</th>
+            <th>Amazon 価格</th><th>公式価格</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>X11</th><td>エントリー</td><td>PAW3311</td><td>22,000 / 400 / 40G</td><td>1,000 Hz</td>
+            <td>Huano White Spot 2,000万回</td><td>63g</td><td>128×64×40</td><td>300mAh</td>
+            <td class="dock-yes">付き（RGB）</td><td>¥4,599</td><td>¥4,161</td>
+          </tr>
+          <tr>
+            <th>V3 Pro</th><td>エントリー</td><td>PAW3311</td><td>25,000 / 400 / 40G</td><td>1,000 Hz</td>
+            <td>Omron 1億回</td><td>62g</td><td>127.4×70.2×42.5</td><td>500mAh</td>
+            <td class="dock-yes">付き（RGB）</td><td>確認できず</td><td>CAD $45.16〜</td>
+          </tr>
+          <tr>
+            <th>X3</th><td>エントリー</td><td>PAW3395</td><td>26,000 / 650 / 50G</td><td>1,000 Hz</td>
+            <td>Kailh Black Mamba 8,000万回</td><td>49g</td><td>118.5×61×39.7</td><td>300mAh</td>
+            <td>なし</td><td>¥5,299</td><td>¥4,978〜</td>
+          </tr>
+          <tr>
+            <th>X6</th><td>ミドル</td><td>PAW3395</td><td>26,000 / 650 / 50G</td><td>1,000 Hz</td>
+            <td>Kailh Black Mamba 8,000万回</td><td>49g</td><td>118.3×62×37.3</td><td>未確認（200時間）</td>
+            <td class="dock-yes">付き（マグネット）</td><td>確認できず</td><td>¥5,482</td>
+          </tr>
+          <tr>
+            <th>X1</th><td>ミドル</td><td>PAW3395PRO</td><td>40,000* / 700 / 60G</td><td>1,000 Hz</td>
+            <td>Omron 1億回</td><td>53g</td><td>121.8×61.2×38</td><td>未確認</td>
+            <td class="dock-yes">付き（タッチパッド）</td><td>確認できず</td><td>¥5,538</td>
+          </tr>
+          <tr>
+            <th>X3 Pro</th><td>ミドル</td><td>PAW3395</td><td>26,000 / 650 / 50G</td><td>最大 8K</td>
+            <td>Kailh GM8.0 8,000万回</td><td>59g</td><td>118.5×61×39.7</td><td>300mAh</td>
+            <td>なし</td><td>確認できず</td><td>¥9,274〜</td>
+          </tr>
+          <tr>
+            <th>X3 Max</th><td>ミドル</td><td>PAW3950MAX</td><td>42,000 / 750 / 50G</td><td>1,000 Hz</td>
+            <td>Omron 光学 1億回</td><td>49g</td><td>118.5×61×39.7</td><td>300mAh</td>
+            <td>なし</td><td>確認できず</td><td>¥5,706〜</td>
+          </tr>
+          <tr>
+            <th>R6</th><td>ハイ</td><td>PAW3950MAX</td><td>42,000 / 750 / 50G</td><td>無線 8K</td>
+            <td>Omron 光学 1億回</td><td>39g</td><td>118×60×38</td><td>未確認</td>
+            <td>なし</td><td>¥10,199</td><td>¥7,847</td>
+          </tr>
+          <tr>
+            <th>X8 Pro</th><td>ハイ</td><td>PAW3395PRO</td><td>40,000 / 700 / 60G</td><td>無線 8K</td>
+            <td>Omron 1億回</td><td>55g</td><td>125.5×63×40</td><td>500mAh</td>
+            <td>なし</td><td>確認できず</td><td>$53.54</td>
+          </tr>
+          <tr>
+            <th>R5 Ultra</th><td>ハイ</td><td>PAW3950MAX</td><td>42,000 / 650** / 50G</td><td>無線 8K</td>
+            <td>Omron 1億回</td><td>39g</td><td>約119.5級</td><td>未確認</td>
+            <td>なし</td><td>¥12,599</td><td>¥9,511</td>
+          </tr>
+          <tr>
+            <th>X8 Ultra</th><td>ハイ</td><td>PAW3950MAX</td><td>42,000 / 750 / 60G</td><td>無線 8K</td>
+            <td>Omron 光学 7,000万回</td><td>55g</td><td>125×63×39.7</td><td>500mAh</td>
+            <td>なし</td><td>確認できず</td><td>$56.94</td>
+          </tr>
+          <tr>
+            <th>R11 Ultra</th><td>フラッグシップ</td><td>PAW3950MAX</td><td>42,000 / 750 / 50G</td><td>無線 8K</td>
+            <td>Omron 光学***</td><td>49g</td><td>124×65.5×38</td><td>未確認（200時間）</td>
+            <td>なし</td><td>確認できず</td><td>¥13,079</td>
+          </tr>
+          <tr>
+            <th>X11 Ultra</th><td>フラッグシップ</td><td>PAW3950MAX</td><td>42,000 / 750 / 50G</td><td>デュアル 8K</td>
+            <td>Omron 光学 1億回</td><td>63g</td><td>約124級</td><td>500mAh</td>
+            <td>なし（表示付きスタンド）</td><td>確認できず</td><td>¥13,079</td>
+          </tr>
+          <tr>
+            <th>RS3 Ultra</th><td>フラッグシップ</td><td>PAW3955MAX</td><td>52,000 / 850 / 75G</td><td>デュアル 8K</td>
+            <td>Omron 光学 1億回</td><td>63g</td><td>125.6×62×40</td><td>500mAh</td>
+            <td>なし（表示付きレシーバー）</td><td>確認できず</td><td>$99.44</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="intro" style="margin-top:16px">*X1 の 40,000 DPI はオーバークロック時の値（素は 26,000 DPI）。**R5 Ultra の IPS は公式 JP ページの表記で、他の公式資料では 750 IPS の表記もある。***R11 Ultra のスイッチ耐久は公式内で 7,000万回と 1億回 の表記が併存する。</p>
+  </section>
+
+  <!-- ドック -->
+  <section class="dock-sec" id="dock">
+    <h2>ドック付きで選ぶなら</h2>
+    <p class="intro">「置くだけ充電」を絶対条件にすると、候補は X11、V3 Pro、X6、X1 の4機種に絞られる（ほかに PAW3311 の G3 Pro もドック付きだが、今回は詳細未収集のため対象外とした）。</p>
+
+    <div class="verdict">
+      <p class="big">結論: ドック付き最上位は X1。性能で妥協しないドック派は X1、軽さ優先なら X6。</p>
+      <p>X1 はドック付きで唯一 <b>PAW3395PRO（700 IPS / 60G）</b> を積み、スイッチも Omron 1億回と上位仕様。ドック自体もタッチパッド付き RGB で4機種中最も高機能だ。X6 は PAW3395 止まりだが <b>49g と最軽量</b>で、価格も公式 ¥5,482 と X1 とほぼ並ぶ。手が小さめなら X6、性能の天井を取りたいなら X1 という分け方になる。</p>
+    </div>
+
+    <div class="tradeoff">
+      <p style="font-weight:800;margin-bottom:8px">ドック付きを選ぶ代わりに諦めるもの（正直なトレードオフ）</p>
+      <ul>
+        <li><b>PAW3950MAX は選べない。</b>ドック付き4機種の最上位センサーは PAW3395PRO（X1）で、3950MAX 搭載機は全てドックなし。</li>
+        <li><b>8K ポーリングは選べない。</b>ドック付きは全機種 1,000Hz。8K の低遅延が欲しいなら R6 や R5 Ultra などドックなし側に行く必要がある。</li>
+        <li><b>39g 級の軽さは選べない。</b>ドック付き最軽量は X6 の 49g。R 系の 39g とは 10g 差がある。</li>
+        <li><b>X11 Ultra と RS3 Ultra の「ドック風」スタンドは充電できない。</b>あれは残量や DPI を表示するレシーバースタンドで、充電は USB-C ケーブルのみ。見た目で判断しないこと。</li>
+      </ul>
+      <p>逆に、ドック付きの利点は充電切れの心配がほぼ消えることと、置き場所が固定されて机が散らからないこと。毎日の運用の楽さでは、スペック表の数字以上の差がある。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <h2>出典と確認日（2026年12月13日）</h2>
+    <ul>
+      <li>仕様と公式価格: Attack Shark 公式ストア（attackshark.jp / attackshark.com / attackshark.ca）の各製品ページと公式スペック表で確認。公式内でも表記が揺れる項目は、その旨を本文に注記した。</li>
+      <li>Amazon.co.jp 価格: X3 ¥5,299（2026-12-11〜12、価格確認サイト経由）、X11 ¥4,599（web-price.info、最終確認 2026-12-10）、R6 ¥10,199（web-price.info、最終確認 2026-10-20）、R5 Ultra ¥12,599（EAA FPS News、2026-12-07 時点）。いずれも取得時点の価格で、変動する。</li>
+      <li>「確認できず」とした機種は、2026年12月13日時点で Amazon.co.jp の価格を確定できなかったもの。代わりに公式ストア価格と、mouselog.jp の国内価格（目安）を併記した。</li>
+      <li>公式で確認できなかった仕様は「未確認」と明記した。製品画像は公式ストアの製品画像を使用。</li>
+    </ul>
+    <p>このページは個人の比較メモであり、Attack Shark 公式のページではない。購入前には各ストアで最新の価格と仕様を確認してほしい。</p>
+  </div>
+</footer>
+
+</body>
+</html>
