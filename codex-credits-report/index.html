@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Enterprise × Codex クレジット調査レポート ― 1,000クレジットで何ができるか</title>
+<style>
+  :root{
+    --ink:#1a1d21; --sub:#5a6472; --line:#d9dee6; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#0f6fde; --accent-bg:#eaf3fe; --warn-bg:#fff7e6; --warn-line:#e8c96a;
+    --ok-bg:#edf7ee; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    line-height:1.75;font-size:15.5px}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  header{margin-bottom:28px}
+  h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+  .meta{color:var(--sub);font-size:13.5px}
+  h2{font-size:20px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 1.2em;padding:0}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{background:var(--accent-bg);border:1px solid #bcd8fa;border-radius:10px;padding:16px 20px;margin:14px 0}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:14px 20px;margin:14px 0}
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;width:100%;background:var(--card);font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#eef1f5;font-weight:600;white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .formula{font-family:var(--mono);background:#f0f2f5;border:1px solid var(--line);border-radius:8px;
+    padding:12px 16px;font-size:14px;overflow-x:auto;white-space:nowrap}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+  .tag-official{background:#0f6fde;color:#fff}
+  .tag-est{background:#e8eef5;color:#33506e;border:1px solid #b9c9dd}
+  .tag-second{background:#f3e8fd;color:#5b3a8c;border:1px solid #d3bdf2}
+  .tag-tbc{background:#fdecea;color:#8c2f26;border:1px solid #f0b8b0}
+  .small{font-size:13px;color:var(--sub)}
+  .src{font-size:13.5px}
+  .src li{margin:6px 0;word-break:break-all}
+  a{color:var(--accent)}
+  .hl{font-weight:700}
+  footer{margin-top:40px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>ChatGPT Enterprise × Codex クレジット調査レポート<br>― 1,000クレジットで何ができるか／消費の仕組み</h1>
+  <p class="meta">確認日: 2026-12-15 ／ 出典は OpenAI 公式（Help Center・Codex 料金ページ）を正とし、不足分は二次情報に出典を明示して補った。</p>
+</header>
+
+<h2>1. 概要（結論）</h2>
+<div class="key">
+  <ul>
+    <li>Codex の課金は現在、<span class="hl">「トークン従量のクレジット制」</span>が標準。消費はモデル別の「100万トークンあたりクレジット」（入力／キャッシュ入力／出力）で計算され、<span class="hl">ローカルタスク・クラウドタスク・自動化・コードレビュー・委任ワーカーのすべてに同じ計算式</span>が適用される（公式レートカード明記）。</li>
+    <li>ChatGPT Enterprise のクレジット制（flexible pricing）では、クレジットは<span class="hl">契約レベルの共有プール</span>で、全ユーザーがそこから引き、シート単位の上限は既定ではない。<span class="hl">固定のレート制限はなく、使用量はクレジットに比例</span>する。</li>
+    <li>公式の目安: <span class="hl">GPT-6.2 Sol の典型的な Codex タスクは 1 回あたり 2〜15 クレジット</span>。</li>
+    <li>したがって <span class="hl">1,000 クレジット ≒ 典型タスク 約 67〜500 回分</span>（公式目安ベース）。モデルを Astra に上げると回数は約 1/4〜1/5 に減り、Luna では桁違いに増える。実務の配分感覚は「1 人で使うと約 2〜3 週間分、チーム共有なら試行・検証向けの量」が目安（推定）。</li>
+    <li>重要な前提確認: Enterprise には<span class="hl">クレジット制ではなく USD トークン課金制の契約</span>も存在する。自社契約がどちらかで前提が変わる（§5 の要確認事項）。</li>
+  </ul>
+</div>
+
+<h2>2. クレジット消費の仕組み</h2>
+
+<h3>2.1 対象プランと Enterprise での扱い</h3>
+<p>Codex は ChatGPT の各プランに含まれ、クレジットは「プランに含まれる利用量」を超えた分（または flexible pricing 下の利用）をまかなう単位である。プランごとの枠組みは次のとおり。</p>
+<div class="tblwrap"><table>
+  <tr><th>プラン</th><th>Codex 利用の枠組み</th><th>クレジットの位置づけ</th></tr>
+  <tr><td>Plus / Pro</td><td>5 時間ウィンドウ（＋週間制限の場合あり）の「含まれる利用量」が先に消費される。ローカルメッセージとクラウドチャットで枠を共有</td><td>上限到達後、購入済みクレジットから自動的に消費。追加購入も可能</td></tr>
+  <tr><td>Business</td><td>シートごとに含まれる利用量（5 時間ウィンドウの目安は Plus と同水準）</td><td>ワークスペースの共有プール。購入はオーナーが Settings &gt; Billing から</td></tr>
+  <tr><td><span class="hl">Enterprise / Edu（クレジット制 = flexible pricing）</span></td><td><span class="hl">固定レート制限なし。使用量はクレジットに比例</span></td><td><span class="hl">契約レベルで購入する共有プール</span>。全ユーザー・全シートタイプが引く。シート単位上限は既定なし（RBAC でグループ別に支出制御可）</td></tr>
+  <tr><td>Enterprise / Edu（flexible pricing なし）</td><td>多くの機能で Plus と同じシート単位の利用制限</td><td>―</td></tr>
+  <tr><td>Enterprise（USD トークン課金制の契約）</td><td>利用はトークン量に応じて USD で契約レート課金（クレジットは使わない）</td><td>対象外（§5 参照）</td></tr>
+  <tr><td>API キー利用</td><td>ChatGPT の枠・クレジットとは無関係に、API の標準レートで従量課金。クラウド機能（GitHub コードレビュー、Slack 等）は使えない</td><td>対象外</td></tr>
+</table></div>
+<p class="small">出典: OpenAI 公式 Codex 料金ページ、公式 Help Center「Flexible pricing for the Enterprise, Edu, and Business plans」（確認日 2026-12-15）。なお Codex の料金は 2026 年 4 月にメッセージ単価制から API トークン従量制へ移行したとされ（2026-04-02 に Plus/Pro/Business・新規 Enterprise、2026-04-23 に既存 Enterprise 全体へ拡大）、現在の公式レートカードでも「ほとんどの顧客はトークン従量のクレジット制へ移行済み」とされている（移行日付は二次情報）。</p>
+
+<h3>2.2 消費の計算方法</h3>
+<p>Codex と ChatGPT Work の利用は、実際に消費したトークン量から次の式でクレジットに換算される（Standard 速度の場合）。</p>
+<p class="formula">クレジット ＝（非キャッシュ入力トークン ÷ 1M × 入力レート）＋（キャッシュ入力トークン ÷ 1M × キャッシュレート）＋（出力トークン ÷ 1M × 出力レート）　× 速度倍率</p>
+<ul>
+  <li><span class="hl">対象は機能で区別されない</span>: ローカルタスク、クラウドタスク、自動化（automations）、コードレビュー、委任ワーカー（delegated workers）のすべてに同じレートが適用され、「使用したモデルと実際のトークン量」で決まる（公式レートカード）。クラウドタスクだから割増、という区分はない。ただしクラウドタスクは長時間・大規模になりやすく、結果として消費が大きくなりやすい（料金ページも「クラウドタスクはローカルメッセージより利用枠を多く使う場合がある」と注記）。</li>
+  <li><span class="hl">コードレビュー</span>: GitHub 上で Codex が実行するレビュー（PR への @Codex タグ付け、自動レビュー有効化）が「Code Review 利用」に該当する。ローカルや GitHub 外でのレビューは通常の利用に算入される。レビューも同じトークン従量で計算され、レート表にはレビュー系モデル GPT-5.3-Codex の行（43.75 / 4.375 / 350 クレジット）がある。GitHub レビューが現行 GPT-5.3-Codex で処理されている点は二次情報による。</li>
+  <li><span class="hl">長文コンテキストの割増なし</span>: ChatGPT サインインでの Enterprise Codex 利用には、API にあるような 272K トークン超の価格しきい値・追加料金はない（公式レートカード）。</li>
+  <li><span class="hl">キャッシュ書き込み料金なし</span>: Codex のクレジット課金には API のようなキャッシュ書き込み料金がない（公式料金ページ）。キャッシュ入力は入力の 1/20（GPT-6.2 Sol の場合）と安いため、同一リポジトリでの継続作業ほど消費が下がる構造。</li>
+  <li><span class="hl">速度モード</span>: Fast モードは対象モデルでクレジット消費が <span class="hl">2 倍</span>（公式料金ページの速度倍率表）。Ultrafast はさらに高倍率で、トークン従量の PAYG では 2027-02-28 まで 3 倍、その後 6 倍とされる（公式料金ページの転記である二次情報で確認）。</li>
+  <li>推論の強さ（Ultra 等）を上げてもモデル行は変わらないが、生成トークン量が増えるため消費は増える。</li>
+</ul>
+
+<h3>2.3 クレジットの付与・追加購入・枯渇時の挙動（Enterprise）</h3>
+<ul>
+  <li><span class="hl">付与単位</span>: シート単位ではなく<span class="hl">契約レベルの共有プール</span>。ユーザーを追加してもプールは即時には増えず、シートバンドル型契約では四半期ごとの true-up（サービス開始日起点）で調整され、対応するクレジットが後から追加されるのが通例とされる。</li>
+  <li><span class="hl">リセット周期</span>: Enterprise のクレジットに月次リセットのような公開ルールはなく、<span class="hl">配分と有効期限は Order Form（注文書）の定めによる</span>（公式）。参考までに Business の購入クレジットは購入後 12 か月有効（日本での購入は 2026-11-13 以降、180 日に短縮）。</li>
+  <li><span class="hl">追加購入</span>: Enterprise / Edu はセルフサービスではなく、<span class="hl">OpenAI のアカウントチーム経由</span>でプールを増やす。利用制限の設定は既存プールの使い方を制御するもので、クレジット自体は増えない。</li>
+  <li><span class="hl">枯渇時の挙動</span>: クレジット制 Enterprise の「ワークスペース超過制限（overage limit）」は<span class="hl">既定で「上限なし（No limit）」</span>。プールが空になっても対象利用は継続でき、契約に基づいて課金されうる。オーナーは上限を設定でき、正の値で超過利用に上限が付き、<span class="hl">0 に設定するとプール枯渇後の新規リクエストをブロック</span>する（実行中リクエストは完了し、後から精算されて残高が小幅のマイナスになる場合がある）。しきい値到達時はオーナーへメールと製品内アラートが届く。</li>
+  <li><span class="hl">管理者側の管理</span>: 残高と利用レポートは Workspace settings &gt; <span class="hl">Billing</span> で確認・ダウンロード可能。利用アラートと超過制限も同画面で設定。RBAC でグループ単位の支出制御ができる。個人の利用状況は利用ダッシュボード（chatgpt.com/codex/settings/usage）、CLI では <span class="hl">/status</span> で確認できる。</li>
+  <li><span class="hl">クレジットの単価</span>: OpenAI はクレジットの販売単価を公表しておらず、「購入価格と割引はプランまたは契約による」とのみ記載している。二次情報の分析では、レート表のクレジット数が API 定価の 25 倍に一致することから「1 クレジット ≒ API 定価 $0.04 相当」と換算でき、Plus/Pro 向け追加購入は 1,000 クレジット = $40 と報じられている。<span class="hl">ただしこれは個人向けの換算であり、Enterprise の単価は契約依存で未確認</span>。</li>
+</ul>
+
+<h2>3. モデル別レート（公式）</h2>
+<p>Standard 速度、クレジット／100 万トークン。出典: OpenAI 公式 Help Center「ChatGPT Rate Card (Business, Enterprise/Edu credit-based pricing)」および公式 Codex 料金ページ（確認日 2026-12-15）。Business・Enterprise/Edu のクレジット制では同一レート。</p>
+<div class="tblwrap"><table>
+  <tr><th>モデル</th><th class="num">入力</th><th class="num">キャッシュ入力</th><th class="num">出力</th><th>位置づけ</th></tr>
+  <tr><td>GPT-6.3 Astra</td><td class="num">200</td><td class="num">10</td><td class="num">1,000</td><td>最上位（Work / Codex のみ）</td></tr>
+  <tr><td>GPT-6.2 Astra</td><td class="num">200</td><td class="num">10</td><td class="num">1,000</td><td>最上位</td></tr>
+  <tr><td>GPT-6 Astra</td><td class="num">250</td><td class="num">25</td><td class="num">1,250</td><td>前世代の最上位</td></tr>
+  <tr><td><span class="hl">GPT-6.2 Sol</span></td><td class="num"><span class="hl">50</span></td><td class="num"><span class="hl">2.5</span></td><td class="num"><span class="hl">250</span></td><td><span class="hl">現行の主力</span>（公式の「典型タスク 2〜15 クレジット」はこのモデル）</td></tr>
+  <tr><td>GPT-6.1 Sol</td><td class="num">50</td><td class="num">2.5</td><td class="num">250</td><td>主力（前マイナー）</td></tr>
+  <tr><td>GPT-6.1 Terra</td><td class="num">25</td><td class="num">1.25</td><td class="num">125</td><td>中位（Sol の半額）</td></tr>
+  <tr><td>GPT-6 Sol</td><td class="num">50</td><td class="num">5</td><td class="num">250</td><td>前世代の主力</td></tr>
+  <tr><td>GPT-6 Luna</td><td class="num">2.5</td><td class="num">0.25</td><td class="num">12.5</td><td>軽量（Sol の 1/20）</td></tr>
+  <tr><td>GPT-5.6 Sol</td><td class="num">125</td><td class="num">12.5</td><td class="num">750</td><td>前世代の主力（プロモーション終了済み）</td></tr>
+  <tr><td>GPT-5.6 Terra</td><td class="num">50</td><td class="num">5</td><td class="num">300</td><td>前世代の中位</td></tr>
+  <tr><td>GPT-5.6 Luna</td><td class="num">5</td><td class="num">0.5</td><td class="num">30</td><td>前世代の軽量</td></tr>
+  <tr><td>GPT-5.3-Codex</td><td class="num">43.75</td><td class="num">4.375</td><td class="num">350</td><td>コードレビュー系（二次情報では GitHub レビューの現行モデル）</td></tr>
+  <tr><td>GPT-5.2</td><td class="num">43.75</td><td class="num">4.375</td><td class="num">350</td><td>旧世代</td></tr>
+</table></div>
+<p class="small">参考: USD 課金の目安として、GPT-6.2 Sol の API 定価は入力 $2／キャッシュ入力 $0.10／出力 $10（100 万トークンあたり、公式料金ページ）。クレジットレートはこの定価 ×25 に一致するモデルが大半で、「25 クレジット ≒ API 定価 $1 分」という換算が成り立つ（換算自体は二次情報の分析による）。</p>
+
+<h2>4. 1,000 クレジットで何ができるか</h2>
+
+<h3>4.1 公式目安ベースの換算 <span class="tag tag-official">公式</span></h3>
+<div class="tblwrap"><table>
+  <tr><th>基準</th><th>1 回あたり</th><th class="num">1,000 クレジットで</th><th>根拠</th></tr>
+  <tr><td>典型的な Codex タスク（GPT-6.2 Sol）</td><td>2〜15 クレジット</td><td class="num"><span class="hl">約 67〜500 回</span></td><td>公式料金ページの明記値</td></tr>
+  <tr><td>ローカルタスク 1 メッセージ（GPT-6.2 Sol、平均）</td><td>約 4 クレジット</td><td class="num">約 250 回</td><td>公式レートカードのレガシー平均値（参考値）</td></tr>
+  <tr><td>ローカルタスク 1 メッセージ（GPT-6.2 Astra、平均）</td><td>約 9 クレジット</td><td class="num">約 111 回</td><td>同上</td></tr>
+  <tr><td>ローカルタスク 1 メッセージ（GPT-5.6 Sol、平均）</td><td>約 14 クレジット</td><td class="num">約 71 回</td><td>同上</td></tr>
+  <tr><td>ローカルタスク 1 メッセージ（GPT-6 Luna、平均）</td><td>約 1 クレジット</td><td class="num">約 1,000 回</td><td>同上</td></tr>
+  <tr><td>トークン量換算（GPT-6.2 Sol）</td><td>―</td><td class="num">入力のみ 20M トークン／出力のみ 4M トークン／キャッシュ入力のみ 400M トークン</td><td>公式レートからの単純換算</td></tr>
+</table></div>
+<p class="small">レガシー平均値は、旧・メッセージ単価制の料金表に残る「平均クレジット／メッセージ」で、現行のトークン従量制でも規模感の参考として公式レートカードに掲載されているもの。実際の消費はタスクごとに変動する。</p>
+
+<h3>4.2 タスク種別ごとの試算 <span class="tag tag-est">推定（前提明示）</span></h3>
+<p>トークン従量制のため、タスク種別ごとに「想定トークン量」を置いて公式レートで試算した。前提のトークン量は本レポートの仮定であり、実測値ではない。モデルは特記なき限り GPT-6.2 Sol（50 / 2.5 / 250）、Standard 速度。</p>
+<div class="tblwrap"><table>
+  <tr><th>タスク種別</th><th>想定トークン量（非キャッシュ入力／キャッシュ入力／出力）</th><th class="num">1 回あたり</th><th class="num">1,000 クレジットで</th></tr>
+  <tr><td>小規模な修正（1 ファイル程度の修正・質問）</td><td>30K / 20K / 3K</td><td class="num">約 2.3 クレジット</td><td class="num"><span class="hl">約 430 回</span></td></tr>
+  <tr><td>通常の実装タスク（複数ファイル＋テスト実行）</td><td>150K / 250K / 15K</td><td class="num">約 11.9 クレジット</td><td class="num"><span class="hl">約 84 回</span></td></tr>
+  <tr><td>大きめの機能実装・リファクタリング（長時間セッション）</td><td>400K / 800K / 40K</td><td class="num">約 32 クレジット</td><td class="num"><span class="hl">約 31 回</span></td></tr>
+  <tr><td>コードレビュー（1 PR、GPT-5.3-Codex のレートで試算）</td><td>60K / 40K / 4K</td><td class="num">約 4.2 クレジット</td><td class="num"><span class="hl">約 238 回</span></td></tr>
+  <tr><td>大規模なクラウドタスク（長時間の自律実行）</td><td>800K / 2,000K / 80K</td><td class="num">約 65 クレジット</td><td class="num"><span class="hl">約 15 回</span></td></tr>
+</table></div>
+<p>同じ「通常の実装タスク」の前提でモデルを変えた場合の比較（試算）:</p>
+<div class="tblwrap"><table>
+  <tr><th>モデル</th><th class="num">1 回あたり</th><th class="num">1,000 クレジットで</th></tr>
+  <tr><td>GPT-6.2 Astra（最上位）</td><td class="num">約 47.5 クレジット</td><td class="num">約 21 回</td></tr>
+  <tr><td>GPT-6.2 Sol（主力）</td><td class="num">約 11.9 クレジット</td><td class="num">約 84 回</td></tr>
+  <tr><td>GPT-5.6 Sol（前世代主力）</td><td class="num">約 33.1 クレジット</td><td class="num">約 30 回</td></tr>
+  <tr><td>GPT-6.1 Terra（中位）</td><td class="num">約 5.9 クレジット</td><td class="num">約 168 回</td></tr>
+  <tr><td>GPT-6 Luna（軽量）</td><td class="num">約 0.6 クレジット</td><td class="num">約 1,600 回</td></tr>
+</table></div>
+<p class="small">Fast モードを使うと消費は 2 倍（回数は半分）になる。逆に、同一セッションで作業を続けるとキャッシュ入力の比率が上がり、1 回あたりは下がりやすい。</p>
+
+<h3>4.3 使い方の目安（ChatGPT Enterprise で 1,000 クレジットを使う前提）</h3>
+<ul>
+  <li><span class="tag tag-est">推定</span><span class="hl">1 人で集中して使う場合</span>: 典型タスク中心で 1 日 10 タスク × 平均 8 クレジット ≒ 80 クレジット／日とすると、<span class="hl">約 12 日分（≒ 2〜3 週間）</span>。軽めの修正中心なら約 1 か月、大きめのタスクや Astra 中心なら約 1 週間が目安。</li>
+  <li><span class="tag tag-second">二次情報</span>OpenAI の料金ページに基づくとされる「開発者 1 人あたり月平均 $100〜200」という目安を、1 クレジット ≒ $0.04 で換算すると月 2,500〜5,000 クレジット／人となり、<span class="hl">1,000 クレジットは「1 人・1 か月分の約 2〜4 割」</span>に相当する計算になる。</li>
+  <li><span class="hl">チームの共有プールから 1,000 クレジットを使う場合</span>: プール全体の消費ペース次第だが、量としては本格運用の継続利用というより、<span class="hl">評価・検証や特定プロジェクトの集中投入</span>に向く規模。枯渇しても既定では利用は止まらず契約課金に流れるため（§2.3）、使い切ること自体より「超過制限とアラートがどう設定されているか」の確認が先。</li>
+  <li><span class="hl">配分の工夫</span>: 日常の実装・修正は GPT-6.2 Sol、定型作業や大量処理は Terra / Luna、難所の設計・デバッグだけ Astra、という振り分けで同じ 1,000 クレジットでも処理量は数倍変わる。Fast モードは締切がある場面に限定するのが無難。</li>
+  <li>なお前提として、この 1,000 クレジットが「個人への付与」なのか「ワークスペース共有プールの一部」なのかで意味合いが変わる。Enterprise のクレジットは本来プール単位であり、個人別に切り分けられている場合は管理者側の運用（RBAC の支出制御等）による（§5）。</li>
+</ul>
+
+<h2>5. 注意点・要確認事項</h2>
+<div class="warn">
+  <ul>
+    <li><span class="tag tag-tbc">要確認</span><span class="hl">自社契約がクレジット制か USD トークン課金制か</span>: Enterprise には両方の契約形態があり、USD 課金制の場合はクレジットの概念自体が適用されない。本レポートの換算はクレジット制契約が前提。自社の Order Form または OpenAI アカウントチームへの確認が必要。</li>
+    <li><span class="tag tag-tbc">要確認</span><span class="hl">レガシー料金表の残存</span>: 一部の Enterprise 顧客は旧・メッセージ単価制のレートカードのままで、移行時期は OpenAI 側の案内による。自社がどちらか未確認。</li>
+    <li><span class="tag tag-tbc">未確認</span><span class="hl">Enterprise でのクレジット単価・割引</span>: 公式には公表されておらず、契約依存。本レポートの $0.04／クレジットは API 定価からの換算値（二次情報）であり、自社の実単価ではない。</li>
+    <li><span class="tag tag-tbc">未確認</span><span class="hl">クレジットの配分・有効期限の自社条件</span>: Order Form の定めによるため、1,000 クレジットの有効期限・失効条件は契約書の確認が必要。</li>
+    <li><span class="hl">レートは平均・目安であり実消費は大きく変動する</span>: 「典型タスク 2〜15 クレジット」自体が 7 倍超の幅を持つ。コンテキスト量、推論量、ツール実行回数、キャッシュ命中率で 1 回あたりは数倍〜数十倍変わりうる。本レポートの種別別試算は前提トークン量に基づく推定であり、実績の保証ではない。</li>
+    <li><span class="hl">モデルとレートは頻繁に更新される</span>: 2026 年内だけでもモデル世代交代とレート改定が複数回あった。利用時点では公式レートカードの再確認を推奨する。</li>
+    <li>クレジットは Codex 専用ではない: 同じプールは ChatGPT Work、ChatGPT for Excel、Workspace Agents など他の高度機能からも消費される。プール全体で見ると Codex 以外の利用も残高に影響する。</li>
+  </ul>
+</div>
+
+<h2>6. 出典</h2>
+<h3>OpenAI 公式（一次情報）</h3>
+<ul class="src">
+  <li>ChatGPT Rate Card (Business, Enterprise/Edu credit-based pricing) ― OpenAI Help Center<br><a href="https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing">https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing</a></li>
+  <li>Flexible pricing for the Enterprise, Edu, and Business plans ― OpenAI Help Center<br><a href="https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans">https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans</a></li>
+  <li>Pricing（Codex 料金ページ） ― ChatGPT Learn（OpenAI）<br><a href="https://learn.chatgpt.com/docs/pricing">https://learn.chatgpt.com/docs/pricing</a></li>
+</ul>
+<h3>二次情報（補完に使用したもの）</h3>
+<ul class="src">
+  <li>OpenAI Codex usage limits, credits &amp; plans explained ― Spillway Ops<br><a href="https://www.spillwayops.com/codex-usage-limits/">https://www.spillwayops.com/codex-usage-limits/</a></li>
+  <li>ChatGPT Enterprise Pricing: Credits, Tokens and Seats ― LeanOps<br><a href="https://leanopstech.com/blog/chatgpt-enterprise-pricing/">https://leanopstech.com/blog/chatgpt-enterprise-pricing/</a></li>
+  <li>When your Codex allowance runs out, use an API key instead of credits ― WorkOS<br><a href="https://workos.com/blog/codex-allowance-runs-out-use-api-key-not-credits">https://workos.com/blog/codex-allowance-runs-out-use-api-key-not-credits</a></li>
+  <li>Codex pricing: every route, and what a credit buys ― AI//COST<br><a href="https://aicost.tools/agents/codex/pricing/">https://aicost.tools/agents/codex/pricing/</a></li>
+  <li>OpenAI publishes Codex rate card ― The Daily Scout<br><a href="https://thedailyscout.com/s/tvJ7uItgPQE">https://thedailyscout.com/s/tvJ7uItgPQE</a></li>
+</ul>
+
+<footer>
+  本レポートは 2026-12-15 時点の公開情報に基づく調査であり、特定の契約条件を保証するものではない。数値には「公式」「推定」「二次情報」「要確認」の区分を付け、出典のない数字は断定していない。
+</footer>
+
+</div>
+</body>
+</html>
