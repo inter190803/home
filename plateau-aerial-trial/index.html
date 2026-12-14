@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLATEAU × Colab GPU — 大阪城 空撮風動画 試作</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; background: #10151c; color: #e8edf3; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.45rem; line-height: 1.4; margin: 8px 0 4px; }
+  h2 { font-size: 1.1rem; margin: 36px 0 10px; border-left: 4px solid #3fa796; padding-left: 10px; }
+  p, li { line-height: 1.75; font-size: 0.95rem; }
+  .sub { color: #9fb0c1; font-size: 0.9rem; }
+  video, img { width: 100%; height: auto; border-radius: 8px; background: #000; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border: 1px solid #2c3947; padding: 7px 10px; text-align: left; }
+  th { background: #1a232e; width: 11em; }
+  .cap { color: #9fb0c1; font-size: 0.85rem; margin-top: 6px; }
+  .note { background: #1a232e; border-radius: 8px; padding: 12px 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>大阪城 空撮風動画 — PLATEAU × Colab GPU 試作</h1>
+  <p class="sub">国土交通省 PLATEAU の3D都市モデル（大阪市 2025年度版）から大阪城周辺を切り出し、Blender でカメラを飛ばして Google Colab の GPU でレンダリングした試作です。テツメモ氏の「PLATEAU＋Blender 土台＋Colab GPU」構成を、こちらの環境で再現できるか検証しました。</p>
+
+  <video src="osaka_castle_aerial.mp4" controls playsinline preload="metadata"></video>
+  <p class="cap">本編 24秒 / 1280×720 / 24fps / H.264（7.4MB）</p>
+
+  <h2>カット構成（各8秒）</h2>
+  <table>
+    <tr><th>Cut 1</th><td>南西から低空で接近 — 外堀を越えて天守へ</td></tr>
+    <tr><th>Cut 2</th><td>天守の周回 — LOD2 モデルの五重の塔を南から東へ</td></tr>
+    <tr><th>Cut 3</th><td>上昇＋プルバック — 城郭全体と大阪の街並みが開ける</td></tr>
+  </table>
+
+  <h2>制作仕様</h2>
+  <table>
+    <tr><th>3D都市モデル</th><td>Project PLATEAU 大阪市（2025年度）CityGML — 建築物 25,286棟（うち LOD2 1,379棟）、DEM 地形</td></tr>
+    <tr><th>天守の扱い</th><td>LOD2 の面種別（屋根面／壁面）で色分け — 白壁＋緑青屋根。地形には国土地理院の空中写真を貼付（堀・緑・石垣の色は実写由来）</td></tr>
+    <tr><th>レンダリング</th><td>Blender 4.2.23 / Cycles（CUDA）/ 32サンプル＋デノイズ、576フレームを 45分で描画</td></tr>
+    <tr><th>実行環境</th><td>Google Colab L4（本番）＋ T4（最小テスト）。Colab CLI で確保→実行→回収→停止まで自動化</td></tr>
+    <tr><th>CU 消費</th><td>合計 3.17 CU（T4 テスト 0.80 / L4 本番 2.37）</td></tr>
+    <tr><th>有償 API</th><td>不使用（データ取得・描画・エンコードまで全てサブスク枠とオープンソースで完結）</td></tr>
+  </table>
+
+  <h2>「表面の塗り」工程について（正直な記録）</h2>
+  <p>テツメモ氏の完成形では、この土台映像を Gemini Omni で実写風に塗り直しています。同じ工程を Antigravity（agy）の組み込み機能で試しましたが、<strong>agy には動画生成・動画変換の機能がなく（あるのは静止画生成のみ）、動画の塗りには到達できませんでした</strong>。有償 API は使わない決まりのため、ここで止めています。残る経路は Flow（ブラウザ操作が必要）です。</p>
+  <p>代わりに「静止画ならどこまで塗れるか」を1フレームで試した結果がこちらです。実写感は高い一方、構図や建物の配置は元フレームから再解釈されており、動画のフレーム列にそのまま適用できる忠実度ではありません。</p>
+  <img src="base_frame.png" alt="土台レンダリングのフレーム">
+  <p class="cap">土台レンダリング（Cut 2 の1フレーム）</p>
+  <img src="frame_painted.png" alt="Nano Banana で実写化したフレーム">
+  <p class="cap">同じフレームを Antigravity の画像生成（Nano Banana）で実写化したもの</p>
+
+  <div class="note">
+    <p style="margin:0">制作日: 2026-12-14 / データ出典: 3D都市モデル Project PLATEAU 大阪市（2025年度）（国土交通省）、地理院タイル（全国最新写真（シームレス））（国土地理院）</p>
+  </div>
+</main>
+</body>
+</html>
