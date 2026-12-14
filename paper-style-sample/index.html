@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガフの道具 — ペーパー様式サンプル動画</title>
+<style>
+  body { margin:0; font-family:"Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif; background:#8a5a2b; color:#fff8ec; }
+  main { max-width:880px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.lead { margin:0 0 18px; opacity:.92; line-height:1.7; font-size:15px; }
+  video { width:100%; border-radius:12px; box-shadow:0 18px 40px rgba(0,0,0,.45); background:#000; }
+  .spec { margin-top:18px; font-size:14px; line-height:1.9; opacity:.95; }
+  .spec dt { font-weight:700; }
+  .spec dd { margin:0 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ガフの道具 — ペーパー様式サンプル</h1>
+  <p class="lead">「開いた本＋クレヨン＋ペーパークラフト」の型で統一した短編サンプル。舞台は1つ（机の上の開いた本）、ページごとに道具が切り替わります。</p>
+  <video src="paper-style-sample.mp4" controls autoplay muted loop playsinline poster="poster.png"></video>
+  <dl class="spec">
+    <dt>構成（全5場面・18秒）</dt>
+    <dd>タイトル「ガフの道具」→ 1. Colab（GPUをかりる）→ 2. PLATEAU（街の3Dモデル）→ 3. Flow（動画をぬる）→ 締め「描く → 動かす → ぬる → 仕上げる」</dd>
+    <dt>作り方</dt>
+    <dd>各ページのイラストは Nano Banana（Antigravity のサブスク枠）でスタイルプロンプトを固定して生成。ページめくり風の切り替え・タイトルのポップイン等の合成とアニメーションは HTML/CSS/JS で実装し、1280×720・30fps の mp4 に書き出し。</dd>
+  </dl>
+</main>
+</body>
+</html>
