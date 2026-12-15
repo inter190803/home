@@ -69,6 +69,7 @@
     <span class="badge">確認日: 2026-12-15</span>
     <span class="badge">前提: 会社 PC 上の ChatGPT Enterprise ／ Codex クレジット上限 1,000</span>
     <span class="badge">調査: OpenAI 公式ドキュメント ＋ Web Gemini 網羅調査</span>
+    <span class="badge">改訂: 2026-12-15（実践知の対応表・クレジット抑制策を追加）</span>
   </div>
   <p style="margin-top:12px">根拠の区別: <b>[公式]</b> = OpenAI / Microsoft 公式の一次情報、<b>[Gemini調査]</b> = Web Gemini による網羅調査（実践知を含む）、<b>[推定]</b> = 公開仕様と実務構造からの設計上の推論、<b>[未確認]</b> = 一次情報で裏取りできていない事項。両者が食い違う場合は公式一次情報を優先し、§10 に食い違いを明示した。</p>
 </header>
@@ -88,7 +89,7 @@
     <div class="box">
       <h4>1,000 クレジットでの現実解</h4>
       <ul>
-        <li>初期構築は約 100 クレジット（全体の 10%）に抑え、最小構成から始めて実務で必要になった部品だけ足す <span class="tag gem">Gemini調査</span></li>
+        <li>初期構築・保守は 50 クレジット（全体の 5%）に圧縮し、最小構成から始めて実務で必要になった部品だけ足す（改訂で 100 → 50 に見直し。§9・§13） <span class="tag gem">Gemini調査</span></li>
         <li>日常の主力は GPT-6.2 Sol（典型タスク 2〜15 クレジット）。定型整形は Luna、難所だけ Astra <span class="tag off">公式</span></li>
         <li>Fast / Ultrafast は消費 2 倍／高倍率のため原則 OFF <span class="tag off">公式</span></li>
       </ul>
@@ -96,6 +97,9 @@
   </div>
   <div class="callout warn">
     <p><b>最初に確認すべき前提:</b> Enterprise にはクレジット制ではなく <b>USD トークン課金制の契約</b> も存在します。自社契約がクレジット制でない場合、本レポートの配分計画（§9）は「タスク回数の目安」として読み替えてください。また <b>Codex Cloud アクセスは Enterprise では既定オフ</b>（管理者が有効化）です <span class="tag off">公式</span>。なお、M365 管理業務に特化した公式の AGENTS.md 例・MCP・プロンプト例は一次情報に存在しないため、本レポートの業務別設計は汎用仕様を業務文脈へ読み替えたものです。</p>
+  </div>
+  <div class="callout green">
+    <p><b>2026-12-15 改訂の要点:</b> 別環境で実運用してきたハーネスの実践知 7 項目（薄いコアの数値規律、軸パック＋ロードマニフェスト、二段検証、前提確認、枠のポートフォリオ管理、棚卸し＋月次最適化、リサーチファースト）を Codex の仕組みへ対応づけ、§3・§4・§9 に反映したうえで §13 に対応表を新設した。あわせてクレジット抑制の観点で現行案を見直し、<b>配分表を差し替えた</b>（構築 100 → 50、バッファ 100 → 200、Scheduled tasks／Dots 枠 50 を新設）ほか、モデル格上げ条件・サブエージェント並列度の上限・定期実行の停止条件を明文化した。現行案から変えた箇所と理由は §9 と §13 に記す。</p>
   </div>
 </section>
 
@@ -141,8 +145,8 @@
     <text x="666" y="154" font-size="12.5" fill="#334155">※ カスタムプロンプトは deprecated、後継は Skills</text>
     <rect x="650" y="196" width="270" height="118" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
     <text x="666" y="224" font-size="15" font-weight="bold" fill="#0b2a4a">⑤ ナレッジ docs/ ＋ templates/</text>
-    <text x="666" y="248" font-size="12.5" fill="#334155">glossary / naming / architecture / decisions</text>
-    <text x="666" y="268" font-size="12.5" fill="#334155">exec-plans（進行中の計画）= System of Record</text>
+    <text x="666" y="248" font-size="12.5" fill="#334155">docs は base / packs / manifests の3層</text>
+    <text x="666" y="268" font-size="12.5" fill="#334155">verified-facts（前提台帳）/ decisions（ADR）</text>
     <text x="666" y="288" font-size="12.5" fill="#334155">templates/: PS 雛形・KQL 雛形・手順書雛形</text>
     <text x="666" y="306" font-size="12.5" fill="#334155">必要なときだけ読ませる（段階的開示）</text>
     <rect x="650" y="332" width="270" height="86" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
@@ -215,18 +219,20 @@
     <tr><th style="width:20%">要素</th><th style="width:38%">役割</th><th>なぜ効くか</th></tr>
     <tr><td><b>階層型 AGENTS.md</b></td><td>全体の地図・不変ルール・検証コマンドの提示</td><td>毎セッション自動注入されるため指示漏れがない。短く保つことでタスク本体のコンテキストを圧迫しない <span class="tag off">公式</span></td></tr>
     <tr><td><b>config.toml</b></td><td>approval_policy / sandbox_mode / web_search の固定</td><td>毎回フラグを打つミスを防ぎ、「読み取り専用調査」「通常の実装」を安全に切り替えられる <span class="tag gem">Gemini調査</span></td></tr>
-    <tr><td><b>docs/（構造化ナレッジ）</b></td><td>設計判断・用語集・テナント仕様・実行計画の保管</td><td>段階的開示により必要なときだけ読ませ、キャッシュヒット率を高めつつ知識の鮮度を保てる <span class="tag off">公式</span></td></tr>
+    <tr><td><b>docs/（構造化ナレッジ）</b></td><td>設計判断・用語集・テナント仕様・実行計画の保管。<b>改訂で base（基盤）／packs（軸別知識）／manifests（作業別の読む順目録）の3層に再編</b>（§3-5）</td><td>段階的開示により必要なときだけ読ませ、キャッシュヒット率を高めつつ知識の鮮度を保てる <span class="tag off">公式</span></td></tr>
     <tr><td><b>Skills（.agents/skills/）</b></td><td>反復ワークフローの部品化（SKILL.md ＋補助スクリプト）</td><td>起動時は name と description のみ読まれ、該当タスク時だけ本文が読まれるためトークン消費が極めて少ない <span class="tag off">公式</span></td></tr>
     <tr><td><b>templates/</b></td><td>スクリプト・手順書・KQL・PR の標準雛形</td><td>ゼロから書かせるとスタイルがブレるが、雛形を参照させると一発で組織標準に揃う <span class="tag gem">Gemini調査</span></td></tr>
-    <tr><td><b>scripts/verify/</b></td><td>静的解析・単体テスト・JSON スキーマ検証の自動実行</td><td>「完了前に必ず検証コマンドを通せ」と指示でき、人間のレビュー前の不良品を機械で弾ける <span class="tag off">公式</span></td></tr>
-    <tr><td><b>Scheduled tasks</b></td><td>安定したワークフローの自動実行（旧称 Automations）</td><td>定型の棚卸し・定期チェックを人の手から外せる <span class="tag off">公式</span></td></tr>
-    <tr><td><b>サブエージェント</b></td><td>並列委任（調査と実装の分離など）</td><td>文脈を分けて並行作業できる。ただしクレジットは合算消費される点に注意 <span class="tag off">公式</span></td></tr>
+    <tr><td><b>scripts/verify/</b></td><td>静的解析・単体テスト・JSON スキーマ検証の自動実行 ＋ AGENTS.md 合算サイズ（≤12KB）の機械チェック（check-core-budget）</td><td>「完了前に必ず検証コマンドを通せ」と指示でき、人間のレビュー前の不良品を機械で弾ける <span class="tag off">公式</span></td></tr>
+    <tr><td><b>Scheduled tasks</b></td><td>安定したワークフローの自動実行（旧称 Automations）</td><td>定型の棚卸し・定期チェックを人の手から外せる。ただし無人実行も同じプールを消費するため、頻度は週次／月次まで・Luna 固定・停止条件つきに限る（§9） <span class="tag off">公式</span></td></tr>
+    <tr><td><b>サブエージェント</b></td><td>並列委任（調査と実装の分離など）</td><td>文脈を分けて並行作業できる。ただしクレジットは合算消費され、並列数ぶん基礎コンテキストが重複課金されるため、原則は直列1本・並列は最大2まで（§9） <span class="tag off">公式</span></td></tr>
   </table>
 
   <h3>3-2. AGENTS.md の設計</h3>
   <ul>
     <li><b>階層と優先順位</b> <span class="tag off">公式</span>: グローバル（<code>~/.codex/AGENTS.md</code>）→ リポジトリルート → サブディレクトリの順に連結され、<b>作業対象に近い階層が優先</b>。合計サイズの上限は既定 <b>32KiB</b>（<code>project_doc_max_bytes</code> で変更可）。<code>/init</code> で雛形を生成できる。</li>
     <li><b>書き方</b> <span class="tag off">公式</span>: 「短く正確に。基本から始め、<b>同じミスを繰り返したときだけルールを足す</b>」。目安はルートで 80〜150 行以内（OpenAI の実践では約100行の地図）<span class="tag gem">Gemini調査</span>。</li>
+    <li><b>数値規律（改訂で追加）</b> <span class="tag gem">Gemini調査</span>: 実践知「薄いコアの数値規律」の移植。全階層の AGENTS.md 合算を <b>≤12KB（目安 ≦3,000トークン）</b> に制限する。公式上限 32KiB を使い切ると全タスクの入力が底上げされるため、あえて公式上限より厳しい自前上限を置く。行数目安は グローバル ≦30行／ルート ≦100行／サブ ≦50行。上限は <code>scripts/verify/check-core-budget.py</code> で機械強制する（対応表は §13）。</li>
+    <li><b>読む量の制限（改訂で追加）</b>: 1ターンで新たに開く知識ファイルは原則 <b>最大2ファイル</b>。まず <code>docs/manifests/</code> の作業別目録を読み、次に必要なパック1ファイルだけを開く（§3-5）。</li>
     <li><b>書くべき内容</b>: ①リポジトリの目的（2〜3行）②フォルダの地図 ③実行・検証コマンド ④絶対禁止事項 ⑤参照すべき docs/ やスキルの案内。</li>
     <li><b>書くべきでない内容</b>: API の長大な仕様解説、障害経緯の長文、命名規則の全リスト、変更頻度の高い進捗、認証情報・テナント GUID・シークレット。</li>
     <li><b>レビュー規約</b> <span class="tag off">公式</span>: GitHub レビュー用のルールは <code>## Code Review Rules</code> セクションとして、対象コードに最も近い AGENTS.md に置く。</li>
@@ -264,7 +270,7 @@
    - JSON/機密情報チェック: `python scripts/verify/test-json-valid.py`
 3. 完了報告時は、変更ファイル一覧・検証コマンドの実行結果・人間がテナント実行前に
    確認すべきリスクを簡潔に列挙する。</pre>
-  <p class="small">出典: Gemini 調査で提示された具体例。階層・32KiB 上限・記述方針は公式仕様と整合している。</p>
+  <p class="small">出典: Gemini 調査で提示された具体例。階層・32KiB 上限・記述方針は公式仕様と整合している。改訂で docs/ を3層に再編したため（§3-5）、この例の docs/glossary.md は docs/base/tenant-context.md、docs/naming-conventions.md は docs/base/naming-conventions.md に読み替える。</p>
 
   <h3>3-3. config.toml とプロファイル</h3>
   <ul>
@@ -286,14 +292,46 @@ sandbox_mode = "read-only"</pre>
 model = "gpt-6-luna"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"</pre>
+  <pre># ~/.codex/highstakes.config.toml ― 二段検証の確認役・高難度設計用プロファイル（別ファイル方式・改訂で追加）
+model = "gpt-6.3-astra"
+approval_policy = "on-request"
+sandbox_mode = "read-only"</pre>
+  <p class="small">プロファイルの役割分担: 既定 = 通常作業（Sol）、audit / highstakes = 読み取り専用の調査・確認役、docs-light = 定型処理（Luna）。モデル名は §9 のレート表記に合わせた例示で、ワークスペース設定で許可された範囲から選ぶ。</p>
 
   <h3>3-4. Skills と検証ループ</h3>
   <ul>
     <li><b>置き場所</b> <span class="tag off">公式</span>: プロジェクトは <code>.agents/skills/</code>、個人は <code>~/.agents/skills/</code>。<b>カスタムプロンプト（旧 <code>~/.codex/prompts/</code>）は deprecated で、後継は Skills</b>。繰り返し作業はプロンプト集ではなくスキル化するのが現行の正解。</li>
     <li><b>最初に作るスキルは1つだけ</b>: 最も頻度が高い PowerShell 開発（<code>ps-graph-script</code>）から。残りは実務で必要になったタイミングで1つずつ追加する（§9 の段階的拡張）。</li>
     <li><b>検証の義務化</b>: AGENTS.md に「完了前に必ず検証コマンドを通す」ことと、<b>自動リトライは最大3回まで</b>（3回で直らなければ原因と仮説を報告して停止）を明記する。無制限ループはクレジット浪費の最大要因 <span class="tag gem">Gemini調査</span>。</li>
-    <li><b>保守ルール</b>: 「1ミス＝1ルール化（またはリンター化）」。Codex が同じ間違いを2回したら、AGENTS.md に1行足すか scripts/verify/ にチェックを追加する。棚卸し（doc-gardening）は安価な Luna で定期実行 <span class="tag off">公式</span><span class="tag gem">Gemini調査</span>。</li>
+    <li><b>二段検証（改訂で追加・高 stakes 限定）</b> <span class="tag gem">Gemini調査</span>: 一段目は機械検証＋自己確認（DoD・元データ・成果物の3点照合）を全タスク必須とする。二段目は、条件付きアクセス変更・本番 Intune 構成・大量端末向けスクリプト等の高リスク作業に限り、読み取り専用プロファイル（highstakes）で実装とは別モデルを確認役に立てる。全タスクに二段目をかけると消費が倍増するため、適用条件を絞るのが 1,000 クレジット枠での現実解（§13）。</li>
+    <li><b>スキルの誤発動防止（改訂で追加）</b>: SKILL.md の description は1〜2行に抑え、「何をするか」に加えて「〜の場合は使わない」という除外条件を1句入れる（二次ガイド由来の実践知。§12 に注記）。</li>
+    <li><b>保守ルール</b>: 「1ミス＝1ルール化（またはリンター化）」。Codex が同じ間違いを2回したら、AGENTS.md に1行足すか scripts/verify/ にチェックを追加する。棚卸し（doc-gardening）は安価な Luna で月1回（人間トリガを基本とし、Scheduled tasks で回す場合も Luna 固定＋停止条件つき。§9） <span class="tag off">公式</span><span class="tag gem">Gemini調査</span>。</li>
   </ul>
+
+  <h3>3-5. docs/ の3層再編（改訂で追加）</h3>
+  <p>実践知「軸パック＋ロードマニフェスト」の移植。知識をすべて AGENTS.md に寄せると肥大化するため、基盤の要点だけを AGENTS.md に残し、残りは docs/ の3層に退避する。スキルやプロンプトの Context 欄では「最初に読むマニフェスト1つ」を指定し、常駐コンテキストを膨らませずに必要な知識だけを読ませる <span class="tag gem">Gemini調査</span>。</p>
+  <pre>m365-device-ops-harness/
+├── AGENTS.md                    # ≦100行・≦4KB の薄い地図（禁止事項・検証コマンド・マニフェスト索引）
+├── .codex/config.toml           # プロジェクト基本設定（信頼済みプロジェクトのみ読込）
+├── .agents/skills/              # 必要時のみ本文が読まれる再利用手順
+│   ├── ps-graph-script/  ├── intune-json-diff/
+│   ├── kql-hunt-author/  └── ops-runbook-gen/
+├── docs/
+│   ├── base/                    # 基盤パック: 全業務共通の前提
+│   │   ├── tenant-context.md / naming-conventions.md
+│   │   └── verified-facts.md    # 一次情報で確認した前提の台帳（確認日・出典・有効期限）
+│   ├── manifests/               # ロードマニフェスト: 作業種別ごとの「最初に読む目録」
+│   │   ├── ps-automation.md / intune-entra-ops.md
+│   │   ├── defender-kql.md / doc-runbook.md
+│   ├── packs/                   # 4軸パック＋横断技術層
+│   │   ├── pack-endpoint-intune.md / pack-security-defender.md
+│   │   ├── pack-identity-entra.md / pack-power-platform.md
+│   │   └── cross-tech-standards.md
+│   └── decisions/               # ADR: リサーチファーストの比較結果と採用理由
+└── scripts/verify/
+    ├── check-core-budget.py     # AGENTS.md 合算 ≤12KB・リンク切れ・機密混入を機械検証
+    ├── test-powershell.ps1      # PSScriptAnalyzer + Pester
+    └── test-json-valid.py       # JSON 構文＋テナント情報マスク検証</pre>
 </section>
 
 <section>
@@ -364,6 +402,14 @@ Context:     （対象ファイル・前提。例: src/powershell/ の既存ス�
 Constraints: （禁止・固定条件。例: 変更系は -WhatIf 必須、機密情報を直書きしない、AzureAD モジュール禁止）
 Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラー0件で通り、
               使い方を outputs/ に手順書として出力したら完了。自動リトライは最大3回まで）</pre>
+
+  <h3>改訂で加えた運用ルール</h3>
+  <ul>
+    <li><b>Context 欄にマニフェスト名を必須化</b>: 4要素の Context には「使用するマニフェスト（docs/manifests/…）」を必ず書き、読む知識を作業種別ごとに固定する（§3-5）。</li>
+    <li><b>Phase 0: 着手前リサーチ（リサーチファースト）</b>: 新しい業務領域・方式に着手するときは、いきなり実装させず Plan mode で公式仕様・ベストプラクティスとの比較から始め、結論を docs/decisions/（ADR）に1枚残す。一般的なベストプラクティス調査は ChatGPT 通常チャットや人間側で済ませ、Codex にはリポジトリ内への適用設計から渡すと消費を抑えられる <span class="tag gem">Gemini調査</span>。</li>
+    <li><b>Plan mode の線引き</b>: Plan mode は計画フェーズ自体も消費するため、使うのは「3ファイル以上の新規構成」「本番影響のある設計変更」「Phase 0 の調査・設計」に限る。1〜2ファイル修正・定型テンプレート適用では使わず直接実装する（§9）。</li>
+    <li><b>定常の見直しループ</b>: 週次は公式リリースノート等の一次情報だけを確認し、月1回は ①ツールの過不足 ②モデル振り分け ③クレジット残量・コスト ④手作業の残り ⑤失敗パターンの5軸で全体を見直す。改善の実装は必ず人間の承認後（approval_policy = "on-request" と一致）。</li>
+  </ul>
 </section>
 
 <section>
@@ -418,6 +464,26 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
 - 作成した3ファイルの内容が相互に矛盾しないこと（パス名やコマンド名の一致）。
 - リテイクは最大2回までとし、テスト実行が困難な環境であればその旨を明記して完了すること。</pre>
 
+<div class="prompt-head"><h3>プロンプト4: 着手前リサーチ（Plan mode）</h3><span class="model">推奨モデル: GPT-6.2 Sol ／ Phase 0（改訂で追加）</span></div>
+<pre>新しい業務領域に着手する前に、Plan mode で調査と比較だけを行ってください。コードはまだ書かないこと。
+
+- 対象: （例: Power BI TMDL の一括整備 / Intune 設定 JSON の差分管理方式）
+- 調査観点: ①公式仕様・公式ドキュメントの現行推奨 ②このリポジトリの既存資産（docs/, templates/, .agents/skills/）で流用できるもの ③想定クレジット消費とリスク
+- 前提が公式情報で確認できない点は「要確認」と明記し、推測で確定させないこと。
+
+- 比較表（方式 / 公式根拠 / 消費目安 / リスク）と採用推奨案を提示すること。
+- 結論は docs/decisions/ に ADR として1ファイルで保存すること。</pre>
+
+<div class="prompt-head"><h3>プロンプト5: 独立確認役（二段検証）</h3><span class="model">推奨モデル: Astra（highstakes プロファイル）／ 高 stakes 時のみ（改訂で追加）</span></div>
+<pre>あなたは実装担当とは独立した確認役です。読み取り専用で、対象を変更せず検証だけを行ってください。
+
+- 対象: （変更したファイル / スクリプト / 設定 JSON）
+- 検証観点: ①完了条件（Done when）を満たすか ②元データ（エクスポート JSON 等）と成果物に食い違いがないか ③絶対禁止事項（機密の直書き、本番への無承認変更、廃止モジュールの使用）に触れていないか
+- scripts/verify/ の検証コマンドを再実行し、結果をそのまま引用すること。
+
+- 判定は「合格 / 条件付き合格 / 差し戻し」のいずれかとし、差し戻しの場合は根拠（ファイル名と該当箇所）を列挙すること。
+- 自分で修正は行わないこと。</pre>
+
 <div class="callout green">
 <p><b>追加の部品は「発生したタイミング」で同じ型で頼む。</b> intune-json-diff、kql-hunt-author、ops-runbook-gen などのスキルや領域別 AGENTS.md は、実際のタスクが発生したときにプロンプト3の型で1つずつ作らせる。最初から全部作らせると、使わない部品の生成で初期クレジットを食う <span class="tag gem">Gemini調査</span>。</p>
 </div>
@@ -425,7 +491,7 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
 
 <section>
 <h2><span class="no">6.</span>ステップバイステップ導入手順</h2>
-<p>会社 PC でのセットアップから初回タスクまで。所要クレジットの目安は §9 の Phase 1（約30〜50クレジット）を想定。</p>
+<p>会社 PC でのセットアップから初回タスクまで。所要クレジットの目安は §9 の Phase 1（約30〜40クレジット）を想定。</p>
 <ol>
 <li><b>契約形態の確認</b>: 自社契約がクレジット制か USD トークン課金制かを確認する（前提が変わるため）。あわせてワークスペース設定で Codex が有効か、Codex Cloud が必要なら管理者に有効化を依頼する（既定オフ）<span class="tag off">公式</span>。</li>
 <li><b>Codex の導入</b>: 会社 PC に Codex（CLI / アプリ）を入れ、ChatGPT Enterprise アカウントでサインインする。開始モデルや Fast Mode の可否はワークスペース設定で管理されている場合がある <span class="tag off">公式</span>。</li>
@@ -435,8 +501,9 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
 <li><b>スキャフォールド生成</b>: リポジトリで Codex を起動し、<b>プロンプト1</b>（§5）を投入する。生成されたツリーと検証スクリプトの実行結果（終了コード 0）を確認する。</li>
 <li><b>AGENTS.md と docs/ の生成</b>: 続けて<b>プロンプト2</b>を投入する。生成された AGENTS.md を人間が読み、禁止事項と検証コマンドが実態に合っているかを確認・微修正する（ここは人の目を通す）。</li>
 <li><b>初回タスク（小さく実務で）</b>: 実在の小さな作業（例: 既存 PowerShell スクリプトのコメント整備や、エクスポート JSON 1件の設計書化）を4要素型で依頼し、Plan → 実装 → 検証 → 報告の流れと消費クレジットを体感する。</li>
-<li><b>PowerShell スキルの整備（Phase 2）</b>: 1週目のうちに<b>プロンプト3</b>で ps-graph-script スキル一式を作る。以後のスクリプト作業はこのスキル経由に寄せる。</li>
-<li><b>運用開始と棚卸し</b>: 日次で使用状況（設定 → 使用状況と請求 → 分析）を確認する習慣をつけ、月1回は Luna で AGENTS.md / docs の棚卸し（doc-gardening）を回す。ミスが再発したら AGENTS.md への1行追加かリンター化で還元する。</li>
+<li><b>PowerShell スキルの整備（Phase 2）</b>: 最初の PowerShell 実務タスクに合わせて<b>プロンプト3</b>で ps-graph-script スキル一式を作る（改訂で「1週目のうちに一括整備」から「初回タスクと同時」に変更し、初期構築を 30〜40 クレジットに圧縮。§9・§13）。以後のスクリプト作業はこのスキル経由に寄せる。</li>
+<li><b>運用開始と棚卸し</b>: 日次で使用状況（設定 → 使用状況と請求 → 分析）を確認する習慣をつけ、月1回は Luna で AGENTS.md / docs の棚卸し（doc-gardening）を回す（人間トリガが基本。Scheduled tasks で自動化する場合も Luna 固定＋「差分がなければ3行で即終了」の停止条件つき。§9）。ミスが再発したら AGENTS.md への1行追加かリンター化で還元する。</li>
+<li><b>Phase 4: 月次最適化（改訂で追加）</b>: 月1回、ツールの過不足／モデル振り分け／クレジット残量・コスト／手作業の残り／失敗パターンの5軸で構成を見直し、改善案は効果×工数で順位づけして人間の決定後にだけ実装する。</li>
 </ol>
 <div class="callout warn">
 <p><b>認証分離の鉄則:</b> Codex を実行するターミナルでは、原則として <code>Connect-MgGraph</code> 等で<b>本番テナントにサインインした状態にしない</b>。スクリプト生成と Pester モック検証まではオフラインで完結させ、本番実行は人間が別ターミナルで行う <span class="tag gem">Gemini調査</span>。</p>
@@ -453,7 +520,7 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
 
   <h3>7-2. Intune / Defender / Entra の設定・自動化（JSON・KQL）</h3>
   <p><b>Copilot では難しかった点 →</b> 複数の設定 JSON の依存関係を追えず、差分比較や整合性チェックが「読んで答える」レベルに留まる。<br>
-  <b>Codex でのやり方 →</b> サニタイズ済みエクスポート JSON をリポジトリに置き、①人間が読める設計書（Markdown 表）への一括変換、②検証／本番テナント間の条件付きアクセス JSON の差分抽出と影響範囲の整理、③Defender Advanced Hunting 用 KQL の作成・レビュー、を担当させる。差分抽出は LLM の暗算ではなく<b>正規化スクリプト（GUID・タイムスタンプ等のノイズ除去＋ソート）を書かせて機械的に</b>行わせるのがコツ <span class="tag gem">Gemini調査</span>。</p>
+  <b>Codex でのやり方 →</b> サニタイズ済みエクスポート JSON をリポジトリに置き、①人間が読める設計書（Markdown 表）への一括変換、②検証／本番テナント間の条件付きアクセス JSON の差分抽出と影響範囲の整理、③Defender Advanced Hunting 用 KQL の作成・レビュー、を担当させる。差分抽出は LLM の暗算ではなく<b>正規化スクリプト（GUID・タイムスタンプ等のノイズ除去＋ソート）を書かせて機械的に</b>行わせるのがコツ <span class="tag gem">Gemini調査</span>。なお Graph SDK や Intune API（v1.0 / beta）、Defender スキーマは廃止・変更が速いため、エンドポイントやコマンドレットの前提は一次情報で確認し、確認日と出典を docs/base/verified-facts.md に台帳化して再利用する（改訂で追加した前提確認ルール。§13）。</p>
 
   <h3>7-3. Power Automate（フロー定義 JSON）</h3>
   <p><b>Copilot では難しかった点 →</b> フロー定義 JSON の構造を保ったままの改修や、式（Workflow Definition Language）の整合性維持ができない。<br>
@@ -496,6 +563,7 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
     <li><b>公開情報の定時ウォッチ</b>: 「毎朝、Microsoft Learn の Intune What's New、Windows Release Health、Defender 関連ブログ、PowerShell Gallery の主要モジュール更新を確認し、デバイス管理に影響する変更だけ要約して通知」を定期タスク化する。すべて公開 Web 上の公式情報で、テナントへのログインが不要なため現状でも成立する。</li>
     <li><b>技術調査の下ごしらえ（Codex クレジットの温存）</b>: KQL 構文や TMDL 仕様など、リポジトリ操作を伴わない純粋な Web 調査を dot に先行させ、要約 Markdown を人間が docs/ に保存してから Codex に渡す。調査と実装で担当を分けることで 1,000 クレジットを実装側に寄せられる。</li>
     <li><b>汎用ドキュメントの草案</b>: 接続を前提としない IT ポリシー雛形、社内啓発アナウンス文のドラフト、会議前の論点整理。</li>
+    <li><b>無料期間の前倒し活用（改訂で追加）</b>: dot 自体が無料の 2027-01-13 までは、検証・調査・テンプレート整備など「後から効く作業」を前倒しで dot に寄せる。ただし dot が起動する Codex タスクは 1,000 クレジットプールを消費するため、用途と回数は先に決めておく（§9）。</li>
   </ul>
   <div class="callout warn">
     <p><b>Dots の課金と枠の注意</b> <span class="tag off">公式</span>: Enterprise では 2027-01-13 まで dot 自体は無料だが、<b>2027-01-14 から有効な dot ごとに課金開始</b>（具体額は非公開）。また dot が Codex タスクを開始した場合、その利用は<b>既存の Codex 枠（この 1,000 クレジット）で数えられる</b>。リポジトリ作業は原則として人間がモデルを明示指定して Codex で直接実行する方が予算管理しやすく、不要な dot は 1/13 までに管理者と棚卸ししておくこと。</p>
@@ -514,23 +582,26 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
   </table>
   <p class="small">単位: クレジット / 100万トークン。キャッシュ入力は Sol で入力の 1/20 と安く、同一リポジトリでの継続作業ほど消費が下がる構造。Fast モードは消費 2 倍、Ultrafast はさらに高倍率（公式料金ページ）。1,000 クレジット ≒ Sol の典型タスク約 67〜500 回分（公式目安ベース）。</p>
 
-  <h3>配分案（推奨ポートフォリオ）</h3>
+  <h3>配分案（改訂版・推奨ポートフォリオ）</h3>
+  <p>改訂で配分を見直した。変更点は ①初期構築の圧縮（100 → 50）②定型処理の Luna 前提化（150 → 100）③Scheduled tasks／Dots 連携枠の新設（50）④バッファの増額（100 → 200）。理由は §13 の再検討リストに記す。管理上の目標消費ラインは<b>バッファを除く 800 クレジット</b>に置く <span class="tag gem">Gemini調査</span>。</p>
   <table>
-    <tr><th>フェーズ / 用途</th><th>推奨モデル</th><th>想定単価目安</th><th class="num">回数目安</th><th class="num">枠</th><th class="num">割合</th></tr>
-    <tr><td>① 初期ハーネス構築（スキャフォールド・最小 AGENTS.md・検証スクリプト）</td><td>GPT-6.2 Sol</td><td>約5〜10 / 回</td><td class="num">約10〜15回</td><td class="num"><b>100</b></td><td class="num">10%</td></tr>
-    <tr><td>② 日常の実装・改修（PowerShell + Pester、KQL、JSON 分析）</td><td>GPT-6.2 Sol（軽微は Terra）</td><td>約4〜10 / 回</td><td class="num">約50〜100回</td><td class="num"><b>500</b></td><td class="num">50%</td></tr>
-    <tr><td>③ 定型整形・手順書化・棚卸し（テンプレート流し込み、JSON→表変換、doc-gardening）</td><td>GPT-6 Luna</td><td>約0.5〜1.5 / 回</td><td class="num">約100〜200回</td><td class="num"><b>150</b></td><td class="num">15%</td></tr>
-    <tr><td>④ 高難度設計・原因究明（複雑な認証設計、難解なデバッグ、全体レビュー）</td><td>Astra</td><td>約15〜30 / 回</td><td class="num">約5〜10回</td><td class="num"><b>150</b></td><td class="num">15%</td></tr>
-    <tr><td>⑤ 安全バッファ（リテイク・想定外消費の吸収）</td><td>—</td><td>—</td><td class="num">—</td><td class="num"><b>100</b></td><td class="num">10%</td></tr>
-    <tr><td colspan="3"><b>合計（約165〜325タスク相当）</b></td><td class="num"></td><td class="num"><b>1,000</b></td><td class="num"><b>100%</b></td></tr>
+    <tr><th>用途</th><th>推奨モデル</th><th class="num">回数目安</th><th class="num">改訂案</th><th class="num">現行案</th></tr>
+    <tr><td>① ハーネス初期構築・保守</td><td>Sol（一部 Luna）</td><td class="num">初日 30〜40 ＋ 月次保守 10〜20</td><td class="num"><b>50</b></td><td class="num">100</td></tr>
+    <tr><td>② 日常の実装・改修（PowerShell + Pester、KQL、JSON 分析）</td><td>Sol 中心（定型部は Luna）</td><td class="num">約45〜150回</td><td class="num"><b>450</b></td><td class="num">500</td></tr>
+    <tr><td>③ 定型処理・文書化・JSON 抽出</td><td>Luna 中心</td><td class="num">約70〜200回</td><td class="num"><b>100</b></td><td class="num">150</td></tr>
+    <tr><td>④ 高難度設計・二段検証（確認役）</td><td>Astra / Sol</td><td class="num">約10〜25回</td><td class="num"><b>150</b></td><td class="num">150</td></tr>
+    <tr><td>⑤ Scheduled tasks / Dots 連携枠（上限キャップ）</td><td>Luna 固定</td><td class="num">週次・月次の点検分</td><td class="num"><b>50</b></td><td class="num">―</td></tr>
+    <tr><td>⑥ 予備バッファ（手戻り・緊急）</td><td>—</td><td class="num">—</td><td class="num"><b>200</b></td><td class="num">100</td></tr>
+    <tr><td colspan="3"><b>合計</b></td><td class="num"><b>1,000</b></td><td class="num"><b>1,000</b></td></tr>
   </table>
-  <p class="small">配分案と単価目安は Gemini 調査の提示を、公式レート表と今朝の換算（Sol 典型タスク 2〜15 クレジット、Luna 約1クレジット/メッセージ級、単価比 Luna : Terra : Sol : Astra ≒ 1 : 10 : 20 : 80）で裏付けたもの <span class="tag gem">Gemini調査</span><span class="tag off">公式</span>。</p>
+  <p class="small">回数目安は公式レート（Sol 典型タスク 2〜15 クレジット、Luna は Sol の 1/20 単価）からの推定で、タスク内容で変動する。月末にバッファが余れば、未着手の検証・リファクタリングへ前倒し投入する（枠のポートフォリオ管理。§13）。</p>
 
   <h3>構築の段階（最小構成 → 段階的拡張）</h3>
   <ul>
-    <li><b>Phase 1（初日・約30〜50クレジット）</b>: ルート AGENTS.md（30〜60行）、ディレクトリ骨格、.codex/config.toml、scripts/verify/test-json-valid.py のみ。</li>
-    <li><b>Phase 2（1週目・約50クレジット）</b>: 最頻の PowerShell スキル（ps-graph-script）と templates/powershell-tool.ps1.tmpl、test-powershell.ps1 を整備。</li>
-    <li><b>Phase 3（運用しながら順次）</b>: タスクが発生したタイミングで intune-json-diff、kql-hunt-author、ops-runbook-gen や領域別 AGENTS.md を1つずつ追加。</li>
+    <li><b>Phase 1（初日・約30〜40クレジット）</b>: 薄い AGENTS.md、ディレクトリ骨格、.codex/config.toml、check-core-budget.py、スキル1本（ps-graph-script）のみで運用開始する。</li>
+    <li><b>Phase 2（初回タスクと同時）</b>: 最初の実務タスクに合わせて templates と test-powershell.ps1 を整備する（改訂で「1週目に一括整備」から変更。使わない部品の先行生成を避ける）。</li>
+    <li><b>Phase 3（運用しながら順次）</b>: タスクが発生したタイミングで intune-json-diff、kql-hunt-author、ops-runbook-gen や領域別 AGENTS.md・軸パックを1つずつ追加。</li>
+    <li><b>Phase 4（月次・改訂で追加）</b>: 月次5軸レビューで構成を見直し、改善は人間の決定後に実装する。</li>
   </ul>
 
   <h3>浪費パターンと回避策</h3>
@@ -542,6 +613,23 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
     <tr><td>最初から完璧なハーネス一式を作らせる</td><td>使わないスキルやテンプレートの生成で初期枠を食う</td><td>最小構成から始め、必要になった部品だけ順次追加（Phase 制）</td></tr>
     <tr><td>dot 経由で Codex を無計画に起動</td><td>dot の起動分も同じ 1,000 クレジットプールを消費する</td><td>リポジトリ作業は人間がモデル指定して直接実行。dot は公開情報の収集・要約に限定</td></tr>
   </table>
+
+  <h3>クレジット消費を抑える運用ルール（改訂で追加）</h3>
+  <p>1,000 クレジットは契約レベルの共有プールで、ローカル／クラウド／自動化／コードレビュー／Dots 経由の Codex タスクのすべてが同じ枠から消費される。浪費パターンの回避（上表）に加え、次の運用ルールで消費を能動的に抑える <span class="tag gem">Gemini調査</span>。</p>
+  <table>
+    <tr><th style="width:26%">作業の種類</th><th style="width:22%">既定モデル</th><th>格上げ条件</th></tr>
+    <tr><td>定型整形・抽出・要約・軽微修正</td><td><b>Luna</b>（light プロファイル）</td><td>原則として格上げしない</td></tr>
+    <tr><td>通常の実装・KQL・スキル実行</td><td><b>Sol</b></td><td>―（既定）</td></tr>
+    <tr><td>高難度設計・高 stakes の確認役</td><td><b>Astra</b>（highstakes プロファイル）</td><td>複数基盤に跨る設計、本番影響のある二段検証のときだけ</td></tr>
+  </table>
+  <ul>
+    <li><b>Fast モードは原則禁止</b>: 消費2倍。緊急障害対応など理由が明確な場合のみ使う。</li>
+    <li><b>キャッシュを効かせる</b>: 同一リポジトリ・同一スレッドで継続し、AGENTS.md と docs/base/ の編集は週次／月次のメンテナンス時にまとめる（業務中の書き換えはキャッシュを壊す）。</li>
+    <li><b>並列度の上限</b>: サブエージェントは原則 直列1本。並列を許すのは独立した検証など依存のない場合のみで <b>最大2並列</b>、探索役は Luna 固定。</li>
+    <li><b>Scheduled tasks の暴走防止</b>: 頻度は週次／月次まで（日次は置かない）、モデルは Luna、プロンプトに「読み取り専用」「差分がなければ3行で即終了」の停止条件を必須化。2週間以上価値の出ていないタスクは月次棚卸しで無効化する。</li>
+    <li><b>Dots の棚卸し期限</b>: 2027-01-13 までに有効な dot を洗い出し、定常的な価値のないものは無効化する。1/14 以降は課金単価（現状非公開）を確認してから継続可否を再判定する。</li>
+    <li><b>安全弁</b>: 管理者に overage limit = 0（または上限アラート）の設定を依頼し、枯渇時に超過課金へ流れる経路を塞ぐ（本節末尾の注意も参照）。</li>
+  </ul>
   <div class="callout warn">
     <p><b>プールの性質に注意</b> <span class="tag off">公式</span>: Enterprise のクレジットは契約レベルの共有プールで、超過制限（overage limit）は既定で上限なし＝尽きても利用は止まらず契約課金に流れうる。「設定 → 使用状況と請求 → 分析」で消費を日次確認し、想定外の枯渇に早く気づける状態にしておくこと。</p>
   </div>
@@ -569,6 +657,7 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
     <tr><td>Web 検索経由のプロンプトインジェクション</td><td>外部ページに仕込まれた悪意ある指示を読んでローカルコマンドを実行</td><td>web_search = "cached"（既定）を維持し live を避ける</td></tr>
     <tr><td>AGENTS.md の肥大化・陳腐化</td><td>500行超で古いルールと新仕様が矛盾し、指示が埋もれる</td><td>行数上限を機械チェックし、詳細は docs/ へ。月1回の棚卸し（doc-gardening）</td></tr>
     <tr><td>「非編集形式」への過信</td><td>.pa.yaml を直接書き換えて反映できると思込み手戻りが発生</td><td>領域別 AGENTS.md に公式制約（.pa.yaml は読み取り専用、トピック名「.」禁止等）を明記し、最終反映は人間が握る</td></tr>
+    <tr><td>実装モデルによる自己合格（改訂で追加）</td><td>作った本人が自分の成果物を合格とし、不具合が見逃される</td><td>機械検証（決定的に確かめられる項目）を先に通し、高 stakes のみ独立確認役で二段検証する（§3-4・§13）</td></tr>
   </table>
   <h3>会社 PC での最低限のセキュリティ運用（チェックリスト）</h3>
   <ol>
@@ -590,6 +679,8 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
     <li>Microsoft Learn（TMDL 概要 / キャンバスアプリのソースコードファイル（pa.yaml）/ Copilot Studio のソリューション経由エクスポート・インポート）― 領域別の公式制約</li>
     <li>本サイト掲載の「ChatGPT Enterprise × Codex クレジット調査レポート」（2026-12-15）― 消費の仕組みと 1,000 クレジット換算</li>
     <li>Web Gemini 網羅調査（2026-12-15）― 構成案・領域別適用・配分案・構築プロンプト・失敗パターンの実践知部分</li>
+    <li>Web Gemini 改訂調査（2026-12-15）― 実践知7項目の対応づけ、クレジット抑制の再検討リスト、配分改訂案（§9・§13）</li>
+    <li>OpenAI Help Center（Flexible pricing／使用量上限と超過の管理／dots の料金）― 共有プール、overage limit の既定（上限なし）と 0 設定、dots は 2027-01-13 まで無料・1/14 から有効な dot に課金（改訂調査で参照）</li>
   </ul>
   <h3>未確認・要確認事項</h3>
   <ul>
@@ -598,11 +689,43 @@ Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラ
     <li><span class="tag unk">未確認</span> Dots の 2027-01-14 以降の課金単価（公式非公開）</li>
     <li><span class="tag unk">未確認</span> M365 管理業務に特化した公式の AGENTS.md 例・MCP サーバー・プロンプト例は一次情報に存在しない（本レポートの業務別設計は汎用仕様の読み替え）</li>
     <li><span class="tag est">推定</span> Power Automate のフロー JSON をゼロから生成させる場合の不整合リスク、配分案の回数目安（単価は公式、消費量はタスク内容で変動）</li>
+    <li><span class="tag est">推定</span> §13 の削減効果の目安（基礎入力 30〜60% 削減 等）は改訂調査による試算であり、実測ではない</li>
+    <li><span class="tag unk">未確認</span> SKILL.md の description に除外条件（「〜の場合は使わない」）を書く作法は二次ガイド由来の実践知で、公式仕様としての明記は確認できていない</li>
   </ul>
 </section>
 
+<section>
+  <h2><span class="no">13.</span>実践知の対応表と再設計（2026-12-15 改訂で追加）</h2>
+  <p>本節は改訂で新設した。依頼者が別環境（Muse ベースの個人エージェント環境）で実運用してきたハーネスの実践知 7 項目を、Codex の公式仕様へ対応づけたもの <span class="tag gem">Gemini調査</span>。公式仕様と食い違う場合は公式を優先する原則は本節でも同じで、実践知のうち形を変えたものは理由とともに明示する。</p>
+
+  <h3>13-1. 実践知 7 項目の対応表</h3>
+  <table>
+    <tr><th style="width:18%">実践知</th><th style="width:30%">Codex での対応先</th><th style="width:20%">反映先</th><th>形を変えた点・理由</th></tr>
+    <tr><td><b>1. 薄いコアの数値規律</b>（常時読込 ≦約3,000トークン／≦12KB をスクリプト強制）</td><td>全階層 AGENTS.md の合算上限を自前で ≤12KB に設定し、check-core-budget.py で機械強制。読込は「目録 → マニフェスト → 対象2ファイル」の段階開示</td><td>§3-2、§3-5</td><td>公式上限は 32KiB だが、1,000 クレジット下で使い切ると全タスクの入力が底上げされるため、公式より厳しい 12KB を採用</td></tr>
+    <tr><td><b>2. 軸パック＋ロードマニフェスト</b></td><td>docs/ を base（基盤）／packs（4軸＋横断技術層）／manifests（作業別の読む順目録）の3層に分割。スキルとプロンプトの Context でマニフェストを指定</td><td>§3-1、§3-5、§4</td><td>全部を AGENTS.md に寄せると肥大化するため、基盤の要点のみ AGENTS.md に残し、残りは docs/ へ退避</td></tr>
+    <tr><td><b>3. 二段検証</b>（自分の3点照合＋独立確認役。高 stakes は格上げ）</td><td>一段目 = scripts/verify/ の機械検証＋3点照合（全タスク必須）。二段目 = 読み取り専用プロファイル（highstakes）で別モデルを確認役に</td><td>§3-4、§5 プロンプト5、§11</td><td>全タスクに二段目をかけると消費が倍増するため、二段目は高 stakes 限定に絞った</td></tr>
+    <tr><td><b>4. 前提確認ルール</b>（事実前提は一次情報で1回確認）</td><td>docs/base/verified-facts.md に確認日・出典・有効期限つきで台帳化。未確認は「要確認」と出力させる</td><td>§3-5、§7-2</td><td>毎回検索すると消費が増えるため、確認結果を台帳にキャッシュし、有効期限内は再検索しない形に調整</td></tr>
+    <tr><td><b>5. 枠のポートフォリオ管理</b></td><td>モデル階層（Luna／Sol／Astra）の使い分け＋残量確認（/status・使用状況ダッシュボード）＋期限つき枠の前倒し活用</td><td>§8、§9</td><td>元の運用は複数プール前提だが、ここでは単一の共有プールのため「Dots 無料期間（〜2027-01-13）の前倒し活用」と「月末の残余を検証へ前倒し投入」に読み替えた</td></tr>
+    <tr><td><b>6. ツール棚卸し＋月次最適化ループ</b></td><td>週次は一次情報のみの確認、月次は5軸レビュー。自動化する場合は Scheduled tasks（Luna 固定＋停止条件）。実装は人間の承認後</td><td>§4、§6（Phase 4）</td><td>無人定期実行自体がクレジットを消費するため、棚卸しは人間トリガを基本形とした</td></tr>
+    <tr><td><b>7. リサーチファースト</b></td><td>Plan mode の Phase 0（調査・比較）＋ docs/decisions/（ADR に比較結果と採用理由を記録）</td><td>§4、§5 プロンプト4</td><td>広い Web 調査まで Codex にさせると入力が膨らむため、一般調査は ChatGPT 通常チャット等で済ませ、Codex には適用設計から渡す切り分けを追加</td></tr>
+  </table>
+
+  <h3>13-2. クレジット抑制の再検討で現行案から変えた箇所</h3>
+  <table>
+    <tr><th style="width:22%">箇所</th><th style="width:32%">変更前 → 変更後</th><th>理由</th></tr>
+    <tr><td>配分表（§9）</td><td>構築 100 → <b>50</b>、定型 150 → <b>100</b>、Scheduled／Dots 枠 <b>50 を新設</b>、バッファ 100 → <b>200</b></td><td>初期過大投資の圧縮、Luna 前提化、無人実行の消費を可視化して上限を切る、超過課金（既定で上限なし）への安全余裕</td></tr>
+    <tr><td>構築フェーズ（§6・§9）</td><td>Phase 1 は検証スクリプトのみ → <b>スキル1本を含め 30〜40 で開始</b>。Phase 2 は「1週目に整備」→「初回タスクと同時」</td><td>使わない部品の先行生成で枠を食わないため</td></tr>
+    <tr><td>モデル既定（§9）</td><td>日常タスクを Sol 前提 → <b>作業種別で Luna／Sol／Astra を既定分離</b>し格上げ条件を明記</td><td>定型処理まで Sol で回すと単価差（Luna は Sol の 1/20）ぶん溶けるため</td></tr>
+    <tr><td>サブエージェント（§3-1・§9）</td><td>並列委任を機能として紹介 → <b>原則 直列1本、並列は最大2</b> を明記</td><td>並列数ぶん基礎コンテキストが重複課金されるため</td></tr>
+    <tr><td>Plan mode（§4）</td><td>「複雑なタスクで使用」→ <b>使う／使わないの線引き</b>を明記</td><td>計画フェーズ自体も1ターン分を消費するため</td></tr>
+    <tr><td>Scheduled tasks（§9）</td><td>棚卸しの定期実行を推奨 → <b>頻度は週次／月次まで、Luna 固定、停止条件必須、無価値タスクは無効化</b></td><td>無人実行の放置は共有プールを静かに枯渇させるため</td></tr>
+    <tr><td>超過課金の安全弁（§9）</td><td>注意喚起のみ → <b>overage limit = 0 の設定依頼</b>を運用ルール化</td><td>既定では枯渇しても止まらず契約課金に流れるため</td></tr>
+  </table>
+  <p class="small">変えなかったもの: ハーネスの骨格（AGENTS.md ＋ config.toml ＋ MCP ＋ Skills ＋ Scheduled tasks ＋ サブエージェント）、初期スキル4本の構成、Phase 制そのもの、Dots の前提（こちらの環境で未有効化のため接続不可）は、再検討でも妥当と判断して維持した。削減効果の数値は改訂調査の推定であり実測ではない（§12）。</p>
+</section>
+
 <footer>
-  ChatGPT Enterprise × Codex ハーネス構築レポート ／ 確認日 2026-12-15 ／ 本レポートは公開情報に基づく設計提案であり、自社契約・テナント設定の確認事項（§12）を含みます。
+  ChatGPT Enterprise × Codex ハーネス構築レポート ／ 確認日 2026-12-15 ／ 改訂日 2026-12-15（§13 追加・§9 配分改訂・クレジット抑制策の明文化）／ 本レポートは公開情報に基づく設計提案であり、自社契約・テナント設定の確認事項（§12）を含みます。
 </footer>
 
 </div>
