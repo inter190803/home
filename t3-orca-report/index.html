@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 Code と Orca — Antigravity をスマホから触るための調査レポート</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2330; --muted:#5b6472; --line:#e2e6ec;
+    --accent:#2563eb; --accent-soft:#eaf1fe; --good:#0f7b4d; --good-soft:#e6f5ec;
+    --warn:#9a6a00; --warn-soft:#fdf3d7; --bad:#b3261e; --bad-soft:#fdecea;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:var(--radius);
+    padding:32px 28px;margin-bottom:20px}
+  header.hero h1{margin:0 0 10px;font-size:1.65rem;line-height:1.4}
+  header.hero p{margin:0;opacity:.92;font-size:.98rem}
+  header.hero .meta{margin-top:14px;font-size:.82rem;opacity:.8}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;margin-bottom:20px}
+  h2{font-size:1.3rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent-soft);line-height:1.45}
+  h3{font-size:1.08rem;margin:22px 0 8px;line-height:1.5}
+  h3:first-of-type{margin-top:6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:1.4em}
+  li{margin:5px 0}
+  a{color:var(--accent);word-break:break-all}
+  code{background:#eef1f5;border-radius:5px;padding:.08em .4em;font-size:.88em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+  .conclusion{background:var(--accent-soft);border:1px solid #c9dcfb;border-radius:10px;padding:16px 18px;margin:12px 0}
+  .conclusion strong.lead{display:block;font-size:1.05rem;margin-bottom:6px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.12em .7em;
+    vertical-align:.12em;margin-right:.35em;white-space:nowrap}
+  .b-conf{background:var(--good-soft);color:var(--good);border:1px solid #bfe3cf}
+  .b-prac{background:#eef4ff;color:#2b4c9b;border:1px solid #cfddfb}
+  .b-unk{background:var(--warn-soft);color:var(--warn);border:1px solid #ecd9a0}
+  .legend{font-size:.85rem;color:var(--muted)}
+  .tablewrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;min-width:560px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f0f3f8;font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.c,th.c{text-align:center}
+  .ok{color:var(--good);font-weight:700}
+  .mid{color:var(--warn);font-weight:700}
+  .ng{color:var(--bad);font-weight:700}
+  .note{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:.93rem}
+  .warnbox{background:var(--bad-soft);border:1px solid #f3c1bd;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:.93rem}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps li{counter-increment:step;position:relative;padding-left:2.4em;margin:12px 0}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;
+    background:var(--accent);color:#fff;border-radius:50%;text-align:center;line-height:1.7em;font-weight:700;font-size:.9rem}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:8px}
+  @media (max-width:640px){
+    body{font-size:15px}
+    header.hero{padding:24px 18px}
+    header.hero h1{font-size:1.35rem}
+    section.card{padding:20px 16px}
+    table{font-size:.84rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>T3 Code と Orca — Antigravity をスマホから触るための調査レポート</h1>
+  <p>自宅PC（Zorin OS / Intel N100 / メモリ約12GB）にツールを導入し、Antigravity（<code style="background:rgba(255,255,255,.18);color:#fff">agy</code>）を Pixel 10 Pro から遠隔操作・監視・承認する構成を想定した調査結果。</p>
+  <div class="meta">調査基準日: 2026年12月15日 ／ 情報区分: <span class="badge b-conf">確定情報</span>公式の一次情報で確認 <span class="badge b-prac">実践者の知見</span>検証記事・Issue 等 <span class="badge b-unk">未確認</span>裏取りできなかった事項</div>
+</header>
+
+<section class="card">
+  <h2>概要 — 結論を先に</h2>
+  <div class="conclusion">
+    <strong class="lead">第1候補は T3 Code。既存の直接 agy 運用を「置き換える」のではなく、スマホからの監視・承認・並列作業を担う「補完レイヤー」として入れるのが安全で効果的。</strong>
+    T3 Code は Antigravity を汎用ターミナルで包むだけの暫定対応ではなく、Google 公式の Antigravity ACP エージェントを直接駆動する<strong>公式サポート</strong>を備える<span class="badge b-conf">確定情報</span>。軽量なヘッドレス常駐、Linux の OOM 保護、Tailscale 併用、Android のプッシュ通知まで揃い、N100 / 12GB 環境との適合度が高い。Orca も Antigravity・Linux・スマホに対応する強力なツールだが、真価は PC デスクトップ上の重厚な IDE 体験にあり、本構成の主目的（自宅サーバー×スマホ遠隔操作）にはオーバースペックになりやすい。
+  </div>
+  <ul>
+    <li><strong>スマホからほぼ一通りの操作ができる</strong>: 新規タスク投入、実行状況の監視、追加指示、ツール実行の承認／拒否、差分確認、コミットまで（T3 Code × Antigravity）。</li>
+    <li><strong>ただしプッシュ通知には条件がある</strong>: Tailscale 直結のみではバックグラウンド通知が届かず、公式リレーの T3 Connect の併用が必要。</li>
+    <li><strong>共存は可能だが境界がある</strong>: T3 Code は Antigravity の認証を既存 CLI とは別プロファイルで管理し、既存の <code>agy</code> ログインを壊しにくい一方、同じリポジトリを直接 agy と同時に触ると編集が衝突するため、T3 Code 側は Worktree 分離が前提になる。</li>
+    <li><strong>導入時の必須の安全策</strong>: 権限モードの初期値は <code>Full access</code> のため、導入直後に <code>Supervised</code> 等へ変更すること。テレメトリ無効化（<code>DO_NOT_TRACK=1</code>）も合わせて行う。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>T3 Code とは何か</h2>
+  <p><span class="badge b-conf">確定情報</span>開発元は <strong>Ping Labs / T3 Tools, Inc.</strong>（Theo Browne 氏ら）。公式リポジトリは <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a>、公式サイトは <a href="https://t3.codes/">t3.codes</a>。ソースコードは <strong>MIT ライセンス</strong>のオープンソース（名称・ロゴ等の商標は対象外）。<span class="badge b-prac">実践者の知見</span>2026年12月9日時点で GitHub スター数は93,900件超、フォーク16,000件超と報告されている。</p>
+  <h3>位置づけ: エージェントを束ねる「制御プレーン」</h3>
+  <p><span class="badge b-conf">確定情報</span>T3 Code 自体は AI モデルでも実行ハーネスでもなく、既存のエージェント CLI を裏側で制御する<strong>制御プレーン（control plane）</strong>。ホスト（PC／サーバー）側で T3 Code サーバーが常駐し、エージェントプロセス・ファイル読み書き・Git（Worktree）・ターミナルをすべて実行する。クライアントはデスクトップアプリ、Web アプリ、そして<strong>ネイティブモバイルアプリ（iOS / Android）</strong>の3形態があり、同一ホスト上の同じスレッドをリアルタイム同期して操作できる。スマホはあくまでリモコンであり、ホストPCがスリープまたは停止すると作業も止まる。</p>
+  <h3>料金</h3>
+  <p><span class="badge b-conf">確定情報</span><strong>T3 Code 本体は完全無料</strong>。AI トークンの転売は行わず、手元の既存サブスクリプションや API キーをそのまま使う <strong>BYOS（Bring Your Own Subscription）</strong> 方式。公式リモート接続の T3 Connect も<strong>ホストPC 3台まで無料</strong>（スマホやブラウザは台数に数えない）。4台以上は有料の T3 Chat アカウント連携で拡張（Pro 10台、Premier 100台）。LAN や Tailscale 直結のみなら T3 Connect 自体が不要。</p>
+  <h3>対応 OS と導入方法</h3>
+  <p><span class="badge b-conf">確定情報</span>macOS、Windows（WSL 対応）、Linux（x64 / ARM64）に対応。Linux では、ヘッドレス常駐向けの CLI 導入（<code>curl -fsSL https://t3.codes/install.sh | sh</code> で <code>~/.local/bin/t3</code> を導入）と、デスクトップアプリ導入（Debian/Ubuntu 系は <code>.deb</code>、ほか AppImage、Arch の AUR、Nix）の2系統がある。</p>
+  <h3>対応エージェント</h3>
+  <p><span class="badge b-conf">確定情報</span>組み込みプロバイダは <strong>Codex、Claude、Grok Build（旧 Cursor を含む）、Antigravity、OpenCode、Kiro、Pi、Muse Code、fx</strong> の9種に加え、<strong>ACP（Agent Client Protocol）拡張</strong>で GitHub Copilot 等の ACP 準拠エージェントも追加できる。ローカル LLM でのコーディング実行には注力していない（スレッドタイトル生成などの軽量用途では Ollama 等の OpenAI 互換エンドポイントを設定可能）。</p>
+</section>
+
+<section class="card">
+  <h2>T3 Code の Antigravity 対応の実態</h2>
+  <div class="conclusion">
+    <strong class="lead">汎用ターミナルでラップするだけの暫定対応ではなく、公式サポートである。</strong>
+    Google 公式の Antigravity ACP エージェントを直接駆動する<span class="badge b-conf">確定情報</span>（出典: 公式の Antigravity Provider ドキュメント）。公式 FAQ も、Antigravity 等の利用が「利用規約の範囲内」であると明言している。
+  </div>
+  <h3>実行バイナリと要件</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span>必要な Antigravity のバージョンは <strong>1.5.1 以上（1.5.22 以上を推奨）</strong>。</li>
+    <li><span class="badge b-conf">確定情報</span>PATH 上に互換性のある <code>agy</code> があればそれを優先使用。見つからない場合は T3 Code が管理するランタイム（空きディスク容量 <strong>1.25 GiB 以上</strong>、Linux x64/ARM64 の glibc/musl 対応）を自動ダウンロードする。設定で <code>Binary path</code> を明示して特定のバイナリに固定も可能。</li>
+  </ul>
+  <h3>認証方式（4種）</h3>
+  <ol>
+    <li><strong>Google account</strong>: 個人 Google アカウントでのブラウザサインイン。リモート環境では、Google の完了画面の一時コード／URL を T3 Code へ貼り付ける Remote sign-in に対応。</li>
+    <li><strong>Gemini Enterprise</strong>: ブラウザサインイン＋GCP プロジェクト＋ロケーション。</li>
+    <li><strong>Gemini API key</strong>: API キー（ブラウザ不要。<code>settings.json</code> とは別領域に保存され、環境変数 <code>GEMINI_API_KEY</code> で暗黙に上書きされない）。</li>
+    <li><strong>Agent Platform / Vertex AI</strong>: API キーまたは ADC。</li>
+  </ol>
+  <h3>既存設定（スキル・ルール・MCP）の引き継ぎ</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span>プロジェクトスキル（<code>.gemini/skills</code> → <code>.agents/skills</code> → <code>.agent/skills</code> の優先順）、グローバルスキル（<code>~/.gemini/config/skills</code> 等）、グローバルルール（<code>~/.gemini/AGENTS.md</code>、<code>~/.gemini/GEMINI.md</code>、<code>~/.gemini/config/rules</code>）、グローバル MCP サーバー（<code>~/.gemini/config/mcp_config.json</code>、新規セッション開始時に最大10秒の起動待機あり）を引き継ぐ。</li>
+  </ul>
+  <h3>機能面と制限事項</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span>利用可能モデルはアカウントの契約枠に含まれるモデル（Gemini 4 系に加え、プランに含まれる場合は Claude / GPT モデルも選択可）と、思考レベル（Thinking Level）。</li>
+    <li><span class="badge b-conf">確定情報</span>スレッド内コマンドは <code>/plan</code>、<code>/compact</code>（ランタイム対応時）、<code>/clear</code>、<code>/goal &lt;objective&gt;</code> に対応。ただし <code>/goal</code> の <code>pause</code> / <code>resume</code> / <code>clear</code> は<strong>未対応</strong>（<code>Stop</code> で中断し、エージェントへ目標停止を明示指示する必要がある）。</li>
+    <li><span class="badge b-conf">確定情報</span><code>~/.gemini/config/mcp_config.json</code> にサーバー一覧がある場合、Antigravity はスレッドタイトルやコミットメッセージを生成しない仕様のため、T3 Code 側で他の利用可能なプロバイダへフォールバックする。</li>
+    <li><span class="badge b-conf">確定情報</span>起動時にワークスペース内に空の <code>.gemini/skills</code> と <code>.agents/skills</code> を自動作成する（Git 未追跡）。</li>
+    <li><span class="badge b-conf">確定情報</span>権限モードの癖: <code>Auto</code> モードはサインインアカウントが対応している場合のみ有効（非対応なら <code>Supervised</code> にフォールバック）。<strong><code>Full access</code> モードでも Antigravity 独自のネイティブ承認プロンプトが表示される場合がある</strong>。</li>
+  </ul>
+  <div class="note"><span class="badge b-prac">実践者の知見</span><strong>利用枠表示の注意点</strong>: 公式ドキュメント上は Google サインイン＋Antigravity 1.5.22 以上で <code>agy usage</code> 経由の残量表示に対応するとされているが、GitHub Issue（#34327、#49720）や日本語の検証記事では、Linux の GNOME Keyring 連携や <code>Binary path</code> 手動指定時に残量表示が「Sign in with Google」のまま出ない事象が複数報告されており、改善途上にある。</div>
+</section>
+
+<section class="card">
+  <h2>Orca とは何か</h2>
+  <p><span class="badge b-conf">確定情報</span>開発元は <strong>Lovecast Inc. d/b/a Stably AI</strong>（Y Combinator 支援、サンフランシスコ拠点）。公式サイトは <a href="https://orca.dev/">orca.dev</a>、リポジトリは <a href="https://github.com/stablyai/orca">stablyai/orca</a>。<strong>無料・オープンソース（MIT ライセンス）</strong>。法人向けの Orca Enterprise や MDM 設定もあるが、その具体的な料金体系は<span class="badge b-unk">未確認</span>。</p>
+  <h3>位置づけ: 全部載せの開発環境（ADE）</h3>
+  <p><span class="badge b-conf">確定情報</span>Electron ベースの「<strong>ADE（Agent Development Environment）</strong>」デスクトップアプリが中核。Git Worktree の並列管理、Monaco コードエディタ、GitHub 風の行単位インライン Diff 注釈、内蔵ブラウザ（Design Mode）、GitHub/Linear/Jira 連携、Slack/GitHub/Linear 経由で動く Orca Bots までを1つのアプリに統合する設計。</p>
+  <h3>対応 OS とヘッドレス運用</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span>macOS（13.4+）、Windows（x64/ARM64、WSL 対応）、Linux（x64/ARM64）に対応。Linux では AppImage、<code>.deb</code>、<code>.rpm</code> に加え、GTK/X11/Xvfb 不要の<strong>ヘッドレス専用サーバーパッケージ</strong>（<code>orca-server-linux-*.tar.gz</code>、約60MB、glibc 2.28+）が公式配布されている。</li>
+    <li><span class="badge b-conf">確定情報</span>Linux では GNOME 標準スクリーンリーダー <code>orca</code> と名前が衝突するため、CLI コマンド名は <strong><code>orca-ide</code></strong> になる（例: <code>orca-ide serve</code>）。</li>
+    <li><span class="badge b-conf">確定情報</span>ヘッドレス運用向けに Node サーバー（<code>orcad</code> / <code>orca-ide serve</code>）と systemd ユーザーサービス登録（<code>orca-ide serve service install</code>）を備え、Linux では cgroup v2 を使ったターミナル単位のメモリ上限（<code>ORCA_TERMINAL_MEMORY_MAX</code>）も設定できる。</li>
+  </ul>
+  <h3>対応エージェントと Antigravity 対応</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span>任意の CLI エージェントをターミナル実行できる設計で、公式プリセットだけでも <strong>35種以上</strong>（Claude Code、Codex、Antigravity、Gemini、Muse Code、Grok、GitHub Copilot CLI、OpenCode、Pi、Cursor CLI、Aider、Cline、Kiro、Devin、Qwen Code 等）。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>Antigravity は公式サポートあり</strong>: Google 公式の <code>agy</code> CLI を直接起動・統合する。ただし Orca 自体は <code>agy</code> を自動同梱せず、ホスト側にインストール・サインイン済みの <code>agy</code> を認識する形。対応機能は、セットアップ補助、フック、ステータス検知、利用枠表示（<code>agy -p /usage</code>）、構造化チャット（Chat UI）、複数アカウント切替、ローカル supervised workers、IDE/2.0 会話の CLI 継続。</li>
+    <li><span class="badge b-conf">確定情報</span>Linux 固有の注意: 複数 Antigravity アカウント切替は、Linux デスクトップではシステムキーリング（Secret Service）＋ <code>secret-tool</code>（<code>libsecret-tools</code>）とアンロック済みキーリングが必要で、並列同時利用ではなく1マシン1ログインの切替動作。また Chat UI の Antigravity サインインは CLI のアカウント切替とは別管理。</li>
+    <li><span class="badge b-conf">確定情報</span>権限設定の注意: Orca は既定で各エージェントに権限バイパスフラグ（Yolo 相当）を渡して起動する設計のため、手動承認にしたい場合は <code>Settings → Agents → Agent Permissions</code> で <code>Manual</code> へ変更する必要がある。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>スマホでできること／できないこと</h2>
+  <p>Pixel 10 Pro（Android）のネイティブアプリから、自宅PC上の Antigravity セッションを操作する場合の一覧。T3 Code を中心に、Orca との対比も示す。</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>操作カテゴリ</th><th>T3 Code × Antigravity</th><th>Orca × Antigravity</th></tr>
+    <tr><td><strong>新規タスク投入</strong></td><td><span class="ok">○</span> 新規スレッド、モデル選択、Worktree 切替、音声入力、添付可</td><td><span class="ok">○</span> Git worktree ワークスペース作成、チャット開始可。非 Git フォルダの作成は制約あり</td></tr>
+    <tr><td><strong>プロジェクト追加</strong></td><td><span class="ok">○</span> ローカルフォルダ指定、新規 Git リポ作成、GitHub クローン可</td><td><span class="mid">△</span> 既存リポ配下のワークスペース作成は確認済み。新規リポ登録のスマホ可否は<span class="badge b-unk">未確認</span></td></tr>
+    <tr><td><strong>実行状況・ログ監視</strong></td><td><span class="ok">○</span> Working 一覧、ツールログ、サブエージェント読取専用、ホスト負荷警告</td><td><span class="ok">○</span> ステータス監視、チャット／ターミナル出力確認</td></tr>
+    <tr><td><strong>追加指示・途中介入</strong></td><td><span class="ok">○</span> 追加入力、Stop 中断、スレッド途中での別モデル切替可</td><td><span class="ok">○</span> チャット返信、ターミナル入力可</td></tr>
+    <tr><td><strong>ツール実行の承認／拒否</strong></td><td><span class="ok">○</span> 権限モード別の承認カード、フィードバック付き拒否、サブエージェント承認の集約</td><td><span class="mid">△</span> ターミナル経由の対話応答は可能だが、Chat UI／Antigravity での専用承認カードの仕様は<span class="badge b-unk">未確認</span></td></tr>
+    <tr><td><strong>差分（diff）確認</strong></td><td><span class="ok">○</span> ファイル別・ターン別差分確認、確認済みチェック可（色付け不具合の報告あり）</td><td><span class="ok">○</span> 差分閲覧可（やや見にくく、行単位インライン注釈は不可）</td></tr>
+    <tr><td><strong>Git 操作（Commit / PR）</strong></td><td><span class="ok">○</span> Commit 等が可能（確認なしで即コミットされる点に注意）</td><td><span class="mid">△</span> コミット履歴・PR 確認は実践者報告あり。スマホからの Commit/Push 可否は<span class="badge b-unk">未確認</span></td></tr>
+    <tr><td><strong>統合ターミナル操作</strong></td><td><span class="ok">○</span> Worktree フォルダでシェル起動、矢印／Esc／貼付キー付き</td><td><span class="ok">○</span> リモート端末のターミナル表示・操作可</td></tr>
+    <tr><td><strong>プッシュ通知</strong></td><td><span class="ok">○</span> 完了・失敗・承認待ち＋Android 16 Live Updates（<strong>T3 Connect 必須</strong>）</td><td><span class="ok">○</span> APNs/FCM 対応（構造化チャット完了時は未読マークのみの記載あり）</td></tr>
+    <tr><td><strong>ホスト保守・CLI 初期導入</strong></td><td><span class="ng">×</span> PC／SSH 必須（<code>t3 service install</code>、linger 設定、CLI 導入等）</td><td><span class="ng">×</span> PC／SSH 必須（<code>orca-ide serve</code>、<code>agy</code> 導入・初期サインイン等）</td></tr>
+    <tr><td><strong>本格的な編集・詳細レビュー</strong></td><td><span class="ng">×</span> PC 推奨</td><td><span class="ng">×</span> Monaco エディタ、行単位インラインレビュー、Design Mode は PC 専用</td></tr>
+  </table>
+  </div>
+
+  <h3>T3 Code の項目別詳細</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>項目</th><th class="c">可否</th><th>詳細・仕様</th></tr>
+    <tr><td><strong>新規タスクの開始</strong></td><td class="c"><span class="ok">可能</span></td><td>新規スレッド作成、プロジェクト追加（ローカルフォルダ指定・新規 Git リポ作成・GitHub クローン）、プロバイダ／モデル／Thinking Level 選択、<code>New worktree</code> 切替、テキストおよびオンデバイス音声入力、画像/PDF/テキスト/音声の添付（音声1ファイル 20MiB・1メッセージ計 50MiB 上限）。<span class="badge b-conf">確定情報</span><span class="badge b-prac">実践者の知見</span></td></tr>
+    <tr><td><strong>実行状況・ログの確認</strong></td><td class="c"><span class="ok">可能</span></td><td>スレッド一覧で <code>Working</code>／完了を一覧監視可能。チャット出力、ツール呼び出しログ、Antigravity サブエージェントの作業状況（<code>Work</code> 画面で読み取り専用）、<code>Usage</code>（利用枠）、ホスト Linux のメモリ/CPU/ディスク警告ピル確認と高負荷エージェントの強制停止に対応。<span class="badge b-conf">確定情報</span><span class="badge b-prac">実践者の知見</span></td></tr>
+    <tr><td><strong>追加指示の送信</strong></td><td class="c"><span class="ok">可能</span></td><td>実行後の追加入力、キュー送信・ステアリング、同一スレッド途中での別プロバイダ／モデルへの切替（Context handoff）、<code>Stop</code> による中断、スレッド長押しからの別マシン移動。<span class="badge b-conf">確定情報</span></td></tr>
+    <tr><td><strong>ツール実行の承認／拒否</strong></td><td class="c"><span class="ok">可能</span></td><td>権限モード（<code>Supervised</code> / <code>Auto-accept edits</code> / <code>Auto</code> / <code>Full access</code>）に応じ、チャット内に承認カードが表示される。承認・拒否のほか、承認待ち中に返信してフィードバック付きで拒否も可能。サブエージェントの承認要求も親スレッドに集約される。<span class="badge b-conf">確定情報</span></td></tr>
+    <tr><td><strong>生成物・差分（diff）の確認</strong></td><td class="c"><span class="ok">可能</span><br>（一部制約）</td><td><code>Review changes</code> で変更行数とファイル単位の差分（最終ターン・指定ターン・未コミット分）を確認し、確認済みチェックを付けられる。Git メニューから <code>Commit</code>、内蔵ターミナル操作、ホストのブラウザプレビュー配信と <code>Open on this device</code> にも対応。注意: <code>Commit</code> は確認なしで AI 生成メッセージにより即コミットされる。また Android では差分・コードブロックのシンタックスハイライト欠如や、読み込み時の一瞬の白紙表示などの UI 不具合報告がある。<span class="badge b-conf">確定情報</span><span class="badge b-prac">実践者の知見</span></td></tr>
+    <tr><td><strong>完了通知</strong></td><td class="c"><span class="ok">可能</span><br>（条件付き）</td><td>完了・失敗・承認待ち・入力待ちのプッシュ通知、さらに Android 16 以降の <code>Agent Live Updates</code>（ロック画面等のリアルタイム進捗表示、完了後最大15分維持）に対応。<strong>重要条件</strong>: バックグラウンドのプッシュ通知には T3 Connect サインイン＋ホスト側 <code>Publish agent activity</code> 有効化が必須（Tailscale/LAN 直結のみでは届かない）。Android 7.0+・Google Play 開発者サービス必須。<span class="badge b-conf">確定情報</span></td></tr>
+    <tr><td><strong>複数エージェントの並行管理</strong></td><td class="c"><span class="ok">可能</span></td><td>1つのモバイル画面で複数プロジェクト・複数スレッド（Worktree 分離）を並列起動・監視・承認でき、Antigravity と Claude Code / Codex 等を並走させられる。<span class="badge b-prac">実践者の知見</span></td></tr>
+  </table>
+  </div>
+
+  <h3>スマホからはできず、PC（または SSH）が必要なこと</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span><strong>ホストの稼働維持と OS 管理</strong>: PC 本体の起動・スリープ防止、<code>t3 service install</code>、<code>loginctl enable-linger</code>、<code>t3 service protect</code>、<code>sudo t3 browser setup</code>、<code>t3 doctor</code>（DB 容量回収）などの保守作業。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>プロバイダ CLI の新規導入・初期構成</strong>: プロバイダ有効化や CLI インストール自体はホスト側（Web またはデスクトップ）で行う設計。ただし Antigravity は導入済みならモバイルからサインイン可能。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>ローカルポートフォワーディング</strong>: リモートホストのポートをローカル <code>localhost</code> へ転送する機能はデスクトップアプリ向け（モバイルはストリーミング表示または <code>Open on this device</code>）。</li>
+    <li><span class="badge b-prac">実践者の知見</span><strong>本格的なコード編集・大規模 Diff の精査</strong>: 画面サイズとカラー表示不具合の観点から、外出先は「タスク投入・進捗監視・承認解除・簡易確認」に割り切り、本格的な精査や手直しは PC で行う運用が推奨されている。</li>
+  </ul>
+
+  <h3>Orca のスマホ対応と T3 Code との差</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span><strong>専用ネイティブアプリあり</strong>: iOS および Android（Google Play および直接 APK 配布）向けに Orca Mobile（Expo / React Native ベース）が提供されている。ただしヘッドレスのサーバー単体インストールには Web クライアント・ブラウザペイン・音声入力が付属しない。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>接続方式</strong>: ホスト側で QR コード／ペアリング URL を発行し、WebSocket RPC（ポート 6768）で接続。Tailscale / LAN 直結が基本で、Orca Relay 経由にも対応。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>プッシュ通知</strong>: APNs / FCM 経由に対応（ホスト側で無効化可能。タイトル・本文・遷移 ID がゲートウェイを通る）。ただし公式ドキュメント上、構造化チャットのターン完了時は未読マークのみでシステム通知・音が鳴らないとの記載がある。</li>
+    <li><span class="badge b-prac">実践者の知見</span>スマホからワークスペース作成、進捗確認、追加指示、差分確認、コミット履歴・PR 確認まで可能と報告される一方、「差分はスマホ画面ではやや見にくく、Orca 最大の強みである GitHub 風の<strong>行単位インラインレビュー指示はスマホからはできない</strong>」と指摘されている。モバイルからのワークスペース作成は Git worktree 前提（非 Git フォルダ非対応）との Issue 報告もある。</li>
+  </ul>
+  <div class="note"><strong>両者の性格の差</strong>: T3 Code は「デスクトップ・Web・モバイルが対等な、軽量・リモートファーストの管制パネル」。Android 16 Live Updates、複数ルートの自動フェイルオーバー、スレッド途中でのモデル切替、Linux OOM 保護とモバイルからの高負荷エージェント強制停止など、スマホ起点の遠隔運用を作り込んでいる。Orca は「PC 上で複数エージェントを並走させ、エディタ・行単位 Diff 注釈・内蔵ブラウザ・ボット連携まで完結させる重厚なデスクトップ ADE」が主役で、モバイルはそのコンパニオン（監視・返信・簡易操作）という位置づけが強い。</div>
+</section>
+
+<section class="card">
+  <h2>Zorin OS への導入と、既存の直接 agy 運用との共存</h2>
+  <h3>インストール手順の要点（Zorin OS 向け）</h3>
+  <p><span class="badge b-conf">確定情報</span>Zorin OS は Ubuntu ベースのため、ヘッドレス常駐運用なら CLI 導入が最も軽量で確実。</p>
+  <ol class="steps">
+    <li><code>curl -fsSL https://t3.codes/install.sh | sh</code> で <code>~/.local/bin/t3</code> を導入（デスクトップ画面も使いたい場合は <code>.deb</code> を <code>sudo apt install ./T3-Code-*.deb</code> で導入）。</li>
+    <li><code>sudo loginctl enable-linger "$(id -un)"</code> を実行する。ログアウト後も systemd ユーザーサービスを動かし続けるための必須設定（<strong>root ユーザーでの実行は厳禁</strong>）。</li>
+    <li><code>t3 service install</code> で systemd ユーザーユニット（<code>t3code.service</code>）を登録・起動する。</li>
+    <li><code>t3 up</code>（T3 Connect を使う場合）または <code>t3 up --lan</code> ＋ <code>t3 pair</code>（Tailscale/LAN 直結の場合）でスマホと接続する。</li>
+    <li><strong>N100 / メモリ約12GB 環境の必須対策</strong>: <code>t3 service protect</code> を実行し、<code>t3 service restart</code> で反映させる。これにより Linux の OOM killer から T3 サーバー本体（およびオプションで Tailscale と SSH）を保護できる。</li>
+  </ol>
+  <h3>共存可否と干渉ポイント（4点）</h3>
+  <p><span class="badge b-conf">確定情報</span><strong>共存は可能</strong>だが、以下の運用境界に注意が必要。</p>
+  <ol>
+    <li><strong>認証プロファイルの分離</strong>: T3 Code は Antigravity のサインイン状態を既存の端末 CLI や IDE とは<strong>別プロファイル</strong>で管理する。実践者の検証でも <code>~/.gemini</code> のログインを直接上書きせず、<code>~/.t3/userdata/providers/antigravity/...</code> 配下に独立保持することが確認されている。既存の <code>agy</code> ログインを壊すリスクは低い一方、初回は T3 Code 側で別途サインインが必要。</li>
+    <li><strong>バイナリパスの解決</strong>: 既存の <code>agy</code> が標準 PATH 外（<code>~/.local/share/antigravity/</code> 等）にある場合、そのままでは T3 Code が認識せず、1.25 GiB 超の管理ランタイムを別途落とすか Not found になる。既存 CLI を流用したい場合は <code>Settings → Providers → Antigravity</code> の <code>Binary path</code>（または <code>~/.t3/userdata/settings.json</code>）に実行パスを明示する。</li>
+    <li><strong>ファイル競合とクォータ共有</strong>: 同じリポジトリの同一ディレクトリを、直接 <code>agy</code> と T3 Code（Current checkout）で同時に触ると編集が衝突する。T3 Code 側は必ず <strong><code>New worktree</code> モード</strong>で分離運用すべき。また同じ Google AI Pro アカウントを使う以上、5時間／週間の利用枠は共通プールから消費される。</li>
+    <li><strong>セッション共有の非互換</strong>: <span class="badge b-unk">未確認</span>直接起動した既存の <code>agy</code> headless セッション（<code>agy remote-control</code> 等）を T3 Code 側へリアルタイム取り込み・相互同期できる機能は、公式ドキュメント上に記載がない（既存セッションのインポート対象として明記されているのは Claude、Codex、Pi のみ）。</li>
+  </ol>
+  <div class="note"><span class="badge b-conf">確定情報</span><strong>メモリ・ブラウザ機能の注意</strong>: T3 Code の内蔵ブラウザプレビューを初めて開くと約120MB の headless Chromium が入り、Ubuntu 23.10+ 系では <code>sudo t3 browser setup</code>（AppArmor プロファイル設定）が必要になる。メモリ12GB の N100 環境では並列スレッド数を欲張りすぎない設計が安全で、負荷過多時にはモバイル側の警告ピルから高負荷エージェントを個別に強制停止できる。</div>
+</section>
+
+<section class="card">
+  <h2>セキュリティ — 接続方式と認証情報の扱い</h2>
+  <h3>接続方式（T3 Code）</h3>
+  <p><span class="badge b-conf">確定情報</span>スマホ⇔自宅PCの接続は、<strong>① T3 Connect（公式中継）</strong>と<strong>② Tailscale / LAN 直接ペアリング（自己ホスト）</strong>の両方に対応し、<strong>完全併用（マルチ・ルート自動切替）が可能</strong>。</p>
+  <ul>
+    <li><strong>T3 Connect</strong>: ホスト側で <code>cloudflared</code> による外向きトンネル（TCP/UDP 7844）を張り、T3 リレーが接続を仲介する。ルーターのポート開放や SSH 公開は不要。注意点として、ホストで Tailscale の Exit Node を使っている場合、外向き7844番ポートが遮断されると接続不能になる。</li>
+    <li><strong>Tailscale 直結</strong>: MagicDNS＋HTTPS 証明書を使った <code>t3 serve --tailscale-serve</code> / <code>t3 pair --tailscale</code>、あるいは <code>t3 up --lan</code> ＋ <code>t3 pair</code> で Tailscale IP へ直結できる。Android アプリでは接続ルートの優先順位を設定でき、「LAN → Tailscale → T3 Connect」の順に並べると、自宅・Tailscale 接続時は直接通信し、つながらないときだけ T3 Connect へフォールバックする。</li>
+    <li><strong>トレードオフ</strong>: Tailscale 直結のみ（T3 Connect 不使用）では、スマホがバックグラウンドのときの<strong>プッシュ通知が動かない</strong>。</li>
+  </ul>
+  <h3>認証方式（T3 Code）</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span><strong>T3 Connect</strong>: アカウント認証に加え、ホスト側で <code>Require approval for new devices</code> をオンにすると、新端末ごとに10分間有効な認証コードの承認を必須化でき、いつでも端末を失効（Revoke）できる。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>直接ペアリング（LAN / Tailscale）</strong>: ワンタイムのペアリング URL／QR コードで紐付け。30日間未使用で自動失効。<code>--scope</code> オプションによりクライアント権限（例: <code>orchestration:read</code>、<code>filesystem:write</code>、<code>terminal:operate</code> 等）を絞ることも可能。</li>
+  </ul>
+  <h3>エージェント認証情報の扱い・外部送信</h3>
+  <ul>
+    <li><span class="badge b-conf">確定情報</span><strong>コード・プロンプト・資格情報</strong>: 公式 FAQ およびテレメトリ仕様書は「コード・プロンプト・ファイル内容・資格情報は T3 サーバーへ送信されず、ホストPCから各 AI プロバイダへ直接送信される。T3 Connect も HTTP/WebSocket セッションをプロキシしない」と明記している。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>既定で有効なテレメトリ</strong>: 既定では軽量な製品利用イベント（プロバイダ名、モデル名、トークン数、権限モード、成否・所要時間、ハッシュ化されたインストール ID／T3 Connect アカウント ID 等）が <code>ingest.t3.codes</code> へ送信される。ホスト側で <code>T3CODE_TELEMETRY_ENABLED=false</code> または <code>DO_NOT_TRACK=1</code> を設定すれば無効化可能（モバイルは設定画面から個別オフ）。</li>
+    <li><span class="badge b-conf">確定情報</span><strong>通知用データ</strong>: モバイル通知用の <code>Publish agent activity</code> をオンにすると、プロジェクト名・スレッドタイトル・モデル名・ターン状態が T3 Connect リレーへ送信される（テレメトリ無効化とは独立した設定）。</li>
+    <li><span class="badge b-prac">実践者の知見</span>2026年11月〜12月にかけ、GitHub Discussion #42288 で「既定オプトアウトのテレメトリ運用」や「過去に分析目的でローカル認証ファイルから決定論的 SHA-256 ハッシュを生成した実装（PR #21506）」に対する透明性要求が議論された経緯がある。資格情報そのものの外部送信ではないが、プライバシーを重視する場合は <code>~/.t3/service.env</code> に <code>DO_NOT_TRACK=1</code> を入れて運用するのが堅実。</li>
+  </ul>
+  <div class="warnbox"><span class="badge b-conf">確定情報</span><strong>権限モードの初期値に注意</strong>: T3 Code の権限モードの初期値は <code>Full access</code>。導入したら真っ先に <code>Supervised</code>（または <code>Auto-accept edits</code>）へ変更することが推奨される。Orca も既定で権限バイパスフラグ（Yolo 相当）を渡す設計のため、手動承認にしたい場合は設定変更が必要。</div>
+</section>
+
+<section class="card">
+  <h2>比較表 — T3 Code vs Orca</h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th>比較項目</th><th>T3 Code</th><th>Orca</th></tr>
+    <tr><td><strong>コンセプト</strong></td><td>軽量・高速なマルチエージェント制御パネル</td><td>全部載せのマルチエージェント統合開発環境（ADE）</td></tr>
+    <tr><td><strong>開発元・ライセンス</strong></td><td>Ping Labs / T3 Tools, Inc.・<strong>MIT</strong>（商標は別規定）</td><td>Stably AI（Lovecast Inc.）・<strong>MIT</strong></td></tr>
+    <tr><td><strong>対応エージェント</strong></td><td>組み込み9種（Claude Code、Codex、Grok Build、Antigravity、OpenCode、Kiro、Pi、Muse Code、fx）＋ACP 拡張</td><td>プリセット35種以上（Claude Code、Codex、Antigravity、Gemini、Muse Code、Cursor CLI 等）＋任意 CLI</td></tr>
+    <tr><td><strong>Antigravity 対応</strong></td><td><span class="badge b-conf">確定情報</span><strong>公式サポート</strong>（公式 ACP 統合、自動ランタイムまたは既存 <code>agy</code> 指定、Google/API/Vertex 対応、<code>~/.gemini</code> 設定共有）</td><td><span class="badge b-conf">確定情報</span><strong>公式サポート</strong>（既存 <code>agy</code> CLI 統合、Chat UI、利用枠、アカウント切替対応 ※Linux は Keyring/<code>secret-tool</code> 要）</td></tr>
+    <tr><td><strong>Linux（Zorin OS）対応</strong></td><td><span class="badge b-conf">確定情報</span><strong>◎</strong>（CLI / <code>.deb</code> / AppImage、<code>t3 service install</code> で systemd ユーザー常駐、<code>t3 service protect</code> で OOM 保護）</td><td><span class="badge b-conf">確定情報</span><strong>◎</strong>（<code>.deb</code> / AppImage / 軽量サーバー単体 約60MB、<code>orca-ide serve service install</code> で systemd 常駐、cgroup v2 メモリ上限設定可）</td></tr>
+    <tr><td><strong>スマホでできる範囲</strong></td><td>新規タスク、プロジェクト追加、Worktree 切替、承認／拒否、追加入力、モデル途中切替、差分確認、Commit、ターミナル、通知（Android 16 Live Updates 対応）、高負荷エージェント強制停止</td><td>ワークスペース作成（Git worktree）、チャット返信、ターミナル、進捗監視、差分/PR 確認、プッシュ通知（※行単位インラインレビューは不可、ツール承認カードの詳細挙動は一部未確認）</td></tr>
+    <tr><td><strong>リモート接続・Tailscale</strong></td><td>T3 Connect（無料3台まで）＋ Tailscale HTTPS / IP 直結のマルチ・ルート併用可（※プッシュ通知には T3 Connect 必須）</td><td>Tailscale / LAN 直結（ポート 6768）が基本 ＋ Orca Relay 対応</td></tr>
+    <tr><td><strong>料金</strong></td><td>本体無料・BYOS（T3 Connect 4台以上のみ T3 Chat 有料連携）</td><td>本体無料・BYOS（法人向け Enterprise あり ※料金未確認）</td></tr>
+    <tr><td><strong>導入・運用の手間</strong></td><td><strong>低い</strong>（CLI 1行＋<code>t3 service install</code>＋<code>t3 up</code> で即常駐・スマホ接続）</td><td><strong>中</strong>（デスクトップ版は多機能で重い。ヘッドレスサーバー単体導入は CLI 手動更新が必要で、Web クライアント・ブラウザ機能も省かれる）</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>推奨</h2>
+  <div class="conclusion">
+    <strong class="lead">T3 Code の導入は、既存の直接 agy 運用の「全面置き換え」ではなく、「スマホからの監視・承認・並列 Worktree 運用を劇的に快適にする補完レイヤー（＋将来のマルチエージェント統合ハブ）」として位置づける。</strong>
+  </div>
+  <h3>補完する領域（入れる明確なメリット）</h3>
+  <ol>
+    <li><strong>外出先スマホ体験の底上げ</strong>: SSH で CUI を覗き込む運用から、Pixel 10 Pro のネイティブアプリ上で「チャット形式の進捗確認・音声入力・承認カードタップ・差分確認・Android Live Updates 通知」へ移行できる。</li>
+    <li><strong>Git Worktree による安全な並列化</strong>: 既存の直接 <code>agy</code> 運用で手作業になりがちな Worktree 分離・掃除をスマホからワンタップで回せる。</li>
+    <li><strong>低スペック Linux への適合</strong>: N100・メモリ約12GB 環境では Electron 製の重厚な Orca デスクトップ常駐はメモリを圧迫しやすい。T3 Code のヘッドレス常駐＋OOM 保護＋モバイルからの高負荷プロセス強制停止は、このハードウェア制約に相性が良い。</li>
+    <li><strong>規約面と将来の拡張性</strong>: Google Antigravity 公式 ACP 統合かつ公式 FAQ で規約内利用を明言しているため、規約リスクを避けつつ、将来 Claude Code や Codex 等を追加した際も同じスマホ画面・同じスレッドで併用できる。</li>
+  </ol>
+  <h3>置き換えない領域</h3>
+  <ul>
+    <li>既存の直接 <code>agy</code> セッションをそのまま T3 Code に合流させる機能は確認できていないため、既存の定常スクリプトや直接 <code>agy</code> ワークフローはそのまま残し、<strong>「スマホから指示・承認したい対話型開発タスク」を T3 Code 側へ寄せる共存構成</strong>が最も現実的。</li>
+    <li>すでに公式の <code>agy remote-control</code> や Web ダッシュボードだけで満足しており、Antigravity 以外のエージェントを使う予定が一切なく、Worktree 並列も不要であれば、あえてツールを1層増やす必然性は薄い。</li>
+  </ul>
+  <h3>導入する場合の最初のステップ（最小検証 5 手順）</h3>
+  <ol class="steps">
+    <li><strong>CLI 導入とテレメトリ停止</strong>: Zorin OS 上で <code>curl -fsSL https://t3.codes/install.sh | sh</code> を実行し、<code>~/.t3/service.env</code> に <code>DO_NOT_TRACK=1</code> を記載する。</li>
+    <li><strong>常駐化と OOM 保護</strong>: <code>sudo loginctl enable-linger "$(id -un)"</code> → <code>t3 service install</code> → <code>t3 service protect</code> → <code>t3 service restart</code> を実行する（Tailscale と SSH も保護対象に含める）。</li>
+    <li><strong>Antigravity 接続と権限変更</strong>: Web／デスクトップ設定で <code>Settings → Providers → Antigravity</code> を有効化（既存 <code>agy</code> の <code>Binary path</code> を指定するか管理ランタイムを使用）して Google サインイン。<strong>必ず <code>Settings → Threads → New threads → Permissions</code> を初期値の <code>Full access</code> から <code>Supervised</code>（または <code>Auto-accept edits</code>）へ変更する</strong>。</li>
+    <li><strong>Pixel 10 Pro との接続</strong>: まず Tailscale 直結（<code>t3 up --lan</code> ＋ <code>t3 pair</code>、または <code>t3 pair --tailscale</code>）で疎通を確認。バックグラウンドのプッシュ通知・Android Live Updates が必要なら T3 Connect も有効化し、Android 側のルート優先順を「Tailscale → T3 Connect」に設定する。</li>
+    <li><strong>捨てリポジトリで実地テスト</strong>: テスト用 Git リポジトリでスマホから <code>New worktree</code> スレッドを1〜2本立て、承認カードの応答・差分確認・メモリ消費量を実測する。</li>
+  </ol>
+  <h3>やめる（撤退する）判断になる条件</h3>
+  <ul>
+    <li><strong>メモリ逼迫</strong>: N100 / 12GB 環境で既存の <code>agy</code> 常駐と T3 Code サーバー＋Antigravity ACP プロセスを共存させた結果、スワップ多発や頻繁なメモリ警告が出る場合。</li>
+    <li><strong>通知とプライバシーの折り合いがつかない場合</strong>: T3 Connect（<code>Publish agent activity</code> によるスレッドタイトル等のリレー送信）を使いたくないが、Tailscale 直結のみではバックグラウンド通知が来ないため外出先運用が成り立たない場合。</li>
+    <li><strong>Antigravity 固有の不具合・制約が許容できない場合</strong>: <code>Usage → Limits</code> の残量表示不整合、あるいは <code>Full access</code> / <code>Supervised</code> での承認挙動やモバイル差分表示の粗さが実用を阻害する場合。</li>
+    <li><strong>単一エージェントで十分と判明した場合</strong>: 結局 Antigravity 単体しか使わず、公式の <code>agy remote-control</code>＋既存 SSH 運用で十分事足りると判断できた場合。</li>
+  </ul>
+  <div class="note"><strong>Orca を見送る（保留する）理由</strong>: Orca も Antigravity・Linux・Android アプリに対応する強力なツールだが、真価は PC デスクトップ上の重厚な IDE 体験（行単位レビューや Design Mode）にあり、N100/12GB の自宅サーバー×スマホ遠隔操作という主目的にはオーバースペックになりやすい。</div>
+</section>
+
+<section class="card">
+  <h2>未確認事項</h2>
+  <p class="legend">以下は調査基準日（2026年12月15日）時点の一次情報および公開実践記事からは確証を得られなかったため、推測で補わず未確認として残した事項。</p>
+  <ol>
+    <li><strong>Threads 投稿の個別本文</strong>: 一部の Threads 投稿（@vultor.xyz、@tsumugi_ai_jitsumu、@g_jinba、@310techlab、@huse.cuan、@daypost_xiao）は検索インデックスから直接取得できなかったため、一次情報（公式リポジトリ・公式ドキュメント・Zenn/note 技術記事）で代替裏取りを行った。</li>
+    <li><strong>T3 Code における既存 <code>agy</code> セッションの直接引き継ぎ可否</strong>: Claude / Codex / Pi の過去セッション取り込みは公式記載があるが、直接稼働中の <code>agy</code> headless セッションを T3 Code 側で相互共有・引き継ぎできるかは公式ドキュメント上に明記がなかった。</li>
+    <li><strong>Orca Mobile の公式機能一覧ページ全文</strong>: 一部ページが閲覧制限により直接取得できなかったため、Orca Mobile での「Antigravity 実行時のツール承認カードの具体 UI」「スマホからの新規リポジトリ登録や Commit/Push 操作の可否」「Orca Relay 経由と Tailscale 直結でのプッシュ通知の挙動差」については一部未確認。</li>
+    <li><strong>Orca Enterprise の具体的料金体系</strong>: 法人向けページの存在と MDM 対応は確認できたが、具体的な月額・年額単価は公開情報から確認できなかった。</li>
+    <li><strong>実機でのメモリ消費量実測値</strong>: Zorin OS 18.1 + Intel N100 + メモリ12GB 実機における、T3 Code サーバー＋Antigravity ACP ランタイムおよび Orca サーバー単体（<code>orcad</code>）の同時稼働時の正確な RAM 消費量は、実機での検証が必要。</li>
+  </ol>
+</section>
+
+<footer>
+  本レポートは Web Gemini による調査結果（2026年12月15日基準）に基づき作成。内容は調査結果の範囲内に限られ、未確認事項は未確認として明記している。
+</footer>
+
+</div>
+</body>
+</html>
