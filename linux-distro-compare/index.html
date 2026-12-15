@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自宅PC向け Linux デスクトップ OS 比較 — Zorin OS と同等クラス7製品を2つの観点でランキング</title>
+<style>
+:root{
+  --ink:#1c2333; --sub:#5a6478; --line:#e3e7ef; --bg:#f6f7fa; --card:#fff;
+  --accent:#2563eb; --accent2:#0ea5e9;
+  --good:#15803d; --bad:#b91c1c;
+  --gold:#d97706;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+/* hero */
+.hero{background:linear-gradient(135deg,#0b1226 0%,#14306b 55%,#0e5a8a 100%);color:#fff;padding:64px 0 52px}
+.hero .kicker{font-size:.82rem;letter-spacing:.18em;color:#9ecbff;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:2.05rem;line-height:1.35;font-weight:800;margin-bottom:16px}
+.hero h1 .hl{color:#7dd3fc}
+.hero p.lead{color:#dbe7f7;max-width:760px;font-size:1.02rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:.83rem;color:#eaf2fd}
+section{padding:52px 0 8px}
+h2.sec{font-size:1.5rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+h2.sec::before{content:"";width:6px;height:1.5em;background:var(--accent);border-radius:3px;display:inline-block}
+.sec-sub{color:var(--sub);margin-bottom:26px;max-width:820px}
+/* verdict */
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:0 4px 18px rgba(20,40,80,.05)}
+.verdict h3{font-size:1.12rem;margin-bottom:10px}
+.verdict .big{font-size:1.28rem;font-weight:800;line-height:1.5}
+.verdict .big em{font-style:normal;color:var(--accent)}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.verdict-grid .vbox{background:#f2f6ff;border:1px solid #dbe7ff;border-radius:12px;padding:16px 18px}
+.verdict-grid .vbox h4{font-size:.9rem;color:var(--accent);margin-bottom:6px;letter-spacing:.04em}
+.verdict-grid .vbox p{font-size:.94rem}
+@media(max-width:680px){.verdict-grid{grid-template-columns:1fr}.hero h1{font-size:1.55rem}}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(20,40,80,.05);display:flex;flex-direction:column}
+.card .shot{aspect-ratio:16/9;object-fit:cover;width:100%;background:#0d1526}
+.card .logo-band{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#101828;padding:24px}
+.card .logo-band img{max-height:100%;width:auto;max-width:78%}
+.card .logo-band.light{background:#fff}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .name{font-size:1.22rem;font-weight:800}
+.card .name .ver{font-size:.82rem;color:var(--sub);font-weight:600;margin-left:6px}
+.card .catch{color:var(--accent);font-weight:700;font-size:.95rem;line-height:1.55}
+.card .desc{font-size:.92rem;color:#333c4f}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.74rem;background:#eef1f7;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:#3d465c}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.8rem;background:#fafbfe;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rates .r{display:flex;justify-content:space-between;gap:8px}
+.rates .stars{color:var(--gold);letter-spacing:.05em;white-space:nowrap}
+.pm{display:grid;grid-template-columns:1fr;gap:8px;font-size:.88rem}
+.pm .plus,.pm .minus{border-radius:10px;padding:10px 12px}
+.pm .plus{background:#f0fdf4;border:1px solid #bbf7d0}
+.pm .minus{background:#fef2f2;border:1px solid #fecaca}
+.pm b{display:block;font-size:.78rem;letter-spacing:.06em;margin-bottom:3px}
+.pm .plus b{color:var(--good)} .pm .minus b{color:var(--bad)}
+.pm ul{list-style:none}
+.pm li{padding-left:1em;text-indent:-1em}
+.pm .plus li::before{content:"＋ "}
+.pm .minus li::before{content:"－ "}
+.credit{font-size:.72rem;color:var(--sub)}
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(20,40,80,.05)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{background:#eef2fa;font-weight:700;white-space:nowrap}
+td.pname{text-align:left;font-weight:700;white-space:nowrap}
+td.note{text-align:left;color:var(--sub);font-size:.78rem;min-width:170px}
+td .stars{color:var(--gold);letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+tr.current td{background:#fffbeb}
+/* ranking */
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.rank-grid{grid-template-columns:1fr}}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 4px 16px rgba(20,40,80,.05)}
+.rank h3{font-size:1.08rem;margin-bottom:4px}
+.rank .rsub{font-size:.85rem;color:var(--sub);margin-bottom:16px}
+.rank ol{list-style:none;counter-reset:r}
+.rank li{counter-increment:r;padding:13px 0 13px 52px;position:relative;border-top:1px dashed var(--line)}
+.rank li:first-of-type{border-top:none}
+.rank li::before{content:counter(r);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;background:#e8eefc;color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.02rem}
+.rank li.first::before{background:var(--gold);color:#fff}
+.rank li b{font-size:1rem}
+.rank li .why{font-size:.87rem;color:#3d465c;margin-top:2px}
+.rank .out{font-size:.83rem;color:var(--sub);margin-top:14px;background:#f8f9fc;border-radius:10px;padding:10px 12px}
+/* conclusion */
+.concl{background:linear-gradient(135deg,#0b1226,#14306b);color:#eaf2fd;border-radius:16px;padding:30px 32px}
+.concl h3{color:#fff;font-size:1.2rem;margin-bottom:12px}
+.concl p{margin-bottom:12px;font-size:.97rem}
+.concl .plan{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 18px;margin-top:16px}
+.concl .plan b{color:#7dd3fc}
+.concl ul{margin:6px 0 6px 1.2em}
+/* notes */
+.notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.notes ol{margin-left:1.3em;font-size:.9rem;color:#333c4f}
+.notes li{margin-bottom:8px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 44px;color:var(--sub);font-size:.82rem}
+.tag-unconf{display:inline-block;font-size:.7rem;background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:middle;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">LINUX DESKTOP OS COMPARISON — 2026.12</div>
+    <h1>Zorin OS と同等クラス、<span class="hl">7つの Linux</span> を<br>「デスクトップ」と「エージェントホスト」の2観点で比べる</h1>
+    <p class="lead">前提は自宅PC（Intel N100／メモリ約12GB）。いま使っている Zorin OS を基準に、同等クラスの6製品を加えた全7製品を、軽さ・使いやすさ・日本語対応・サポート期間・常時稼働適性・ソフトウェア入手の6軸で評価し、2つの観点でトップ5を付けました。</p>
+    <div class="hero-meta">
+      <span>自宅PC: Intel N100 / メモリ約12GB</span>
+      <span>現行 OS: Zorin OS 18.2</span>
+      <span>主用途: Antigravity（agy）常時稼働＋SSH／Tailscale</span>
+      <span>調査日: 2026年12月15日（Web Gemini 調査）</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">結論サマリー</h2>
+    <p class="sec-sub">まず結論から。詳しい根拠は各製品カードと比較表、ランキングで示します。</p>
+    <div class="verdict">
+      <p class="big">今すぐ乗り換える必要はなし。<em>Zorin OS 18.2 の継続運用が最も合理的</em>です。</p>
+      <p style="margin-top:10px;font-size:.95rem">Zorin OS 18 系は <b>2029年6月1日まで</b> サポートが保証され、Ubuntu 24.04 LTS＋systemd 基盤として Tailscale・SSH・Antigravity のヘッドレス常時稼働に致命的な欠点はありません。乗り換えには環境再構築に半日〜1日＋安定確認期間がかかり、同じ Ubuntu 24.04 ベースの製品へ移っても得られる差分は限定的です。</p>
+      <div class="verdict-grid">
+        <div class="vbox">
+          <h4>観点A「デスクトップ OS として」1位</h4>
+          <p><b>Linux Mint</b> — Windows に近い操作感、軽快さ、X11 標準の安定感が高次元で揃う王道。</p>
+        </div>
+        <div class="vbox">
+          <h4>観点B「エージェントホスト兼デスクトップ」1位</h4>
+          <p><b>Linux Mint</b> — 軽量・安定な常時稼働ホストと、座って使う快適デスクトップの二刀流に最も死角がない。</p>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-size:.95rem">乗り換えるなら最有力は <b>Linux Mint 27「Adrien」</b>（Ubuntu 26.04 LTS ベース、2031年までサポート予定）。妥当なタイミングは正式リリースから3〜6ヶ月後の <b>2027年春〜夏頃</b> です。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">製品ラインナップ（全7製品）</h2>
+    <p class="sec-sub">評価は5段階（5＝極めて優秀〜1＝不向き）。前提条件は「N100＋12GB／Windows 本業の IT 技術者／エージェントホスト兼務」です。★は比較表の採点と同一です。</p>
+    <div class="cards">
+
+      <article class="card">
+        <img class="shot" src="img/zorin.jpg" alt="Zorin OS 18 のデスクトップ">
+        <div class="body">
+          <div class="name">Zorin OS<span class="ver">18.2（現行・基準）</span></div>
+          <p class="catch">Windows の感覚そのままに、自宅PCを軽快な Linux ワーク＆サーバー拠点へ。</p>
+          <div class="chips"><span>Ubuntu 24.04 LTS ベース</span><span>GNOME（独自カスタム）／Xfce（Lite）</span><span>サポート 〜2029年6月1日</span></div>
+          <p class="desc">Windows 移行者が迷わず使える洗練された UI と、Ubuntu LTS ベースの安定性を両立。APT・Flatpak・Snap をまとめて扱える導入の手軽さに加え、2029年までの長期サポートで常時稼働マシンとしても安心して使い続けられます。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★★ 5</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>すでに構築・稼働中で移行コストがゼロ</li>
+              <li>Windows ライクな操作性と Ubuntu LTS の安定性・Tailscale 親和性を両立</li>
+              <li>2029年6月まで安心して使える</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>ベースが Ubuntu 24.04 LTS で、26.04 LTS 世代より基盤が1世代古い</li>
+              <li>Wayland 上で日本語 IME（Mozc）の不安定さの報告あり（X11 切替で回避可）</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Zorin OS 18 デスクトップ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/mint.jpg" alt="Linux Mint 22 のデスクトップ">
+        <div class="body">
+          <div class="name">Linux Mint<span class="ver">22.3 “Zena”</span></div>
+          <p class="catch">軽さ、安定、迷わない操作感。自宅PC二刀流の王道デスクトップ Linux。</p>
+          <div class="chips"><span>Ubuntu 24.04 LTS ベース</span><span>Cinnamon／MATE／Xfce</span><span>22.x は 〜2029年4月</span><span>次期 27 は 2031年まで予定</span></div>
+          <p class="desc">伝統的な Windows 風レイアウトと軽快な Cinnamon／Xfce により、低消費電力 PC でもストレスなく動作。枯れた X11 ベースの安定性と Timeshift によるバックアップを備え、日常作業と常時稼働ホストの両立に抜群の強さを発揮します。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★☆ 4</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>軽さ・Windows ライクな操作性・X11 の枯れた安定性・Timeshift の復旧容易性が高い</li>
+              <li>デスクトップ兼エージェントホストとして極めてバランスが良い</li>
+              <li>まもなく Mint 27（2031年サポート）も控える</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>インストール直後の日本語 IME 設定にひと手間かかる</li>
+              <li>Zorin からの移行メリットは微増にとどまり、今すぐ乗り換える決定打はやや弱い</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Linux Mint 22 デスクトップ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="logo-band light"><img src="img/ubuntu.png" alt="Ubuntu ロゴ"></div>
+        <div class="body">
+          <div class="name">Ubuntu Desktop<span class="ver">26.04 LTS “Resolute Raccoon”</span></div>
+          <p class="catch">最大のエコシステムと最長10年サポート。開発も常時稼働も困らない絶対標準。</p>
+          <div class="chips"><span>Debian ベース（Canonical）</span><span>GNOME 50</span><span>サポート 〜2031年4月</span><span>Ubuntu Pro で 〜2036年</span></div>
+          <p class="desc">AI ツールや開発基盤の公式対応が最も早く、トラブル時も圧倒的な情報量ですぐ解決できる定番 OS。26.04 LTS は通常5年・Ubuntu Pro 併用で10年の長期サポートを提供し、長期のエージェント基盤としても盤石の信頼性を誇ります。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★★ 5</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>2031年（Pro で 2036年）までの圧倒的なサポート期間</li>
+              <li>AI エージェント／Tailscale／SSH 運用の情報量が最大</li>
+              <li>最新世代（26.04 LTS）をすぐ使える</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>26.04 LTS で最低 RAM 要件が 6GB に上昇し、N100＋12GB ではやや重厚</li>
+              <li>X11 セッションが廃止され Wayland 専用（レガシーな GUI リモートツールに注意）</li>
+              <li>Snap の強制更新やメモリ消費を嫌う声もある</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Ubuntu ロゴ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/fedora.jpg" alt="Fedora Workstation のデスクトップ">
+        <div class="body">
+          <div class="name">Fedora Workstation<span class="ver">45</span></div>
+          <p class="catch">最新 Linux 技術の最前線を、クリーンで洗練されたワークステーションで。</p>
+          <div class="chips"><span>独立系（Red Hat 支援）</span><span>GNOME 51</span><span>サポート 〜2027年12月8日（約13ヶ月）</span></div>
+          <p class="desc">Red Hat の支援を受け、最新の GNOME や Wayland、SELinux などの先進スタックをいち早く体験可能。定期的なアップデートを前提に、常にモダンな環境で開発や検証を楽しみたい IT 技術者に最適なディストリビューションです。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★☆☆☆ 2</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★☆ 4</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>最新カーネル・最新 GNOME 51・強力なセキュリティ（SELinux）</li>
+              <li>systemd 本家陣営でサーバー管理機能との親和性が高い</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>サポート期間が約13ヶ月と短く、常時稼働ホストでは定期的なメジャーアップグレード対応が負担</li>
+              <li>素の GNOME は Windows の操作感と思想が異なり慣れが必要</li>
+              <li>.deb のみ配布のツールは変換やコンテナ対応が必要なことがある</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Fedora Workstation デスクトップ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="logo-band"><img src="img/pop.png" alt="Pop!_OS ロゴ"></div>
+        <div class="body">
+          <div class="name">Pop!_OS<span class="ver">26.04 LTS / COSMIC</span></div>
+          <p class="catch">Rust 製の新世代デスクトップ COSMIC で、キーボード主導の高速ワークフローを。</p>
+          <div class="chips"><span>Ubuntu 26.04 LTS ベース</span><span>COSMIC（Rust 製・Wayland）</span><span>公式 EOL は未確認</span></div>
+          <p class="desc">System76 がゼロから開発した軽快な COSMIC デスクトップと自動タイリングを搭載した Ubuntu LTS ベース OS。新しい UI 体験や効率的なウィンドウ操作を重視する技術者に魅力的ですが、日本語入力まわりの成熟度を見極めながら導入したい挑戦的な選択肢です。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★☆☆☆ 2</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★☆ 4</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>Rust 製 COSMIC のモダンさ・軽快さ・タイリング操作</li>
+              <li>Ubuntu 26.04 LTS ベースの最新基盤</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>COSMIC（Wayland）の日本語 IME 対応が発展途上で、自力ビルド等の玄人対応を迫られるリスク</li>
+              <li>新 DE の更新による挙動変化リスクが枯れた DE より高い</li>
+              <li>インストール時に Secure Boot 無効化が求められる</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Pop!_OS ロゴ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/mx.jpg" alt="MX Linux 25 のデスクトップ">
+        <div class="body">
+          <div class="name">MX Linux<span class="ver">25.3 “Infinity”</span></div>
+          <p class="catch">省電力 PC の性能を極限まで引き出す、Debian 直系の超軽量・高機能 OS。</p>
+          <div class="chips"><span>Debian 13.7 ベース</span><span>Xfce／KDE Plasma／Fluxbox</span><span>LTS 〜2030年6月30日</span><span>MX-25 から systemd 標準</span></div>
+          <p class="desc">極めて低いメモリ消費と独自管理ツール「MX Tools」の利便性を兼ね備えた軽量ディストリビューション。Debian 13 ベースの MX-25 からは systemd が標準採用となり、軽量デスクトップと Tailscale＋SSH の常時稼働ホストを高水準で両立できるようになりました。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★☆ 4</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>圧倒的な軽さ（最小 RAM 1GB〜）で、余ったメモリをエージェントに回せる</li>
+              <li>Debian 13 ベースの安定性と、systemd 標準化による常時稼働の弱点解消</li>
+              <li>MX Tools でシステム設定やバックアップを GUI でこなせる</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>UI の洗練度や Windows そのまま感では Zorin／Mint に一歩譲る</li>
+              <li>メジャー世代更新はクリーンインストール推奨で長期運用ではやや手間</li>
+              <li>日本語入力は導入可能だが完全自動ではない</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: MX Linux 25 デスクトップ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="shot" src="img/debian.jpg" alt="Debian 13（GNOME）のデスクトップ">
+        <div class="body">
+          <div class="name">Debian<span class="ver">13.8 “Trixie”（DE つき）</span></div>
+          <p class="catch">余計なものを削ぎ落とした、24時間365日任せられる鉄壁の安定基盤。</p>
+          <div class="chips"><span>独立系（Debian Project）</span><span>GNOME／KDE／Xfce 等から選択</span><span>通常 〜2028年8月9日</span><span>LTS 〜2030年6月30日</span></div>
+          <p class="desc">世界中のサーバーで信頼される圧倒的な安定性と省リソース性を、そのまま自宅のデスクトップ兼エージェントホストへ。初期設定に少しの知識は要るものの、一度組み上げれば数年単位で静かに動き続ける究極の堅実派です。</p>
+          <div class="rates">
+            <div class="r"><span>軽さ</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>使いやすさ</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>日本語対応</span><span class="stars">★★★☆☆ 3</span></div>
+            <div class="r"><span>サポート期間</span><span class="stars">★★★★☆ 4</span></div>
+            <div class="r"><span>常時稼働適性</span><span class="stars">★★★★★ 5</span></div>
+            <div class="r"><span>ソフトウェア入手</span><span class="stars">★★★★☆ 4</span></div>
+          </div>
+          <div class="pm">
+            <div class="plus"><b>メリット</b><ul>
+              <li>常時稼働ホストとしての安定性・予測可能性・省リソース性は最強クラス</li>
+              <li>2030年6月までの長期サポート。トラブル切り分けが容易</li>
+              <li>余計な常駐サービスが極めて少なく軽快</li>
+            </ul></div>
+            <div class="minus"><b>デメリット</b><ul>
+              <li>デスクトップの初期仕上げ（見た目・日本語 IME・細かい設定）に手間がかかる</li>
+              <li>安定性最優先のためデスクトップアプリのバージョンは古くなりやすい</li>
+            </ul></div>
+          </div>
+          <p class="credit">画像: Debian 13（GNOME）デスクトップ（Wikipedia / Wikimedia Commons）</p>
+        </div>
+      </article>
+
+    </div>
+    <p style="margin-top:18px;font-size:.85rem;color:var(--sub)">※ 選定から外した候補: elementary OS（macOS 風 UI で Windows 移行・常時稼働の優先度が下がる）、Linux Lite（Mint／Zorin Lite と立ち位置が重複）、Manjaro（ローリングリリースの更新リスクが常時稼働の安定要件と合いにくい）。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">比較表（6軸・5段階評価）</h2>
+    <p class="sec-sub">評価基準: 5＝極めて優秀、4＝優秀、3＝標準的／条件付き良好、2＝やや難あり、1＝不向き。黄色い行が現行の Zorin OS です。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="text-align:left">製品（最新安定版）</th><th>軽さ</th><th>使いやすさ</th><th>日本語対応</th><th>サポート期間</th><th>常時稼働適性</th><th>ソフトウェア入手</th><th style="text-align:left">採点メモ</th></tr>
+        </thead>
+        <tbody>
+          <tr class="current"><td class="pname">Zorin OS（18.2）</td>
+            <td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td>
+            <td class="note">Core は中量、Lite は軽量。IBus-Mozc 標準だが Wayland で不具合報告あり。2029年6月まで</td></tr>
+          <tr><td class="pname">Linux Mint（22.3）</td>
+            <td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★☆</span> 4</td>
+            <td class="note">Cinnamon のアイドル時メモリ約1.2GB（レビュー値）。初期 IME は手動導入要だが X11 で極安定。22.3 は2029年4月、次期27は2031年まで</td></tr>
+          <tr><td class="pname">Ubuntu Desktop（26.04 LTS）</td>
+            <td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★★</span> 5</td>
+            <td class="note">最低 RAM 6GB へ上昇しやや重厚。2031年4月（Pro で2036年）。X11 廃止のみ注意</td></tr>
+          <tr><td class="pname">Fedora Workstation（45）</td>
+            <td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★☆☆☆</span> 2</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td>
+            <td class="note">推奨 RAM 8GB。サポート約13ヶ月（2027年12月8日まで）。技術基盤は優秀だが頻繁な OS 更新が負担</td></tr>
+          <tr><td class="pname">Pop!_OS（26.04 LTS）</td>
+            <td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★☆☆☆</span> 2</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td>
+            <td class="note">Rust 製 COSMIC は軽量・高応答の評判。COSMIC（Wayland）の IME 成熟度に課題。公式 EOL は未確認</td></tr>
+          <tr><td class="pname">MX Linux（25.3）</td>
+            <td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★☆</span> 4</td>
+            <td class="note">最小 RAM 1GB〜で最軽量クラス。MX-25 から systemd 標準化で常時稼働適性が大幅改善。2030年6月まで</td></tr>
+          <tr><td class="pname">Debian（13.8）</td>
+            <td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★☆☆</span> 3</td><td><span class="stars">★★★★☆</span> 4</td><td><span class="stars">★★★★★</span> 5</td><td><span class="stars">★★★★☆</span> 4</td>
+            <td class="note">余計な常駐がなく軽快。サーバー標準の鉄壁安定性。初期仕上げに Linux 基礎知識が必要</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">2つの観点のトップ5</h2>
+    <p class="sec-sub">左は「デスクトップ OS として」、右は本命の「エージェントホスト兼デスクトップとして」。重視する軸が違うため、順位が入れ替わります。</p>
+    <div class="rank-grid">
+      <div class="rank">
+        <h3>観点A: デスクトップ OS として</h3>
+        <p class="rsub">軽快さ、Windows 移行者の使いやすさ、日本語入力のストレスの少なさ、日常アプリの入手性を重視。</p>
+        <ol>
+          <li class="first"><b>Linux Mint（22.3／次期 27）</b><p class="why">Windows に近い操作感、Cinnamon／Xfce の軽快さ、Timeshift や Update Manager の完成度、X11 標準による日本語入力・日常動作の安定感が高次元で揃う。Mint 27 で Ubuntu 26.04 LTS 基盤へ刷新される点も追い風。</p></li>
+          <li><b>Zorin OS（18.2）</b><p class="why">インストール直後の「Windows から違和感なく使える完成度」と見た目の洗練度はトップクラス。Flatpak／Snap／APT を意識せず使えるストアも優秀。Wayland 上の日本語 IME 報告と、ベースが 24.04 LTS である分だけ僅差の2位。</p></li>
+          <li><b>Ubuntu Desktop（26.04 LTS）</b><p class="why">日本語環境の標準完成度、情報量、2031年（Pro で 2036年）までの長期サポートは圧倒的。ただし最低 RAM 要件が 6GB に上がり、N100＋12GB での軽快さでは Mint／Zorin に譲る。</p></li>
+          <li><b>MX Linux（25.3）</b><p class="why">N100 の限られた CPU パワーを最も活かせる軽快さと MX Tools の便利さが光る。見た目の現代性や移行直後のとっつきやすさで上位3製品に一歩譲るが、実用デスクトップとして非常に堅実。</p></li>
+          <li><b>Fedora Workstation（45）</b><p class="why">最新の GNOME 51 と滑らかな描画体験が魅力で品質は高い。一方、Windows と異なる素の GNOME UI と約13ヶ月ごとのメジャー更新サイクルが、自宅PCの気楽な運用では減点要素。</p></li>
+        </ol>
+        <p class="out">圏外: Debian（13.8）はデスクトップの初期仕上げの手間、Pop!_OS（26.04 LTS）は COSMIC 上の日本語 IME 成熟度の懸念からトップ5外。</p>
+      </div>
+      <div class="rank">
+        <h3>観点B: エージェントホスト兼デスクトップとして</h3>
+        <p class="rsub">Antigravity（agy）のヘッドレス常時稼働＋Tailscale 経由 SSH 運用の安定性・省リソース性・systemd／Tailscale 親和性・長期サポート・トラブルシューティングの容易さを最重視。</p>
+        <ol>
+          <li class="first"><b>Linux Mint（22.3／次期 27）</b><p class="why">「普段は軽量・安定な常時稼働ホスト、たまに座って使うときは Windows 風の快適デスクトップ」という二刀流に最も死角がない。X11 標準でリモート GUI も安定し、Timeshift で環境変更前のスナップショット保全も容易。</p></li>
+          <li><b>Debian（13.8＋Xfce／GNOME）</b><p class="why">エージェントホストとしての純粋な安定性・省メモリ性・予測可能性では最強。余計な GUI 常駐や Snap の自動更新に邪魔されず、2030年6月まで安心して放置稼働できる。デスクトップ初期設定の手間分だけ2位。</p></li>
+          <li><b>Ubuntu Desktop（26.04 LTS）</b><p class="why">AI エージェントや開発ツール、Tailscale の公式手順が最も充実し、2031年（Pro で 2036年）まで OS 入れ替え不要で走り続けられる。GNOME 50 のメモリ消費がやや重いため、軽量フレーバー（Xubuntu 等）との組み合わせも選択肢。</p></li>
+          <li><b>Zorin OS（18.2）</b><p class="why">Ubuntu 24.04 LTS＋systemd 基盤で SSH・Tailscale・ヘッドレス稼働の実用性は十分に高く、2029年6月まで安定運用できる。エージェント負荷が高まった際のリソース余裕では Mint や Debian にわずかに譲るが、現行運用中である安心感は大きな武器。</p></li>
+          <li><b>MX Linux（25.3）</b><p class="why">MX-25 からの systemd デフォルト化で、従来の「SysVinit がネック」という弱点が解消。Debian 13 ベースの安定性と圧倒的な軽さは N100 のエージェントホストとして魅力的。メジャー世代更新時のクリーンインストール前提分だけ標準 Debian より下の5位。</p></li>
+        </ol>
+        <p class="out">圏外: Fedora Workstation（45）は13ヶ月サイクルの頻繁な OS 更新が常時稼働ホストに向かず、Pop!_OS（26.04 LTS）は新 DE（COSMIC）の過渡期リスクと日本語 IME の懸念からトップ5外。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">結論: Zorin OS は続けるべきか</h2>
+    <p class="sec-sub">調査の所見をそのまままとめます。</p>
+    <div class="concl">
+      <h3>今すぐ乗り換える必要はなく、「Zorin OS 18.2 の継続運用」が最も合理的</h3>
+      <p>Zorin OS 18 系は 2029年6月1日までサポートが保証されており、Ubuntu 24.04 LTS＋systemd 基盤として Tailscale・SSH・Antigravity（agy）のヘッドレス常時稼働に実用上の致命的な欠点はありません。</p>
+      <p>OS を入れ替えると、次のような再構築コストが発生します。</p>
+      <ul>
+        <li>Tailscale ノード再認証・SSH 鍵・ファイアウォール・サスペンド無効化設定の再構築</li>
+        <li>Antigravity（agy）実行環境、Python／Node 等の依存パッケージ、systemd サービス定義の再配置と動作検証</li>
+        <li>デュアルブート環境がある場合のブートローダ（GRUB）調整リスク</li>
+      </ul>
+      <p>この作業コスト（半日〜1日＋安定確認期間）を払ってまで、現時点で Linux Mint 22.3（同じ Ubuntu 24.04 ベース）へ移行しても得られる差分は限定的です。まずは現行の Zorin OS を 18.2 へアップデートし、必要ならログイン画面で Xorg（X11）セッションを選んで安定化を図るのが最もコストパフォーマンスが高い選択です。</p>
+      <div class="plan">
+        <p><b>乗り換えるなら: Linux Mint 27「Adrien」／ 2027年春〜夏頃</b></p>
+        <p>Mint 27 は Ubuntu 26.04 LTS ベースで 2031年までサポート予定。2026年末の正式リリースから3〜6ヶ月後の初期バグ収束期に移行すれば、基盤を新しい世代へ引き上げつつ、2031年まで腰を据えて運用できます。</p>
+        <p style="margin-top:10px"><b>次点: Debian 13（Xfce）または Ubuntu 26.04 LTS 系 ／ PC のストレージ換装・リプレース時、または 2028年後半〜2029年初頭</b></p>
+        <p>今後デスクトップ利用がほとんどなくなり「9割以上が SSH 経由のエージェントホスト」に振り切れたなら、GUI を最小限に抑えられる Debian 13（Xfce）か、Ubuntu Pro で超長期保守できる Ubuntu 26.04 LTS 系への移行が最も合理的です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">未確認のまま残した点</h2>
+    <p class="sec-sub">2026年12月15日時点で一次ソースから確定できなかった項目です。推測では補っていません。</p>
+    <div class="notes">
+      <ol>
+        <li><b>同条件でのアイドル時メモリ実測値</b>: N100＋12GB 実機・統一条件での実測ベンチマークは各製品とも未確認（Mint の約1.2GB 等は別機種でのレビュー値、Ubuntu の約1.5〜2GB は一般的な目安）。</li>
+        <li><b>Zorin OS 18.2 の詳細な変更点一覧</b>: リリース日とサポート期限は公式確認済みだが、18.1→18.2 の詳細な変更履歴（Wayland IME 修正の有無を含む）の公式ブログ全文は未確認。</li>
+        <li><b>Pop!_OS 26.04 LTS の公式システム要件と公式 EOL</b>: 24.04 時点の推奨要件は確認できたが、26.04 LTS での要件変更有無と、System76 が明示する EOL 日付は未確認。</li>
+        <li><b>Pop!_OS 26.04 LTS での日本語入力不具合の解消有無</b>: 2026年10月時点（24.04＋COSMIC）での不具合事例は確認できたが、26.04 LTS 正式版で実用上問題ない水準まで解消されたかの日本語検証報告は未確認。</li>
+        <li><b>Antigravity（agy）のディストリビューション別公式サポート表</b>: 特定ディストリビューション固有の制約の有無は一次情報がなく未確認（本比較では Ubuntu／Debian 系での一般互換性を前提に評価）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>本ページは 2026年12月15日時点の Web Gemini 調査（公式ドキュメント・公式ブログ・技術レビュー等を出典とする）に基づきます。バージョン・サポート期限は同日時点の最新安定版を前提としています。製品画像は Wikipedia／Wikimedia Commons の各製品記事掲載画像（デスクトップスクリーンショット／ロゴ）を使用しています。</p>
+    <p style="margin-top:8px">対象環境: 自宅PC（Intel N100／メモリ約12GB）／現行 OS: Zorin OS 18.2 ／ 主用途: Antigravity 常時稼働＋SSH（Tailscale）</p>
+  </div>
+</footer>
+</body>
+</html>
