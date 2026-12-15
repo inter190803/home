@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Enterprise × Codex ハーネス構築レポート ― M365 デバイス管理業務向け</title>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#4a5568; --line:#d7dee8; --bg:#f5f7fa; --card:#ffffff;
+    --accent:#0b5cad; --accent2:#0e7a5f; --warn:#9a3412; --warnbg:#fdf3ec;
+    --code-bg:#0f172a; --code-ink:#e2e8f0; --chip:#e8eef7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    line-height:1.75;font-size:15.5px}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  header.hero{background:linear-gradient(135deg,#0b2a4a,#0b5cad);color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:26px}
+  header.hero h1{margin:0 0 8px;font-size:25px;line-height:1.4}
+  header.hero p{margin:4px 0;color:#dbe7f5;font-size:14.5px}
+  .meta-badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:12.5px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:22px}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent);color:#0b2a4a}
+  h2 .no{color:var(--accent);margin-right:8px}
+  h3{font-size:16.5px;margin:22px 0 8px;color:#0b2a4a}
+  h4{font-size:15px;margin:16px 0 6px;color:var(--accent2)}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 0;padding-left:24px}
+  li{margin:4px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:var(--chip);color:#0b2a4a;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;
+    font-family:"SFMono-Regular",Consolas,"Courier New",monospace;font-size:12.8px;line-height:1.6;margin:12px 0}
+  pre.light{background:#f1f5f9;color:#1e293b;border:1px solid var(--line)}
+  code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;border-radius:4px;padding:0 4px}
+  pre code{background:none;padding:0}
+  .callout{border-left:4px solid var(--accent);background:#eef4fb;border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0}
+  .callout.warn{border-left-color:#d97706;background:var(--warnbg)}
+  .callout.green{border-left-color:var(--accent2);background:#ecf7f2}
+  .callout p{margin:4px 0}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 7px;margin-right:4px;vertical-align:1px}
+  .tag.off{background:#dbeafe;color:#1e40af}
+  .tag.gem{background:#ede9fe;color:#5b21b6}
+  .tag.est{background:#fef3c7;color:#92400e}
+  .tag.unk{background:#fee2e2;color:#991b1b}
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .summary-grid .box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .summary-grid .box h4{margin-top:0}
+  .figbox{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;overflow-x:auto}
+  .figcap{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
+  .prompt-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+  .prompt-head .model{font-size:12.5px;color:var(--sub)}
+  .small{font-size:13px;color:var(--sub)}
+  .kicker{font-weight:700;color:var(--accent)}
+  footer{color:var(--sub);font-size:13px;text-align:center;padding:10px}
+  @media (max-width:720px){ .summary-grid{grid-template-columns:1fr} section{padding:20px 16px} header.hero{padding:22px 18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>ChatGPT Enterprise × Codex「ハーネス」構築レポート</h1>
+  <p>M365 デバイス管理業務（Intune / Defender / Entra / Power Platform / Power BI）のための構成設計・投入プロンプト・導入手順</p>
+  <div class="meta-badges">
+    <span class="badge">確認日: 2026-12-15</span>
+    <span class="badge">前提: 会社 PC 上の ChatGPT Enterprise ／ Codex クレジット上限 1,000</span>
+    <span class="badge">調査: OpenAI 公式ドキュメント ＋ Web Gemini 網羅調査</span>
+  </div>
+  <p style="margin-top:12px">根拠の区別: <b>[公式]</b> = OpenAI / Microsoft 公式の一次情報、<b>[Gemini調査]</b> = Web Gemini による網羅調査（実践知を含む）、<b>[推定]</b> = 公開仕様と実務構造からの設計上の推論、<b>[未確認]</b> = 一次情報で裏取りできていない事項。両者が食い違う場合は公式一次情報を優先し、§10 に食い違いを明示した。</p>
+</header>
+
+<section>
+  <h2><span class="no">1.</span>結論サマリ</h2>
+  <p><span class="kicker">推奨構成は「薄い AGENTS.md（地図）＋ docs/ の構造化ナレッジ ＋ Skills による部品化 ＋ ローカル検証ループ」の4点セット。</span>ハーネスの公式骨格は <b>AGENTS.md（永続指針）＋ config.toml（設定）＋ MCP（外部接続）＋ Skills（繰り返し作業のパッケージ）＋ Scheduled tasks（自動実行）＋ サブエージェント（並列委任）</b> であり <span class="tag off">公式</span>、M365 デバイス管理向けにはこれに「テンプレート集」と「機械検証スクリプト」を厚くするのが要点になる。</p>
+  <div class="summary-grid">
+    <div class="box">
+      <h4>なぜ効くか</h4>
+      <ul>
+        <li>OpenAI の実践知: 「リポジトリにない知識は存在しない」。仕様・判断・環境前提をすべてリポジトリ内のファイルとして外在化する <span class="tag off">公式</span></li>
+        <li>AGENTS.md は 100 行前後の「地図」に留め、実体は docs/ に段階的開示（Progressive Disclosure）させる。巨大な単一ファイルはコンテキスト圧迫と陳腐化で破綻した <span class="tag off">公式</span></li>
+        <li>守らせたいルールはドキュメントではなくリンター／テストへ昇格させ、Codex 自身が自己修正ループを回せるようにする <span class="tag off">公式</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>1,000 クレジットでの現実解</h4>
+      <ul>
+        <li>初期構築は約 100 クレジット（全体の 10%）に抑え、最小構成から始めて実務で必要になった部品だけ足す <span class="tag gem">Gemini調査</span></li>
+        <li>日常の主力は GPT-6.2 Sol（典型タスク 2〜15 クレジット）。定型整形は Luna、難所だけ Astra <span class="tag off">公式</span></li>
+        <li>Fast / Ultrafast は消費 2 倍／高倍率のため原則 OFF <span class="tag off">公式</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <p><b>最初に確認すべき前提:</b> Enterprise にはクレジット制ではなく <b>USD トークン課金制の契約</b> も存在します。自社契約がクレジット制でない場合、本レポートの配分計画（§9）は「タスク回数の目安」として読み替えてください。また <b>Codex Cloud アクセスは Enterprise では既定オフ</b>（管理者が有効化）です <span class="tag off">公式</span>。なお、M365 管理業務に特化した公式の AGENTS.md 例・MCP・プロンプト例は一次情報に存在しないため、本レポートの業務別設計は汎用仕様を業務文脈へ読み替えたものです。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">2.</span>ハーネス構成図</h2>
+  <div class="figbox">
+  <svg viewBox="0 0 940 600" width="100%" role="img" aria-label="ハーネス構成図" font-family="sans-serif">
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/>
+      </marker>
+      <marker id="arwG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+      </marker>
+    </defs>
+    <!-- Center: Codex -->
+    <rect x="330" y="196" width="280" height="118" rx="12" fill="#0b5cad"/>
+    <text x="470" y="232" text-anchor="middle" fill="#fff" font-size="21" font-weight="bold">Codex エージェント</text>
+    <text x="470" y="258" text-anchor="middle" fill="#dbe7f5" font-size="13">会社 PC ／ ローカルリポジトリで作業</text>
+    <text x="470" y="280" text-anchor="middle" fill="#dbe7f5" font-size="13">sandbox: workspace-write ／ approval: on-request</text>
+    <text x="470" y="300" text-anchor="middle" fill="#dbe7f5" font-size="12">Plan mode → 実装 → ローカル検証 → 自己修正</text>
+    <!-- Left: guidance -->
+    <rect x="20" y="60" width="270" height="118" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="36" y="88" font-size="15" font-weight="bold" fill="#0b2a4a">① 永続指針 AGENTS.md（階層）</text>
+    <text x="36" y="112" font-size="12.5" fill="#334155">~/.codex（個人共通）→ リポジトリルート（地図）</text>
+    <text x="36" y="132" font-size="12.5" fill="#334155">→ サブディレクトリ（領域固有の制約）</text>
+    <text x="36" y="154" font-size="12.5" fill="#334155">近い階層が優先 ／ 合計上限 既定 32KiB</text>
+    <rect x="20" y="196" width="270" height="118" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="36" y="224" font-size="15" font-weight="bold" fill="#0b2a4a">② 設定 config.toml</text>
+    <text x="36" y="248" font-size="12.5" fill="#334155">個人 ~/.codex/config.toml</text>
+    <text x="36" y="268" font-size="12.5" fill="#334155">プロジェクト .codex/config.toml（信頼済みのみ）</text>
+    <text x="36" y="288" font-size="12.5" fill="#334155">プロファイル = ~/.codex/&lt;name&gt;.config.toml</text>
+    <text x="36" y="306" font-size="12.5" fill="#334155">管理者は requirements.toml で危険設定を禁止可</text>
+    <rect x="20" y="332" width="270" height="86" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="36" y="360" font-size="15" font-weight="bold" fill="#0b2a4a">③ 外部接続 MCP ／ 自動実行</text>
+    <text x="36" y="384" font-size="12.5" fill="#334155">MCP サーバー（必要な場合のみ追加）</text>
+    <text x="36" y="404" font-size="12.5" fill="#334155">Scheduled tasks（安定ワークフローの自動実行）</text>
+    <!-- Right: parts -->
+    <rect x="650" y="60" width="270" height="118" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="666" y="88" font-size="15" font-weight="bold" fill="#0b2a4a">④ Skills（.agents/skills/）</text>
+    <text x="666" y="112" font-size="12.5" fill="#334155">反復ワークフローを SKILL.md ＋補助スクリプトで部品化</text>
+    <text x="666" y="132" font-size="12.5" fill="#334155">起動時は name / description のみ読込 → 低消費</text>
+    <text x="666" y="154" font-size="12.5" fill="#334155">※ カスタムプロンプトは deprecated、後継は Skills</text>
+    <rect x="650" y="196" width="270" height="118" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="666" y="224" font-size="15" font-weight="bold" fill="#0b2a4a">⑤ ナレッジ docs/ ＋ templates/</text>
+    <text x="666" y="248" font-size="12.5" fill="#334155">glossary / naming / architecture / decisions</text>
+    <text x="666" y="268" font-size="12.5" fill="#334155">exec-plans（進行中の計画）= System of Record</text>
+    <text x="666" y="288" font-size="12.5" fill="#334155">templates/: PS 雛形・KQL 雛形・手順書雛形</text>
+    <text x="666" y="306" font-size="12.5" fill="#334155">必要なときだけ読ませる（段階的開示）</text>
+    <rect x="650" y="332" width="270" height="86" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="666" y="360" font-size="15" font-weight="bold" fill="#0b2a4a">⑥ 機械検証 scripts/verify/</text>
+    <text x="666" y="384" font-size="12.5" fill="#334155">PSScriptAnalyzer / Pester / JSON・機密チェック</text>
+    <text x="666" y="404" font-size="12.5" fill="#334155">「完了前に必ず通す」を AGENTS.md で義務化</text>
+    <!-- Bottom: work areas -->
+    <rect x="150" y="452" width="640" height="66" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+    <text x="470" y="478" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b2a4a">⑦ 作業領域 src/（領域別）</text>
+    <text x="470" y="502" text-anchor="middle" font-size="12.5" fill="#334155">powershell ／ intune-entra-defender ／ power-automate ／ power-bi ／ power-apps ／ copilot-studio</text>
+    <rect x="330" y="540" width="280" height="44" rx="10" fill="#0e7a5f"/>
+    <text x="470" y="567" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">outputs/ 手順書・マニュアル・比較レポート</text>
+    <!-- External tenant -->
+    <rect x="650" y="452" width="270" height="66" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="785" y="478" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#475569">M365 テナント（直接接続しない）</text>
+    <text x="785" y="500" text-anchor="middle" font-size="12" fill="#64748b">設定 JSON 等は人間がエクスポートして配置</text>
+    <!-- Arrows -->
+    <line x1="290" y1="110" x2="398" y2="196" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="290" y1="255" x2="330" y2="255" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="290" y1="375" x2="398" y2="314" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="650" y1="110" x2="542" y2="196" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="650" y1="255" x2="610" y2="255" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="650" y1="375" x2="542" y2="314" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="470" y1="314" x2="470" y2="452" stroke="#d97706" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="470" y1="518" x2="470" y2="540" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw)"/>
+    <line x1="650" y1="485" x2="795" y2="485" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arwG)"/>
+    <text x="722" y="474" text-anchor="middle" font-size="11" fill="#64748b">人間が配置</text>
+  </svg>
+  <div class="figcap">図1: ハーネス構成図 ― 左が「指針・設定」、右が「部品・知識・検証」、下が作業領域と成果物。M365 テナントへは直接接続せず、エクスポート物を人間が src/ に置く前提。</div>
+  </div>
+
+  <h3>推奨ディレクトリ構成（M365 デバイス管理向け）</h3>
+  <pre class="light">m365-device-ops-harness/
+├── AGENTS.md                         # 約80〜120行の「地図」（全体方針・禁止事項・検証コマンド・docsへのリンク）
+├── .codex/
+│   └── config.toml                   # プロジェクト固有設定（sandbox / approval_policy 等）
+├── .agents/
+│   └── skills/                       # 繰り返し使う業務手順（SKILL.md）※置き場所は .agents/skills が現行仕様
+│       ├── ps-graph-script/          # PowerShell + Graph SDK 作成・Pester/PSScriptAnalyzer 検証
+│       ├── intune-json-diff/         # Intune/Entra エクスポートJSONの正規化・差分比較・設計書化
+│       ├── kql-hunt-author/          # Defender for Endpoint KQL 作成・レビュー・手順化
+│       └── ops-runbook-gen/          # スクリプト・JSONからの手順書/マニュアル生成
+├── docs/                             # ナレッジ基盤（System of Record）
+│   ├── glossary.md                   # 社内用語・略語・テナント前提（IDはマスク/変数名で記載）
+│   ├── naming-conventions.md         # Intune/Entra/PowerShell/Power Platform の命名規則
+│   ├── architecture.md               # 配置ルール・依存関係
+│   ├── decisions/                    # 設計判断ログ（ADR）
+│   └── exec-plans/                   # 作業計画（active/ と completed/）
+├── templates/                        # 出力物の標準雛形
+│   ├── powershell-tool.ps1.tmpl      # WhatIf/ShouldProcess・ログ・エラー処理入り標準ヘッダ
+│   ├── kql-query.kql.tmpl            # 目的・前提テーブル・誤検知注意を含む KQL 雛形
+│   └── runbook.md.tmpl               # 運用手順書の標準章立て
+├── scripts/
+│   └── verify/                       # 機械検証（Codex が自律実行）
+│       ├── test-powershell.ps1       # PSScriptAnalyzer + Pester ラッパー
+│       ├── test-json-valid.py        # JSON 構文・機密情報チェック
+│       └── test-docs-links.py        # リンク切れ・AGENTS.md 行数チェック
+├── src/                              # 領域別ワークスペース（必要に応じてサブ AGENTS.md）
+│   ├── powershell/  intune-entra-defender/  power-automate/
+│   ├── power-bi/    power-apps/             copilot-studio/
+└── outputs/                          # 生成された手順書・比較レポート（Git 管理）</pre>
+  <p class="small">構成の土台は OpenAI の harness engineering 実践（docs/ 構造）と Skills の配置規約を M365 デバイス管理業務に最適化したもの <span class="tag off">公式</span><span class="tag gem">Gemini調査</span>。</p>
+</section>
+
+<section>
+  <h2><span class="no">3.</span>推奨ハーネス構成の詳細</h2>
+
+  <h3>3-1. 要素ごとの役割</h3>
+  <table>
+    <tr><th style="width:20%">要素</th><th style="width:38%">役割</th><th>なぜ効くか</th></tr>
+    <tr><td><b>階層型 AGENTS.md</b></td><td>全体の地図・不変ルール・検証コマンドの提示</td><td>毎セッション自動注入されるため指示漏れがない。短く保つことでタスク本体のコンテキストを圧迫しない <span class="tag off">公式</span></td></tr>
+    <tr><td><b>config.toml</b></td><td>approval_policy / sandbox_mode / web_search の固定</td><td>毎回フラグを打つミスを防ぎ、「読み取り専用調査」「通常の実装」を安全に切り替えられる <span class="tag gem">Gemini調査</span></td></tr>
+    <tr><td><b>docs/（構造化ナレッジ）</b></td><td>設計判断・用語集・テナント仕様・実行計画の保管</td><td>段階的開示により必要なときだけ読ませ、キャッシュヒット率を高めつつ知識の鮮度を保てる <span class="tag off">公式</span></td></tr>
+    <tr><td><b>Skills（.agents/skills/）</b></td><td>反復ワークフローの部品化（SKILL.md ＋補助スクリプト）</td><td>起動時は name と description のみ読まれ、該当タスク時だけ本文が読まれるためトークン消費が極めて少ない <span class="tag off">公式</span></td></tr>
+    <tr><td><b>templates/</b></td><td>スクリプト・手順書・KQL・PR の標準雛形</td><td>ゼロから書かせるとスタイルがブレるが、雛形を参照させると一発で組織標準に揃う <span class="tag gem">Gemini調査</span></td></tr>
+    <tr><td><b>scripts/verify/</b></td><td>静的解析・単体テスト・JSON スキーマ検証の自動実行</td><td>「完了前に必ず検証コマンドを通せ」と指示でき、人間のレビュー前の不良品を機械で弾ける <span class="tag off">公式</span></td></tr>
+    <tr><td><b>Scheduled tasks</b></td><td>安定したワークフローの自動実行（旧称 Automations）</td><td>定型の棚卸し・定期チェックを人の手から外せる <span class="tag off">公式</span></td></tr>
+    <tr><td><b>サブエージェント</b></td><td>並列委任（調査と実装の分離など）</td><td>文脈を分けて並行作業できる。ただしクレジットは合算消費される点に注意 <span class="tag off">公式</span></td></tr>
+  </table>
+
+  <h3>3-2. AGENTS.md の設計</h3>
+  <ul>
+    <li><b>階層と優先順位</b> <span class="tag off">公式</span>: グローバル（<code>~/.codex/AGENTS.md</code>）→ リポジトリルート → サブディレクトリの順に連結され、<b>作業対象に近い階層が優先</b>。合計サイズの上限は既定 <b>32KiB</b>（<code>project_doc_max_bytes</code> で変更可）。<code>/init</code> で雛形を生成できる。</li>
+    <li><b>書き方</b> <span class="tag off">公式</span>: 「短く正確に。基本から始め、<b>同じミスを繰り返したときだけルールを足す</b>」。目安はルートで 80〜150 行以内（OpenAI の実践では約100行の地図）<span class="tag gem">Gemini調査</span>。</li>
+    <li><b>書くべき内容</b>: ①リポジトリの目的（2〜3行）②フォルダの地図 ③実行・検証コマンド ④絶対禁止事項 ⑤参照すべき docs/ やスキルの案内。</li>
+    <li><b>書くべきでない内容</b>: API の長大な仕様解説、障害経緯の長文、命名規則の全リスト、変更頻度の高い進捗、認証情報・テナント GUID・シークレット。</li>
+    <li><b>レビュー規約</b> <span class="tag off">公式</span>: GitHub レビュー用のルールは <code>## Code Review Rules</code> セクションとして、対象コードに最も近い AGENTS.md に置く。</li>
+    <li><b>否定形だけにしない</b>: 「〇〇するな」だけでなく「代わりに templates/xxx を使え」「scripts/verify/… を通せ」と代替行動を書く <span class="tag gem">Gemini調査</span>。</li>
+  </ul>
+
+  <h4>M365 デバイス管理向け AGENTS.md 具体例（約65行・抜粋再掲）</h4>
+  <pre># M365 デバイス管理ワークスペース (Codex 運用ガイド)
+
+このリポジトリは Microsoft 365（Intune / Defender / Entra / Power Platform / Power BI）の
+管理ツール開発、設定JSON分析・ドキュメント化、運用手順書作成を行う作業場です。
+
+## 1. ディレクトリ地図（詳細は各ドキュメントを参照）
+- `docs/glossary.md`: 対象テナント前提（商用/E5等）、略語、環境区分（検証/本番）
+- `docs/naming-conventions.md`: Intuneポリシー・Entraグループ・PS関数の命名規則
+- `templates/`: 新規スクリプト・KQL・手順書作成時に必ずベースにする雛形
+- `src/powershell/`: Graph SDK / Intune / Defender 向け PowerShell スクリプト
+- `src/intune-entra-defender/`: サニタイズ済み設定JSONおよびKQLクエリ
+- `src/power-automate/`, `src/power-bi/`, `src/power-apps/`, `src/copilot-studio/`: 各種ローコード資産
+- `outputs/`: 人間向けの運用手順書・設定比較レポート（Markdown）
+
+## 2. 絶対禁止事項（セキュリティ・変更管理）
+- テナントID（GUID）、クライアントシークレット、証明書サムプリント、実ユーザーUPN、端末シリアルを
+  コードやドキュメントに直書きしない（必ず環境変数または &lt;TENANT_ID&gt; プレースホルダを使う）。
+- M365 テナントへ直接変更を加えるスクリプトは、テスト・検証環境であっても承認なしに実行しない。
+- 変更系 PowerShell スクリプトには必ず [CmdletBinding(SupportsShouldProcess = $true)] を実装し、
+  -WhatIf で安全にドライランできるようにする。
+- 未確認の Graph API エンドポイントや廃止済みモジュール（AzureAD, MSOnline 等）を提案・使用しない。
+  公式名称が曖昧な場合は「要確認」と明記する。
+
+## 3. 標準ワークフローと完了条件
+1. 定型作業は `.agents/skills/` の該当スキル（$ps-graph-script, $intune-json-diff 等）の手順に従う。
+2. スクリプト作成・変更後は、必ずローカルで検証スクリプトを実行しエラー0件を確認する:
+   - PowerShell検証: `pwsh -File scripts/verify/test-powershell.ps1`
+   - JSON/機密情報チェック: `python scripts/verify/test-json-valid.py`
+3. 完了報告時は、変更ファイル一覧・検証コマンドの実行結果・人間がテナント実行前に
+   確認すべきリスクを簡潔に列挙する。</pre>
+  <p class="small">出典: Gemini 調査で提示された具体例。階層・32KiB 上限・記述方針は公式仕様と整合している。</p>
+
+  <h3>3-3. config.toml とプロファイル</h3>
+  <ul>
+    <li><b>配置</b> <span class="tag off">公式</span>: 個人は <code>~/.codex/config.toml</code>、プロジェクトは <code>.codex/config.toml</code>（信頼済みプロジェクトでのみ読み込まれる）。</li>
+    <li><b>プロファイルは別ファイル方式</b> <span class="tag off">公式</span>: <code>~/.codex/&lt;name&gt;.config.toml</code> に分けて置くのが現行仕様（§10 の食い違い参照）。</li>
+    <li><b>approval_policy</b>: <code>on-request</code> / <code>never</code> / <code>granular</code> が現行（<code>untrusted</code> は廃止）。企業 PC では <code>on-request</code> を既定とし、<code>never</code> ＋ <code>danger-full-access</code> の組み合わせは原則禁止。</li>
+    <li><b>sandbox_mode</b>: <code>read-only</code> / <code>workspace-write</code> / <code>danger-full-access</code>。Windows では <code>windows.sandbox</code>（MXC 優先）の設定がある。</li>
+    <li><b>管理者制御</b> <span class="tag off">公式</span>: 管理者は <code>requirements.toml</code> で危険な設定を強制的に禁止できる。Enterprise のワークスペース設定では開始モデルや Fast Mode の可否も管理可能。</li>
+    <li><b>web_search</b>: 既定の <code>cached</code> を維持する（ライブページ経由のプロンプトインジェクション防止）<span class="tag gem">Gemini調査</span>。</li>
+  </ul>
+  <pre># プロジェクト用 .codex/config.toml（例）
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "cached"</pre>
+  <pre># ~/.codex/audit.config.toml ― 調査・レビュー専用プロファイル（別ファイル方式）
+approval_policy = "on-request"
+sandbox_mode = "read-only"</pre>
+  <pre># ~/.codex/docs-light.config.toml ― 定型整形・手順書化用プロファイル（別ファイル方式）
+model = "gpt-6-luna"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"</pre>
+
+  <h3>3-4. Skills と検証ループ</h3>
+  <ul>
+    <li><b>置き場所</b> <span class="tag off">公式</span>: プロジェクトは <code>.agents/skills/</code>、個人は <code>~/.agents/skills/</code>。<b>カスタムプロンプト（旧 <code>~/.codex/prompts/</code>）は deprecated で、後継は Skills</b>。繰り返し作業はプロンプト集ではなくスキル化するのが現行の正解。</li>
+    <li><b>最初に作るスキルは1つだけ</b>: 最も頻度が高い PowerShell 開発（<code>ps-graph-script</code>）から。残りは実務で必要になったタイミングで1つずつ追加する（§9 の段階的拡張）。</li>
+    <li><b>検証の義務化</b>: AGENTS.md に「完了前に必ず検証コマンドを通す」ことと、<b>自動リトライは最大3回まで</b>（3回で直らなければ原因と仮説を報告して停止）を明記する。無制限ループはクレジット浪費の最大要因 <span class="tag gem">Gemini調査</span>。</li>
+    <li><b>保守ルール</b>: 「1ミス＝1ルール化（またはリンター化）」。Codex が同じ間違いを2回したら、AGENTS.md に1行足すか scripts/verify/ にチェックを追加する。棚卸し（doc-gardening）は安価な Luna で定期実行 <span class="tag off">公式</span><span class="tag gem">Gemini調査</span>。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">4.</span>運用サイクルとプロンプトの型</h2>
+  <div class="figbox">
+  <svg viewBox="0 0 940 400" width="100%" role="img" aria-label="運用サイクル図" font-family="sans-serif">
+    <defs>
+      <marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/>
+      </marker>
+    </defs>
+    <!-- Row 1 -->
+    <rect x="20" y="30" width="200" height="86" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="120" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">1. タスク投入</text>
+    <text x="120" y="80" text-anchor="middle" font-size="12" fill="#334155">Goal / Context / Constraints</text>
+    <text x="120" y="98" text-anchor="middle" font-size="12" fill="#334155">/ Done when の4要素で指示</text>
+    <rect x="260" y="30" width="200" height="86" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="360" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">2. Plan mode で計画</text>
+    <text x="360" y="80" text-anchor="middle" font-size="12" fill="#334155">複雑なタスクは先に計画させ</text>
+    <text x="360" y="98" text-anchor="middle" font-size="12" fill="#334155">人間が方向性を確認してから実装へ</text>
+    <rect x="500" y="30" width="200" height="86" rx="10" fill="#eef4fb" stroke="#0b5cad" stroke-width="1.5"/>
+    <text x="600" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">3. 実装（一括編集）</text>
+    <text x="600" y="80" text-anchor="middle" font-size="12" fill="#334155">スクリプト＋テスト＋docs＋手順書を</text>
+    <text x="600" y="98" text-anchor="middle" font-size="12" fill="#334155">1タスクで整合させて変更</text>
+    <rect x="740" y="30" width="180" height="86" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+    <text x="830" y="58" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">4. ローカル検証</text>
+    <text x="830" y="80" text-anchor="middle" font-size="12" fill="#334155">PSScriptAnalyzer / Pester</text>
+    <text x="830" y="98" text-anchor="middle" font-size="12" fill="#334155">JSON・機密チェック</text>
+    <!-- Row 2 -->
+    <rect x="500" y="196" width="200" height="86" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="600" y="224" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">5. 成果物＋手順書</text>
+    <text x="600" y="246" text-anchor="middle" font-size="12" fill="#334155">同じスレッドで outputs/ へ</text>
+    <text x="600" y="264" text-anchor="middle" font-size="12" fill="#334155">手順書まで吐き出させる</text>
+    <rect x="260" y="196" width="200" height="86" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="360" y="224" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">6. 人間レビュー</text>
+    <text x="360" y="246" text-anchor="middle" font-size="12" fill="#334155">テナント実行・反映は人間が実施</text>
+    <text x="360" y="264" text-anchor="middle" font-size="12" fill="#334155">リスクと差分を確認</text>
+    <rect x="20" y="196" width="200" height="86" rx="10" fill="#ecf7f2" stroke="#0e7a5f" stroke-width="1.5"/>
+    <text x="120" y="224" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0b2a4a">7. 学びを還元</text>
+    <text x="120" y="246" text-anchor="middle" font-size="12" fill="#334155">ミスは AGENTS.md に1行追加</text>
+    <text x="120" y="264" text-anchor="middle" font-size="12" fill="#334155">またはリンター化して再発防止</text>
+    <!-- Arrows row1 -->
+    <line x1="220" y1="73" x2="260" y2="73" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw2)"/>
+    <line x1="460" y1="73" x2="500" y2="73" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw2)"/>
+    <line x1="700" y1="73" x2="740" y2="73" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw2)"/>
+    <!-- verify loop -->
+    <path d="M830,116 L830,160 L600,160 L600,116" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arw2)"/>
+    <text x="715" y="152" text-anchor="middle" font-size="12" fill="#9a3412">不合格 → 自己修正（最大3回）</text>
+    <!-- verify pass to 5 -->
+    <line x1="740" y1="239" x2="700" y2="239" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw2)"/>
+    <text x="720" y="228" text-anchor="middle" font-size="12" fill="#0e7a5f">合格</text>
+    <path d="M830,196 L830,168" fill="none" stroke="#0e7a5f" stroke-width="0"/>
+    <line x1="460" y1="239" x2="500" y2="239" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw2)"/>
+    <line x1="260" y1="239" x2="220" y2="239" stroke="#0e7a5f" stroke-width="2" marker-end="url(#arw2)"/>
+    <!-- back to start -->
+    <path d="M120,196 L120,150 L120,116" fill="none" stroke="#0b5cad" stroke-width="2" marker-end="url(#arw2)"/>
+    <text x="120" y="330" text-anchor="middle" font-size="12.5" fill="#475569">同一リポジトリ・同一スレッドの継続でキャッシュ入力（Sol では入力の 1/20 単価）が効き、消費が下がる</text>
+    <text x="120" y="352" text-anchor="middle" font-size="12.5" fill="#475569">頻繁に変わる情報は AGENTS.md ではなく exec-plans/ に逃がし、キャッシュを壊さない</text>
+  </svg>
+  <div class="figcap">図2: 運用サイクル ― 「変更を頼むだけでなく、テストを作らせ・実行させ・結果を確認させる」のが公式の核。検証不合格時は最大3回まで自己修正させ、それ以上は報告させて止める。</div>
+  </div>
+
+  <h3>プロンプトの公式型（4要素）</h3>
+  <p>Codex への指示は <b>Goal（目的）／ Context（文脈・対象ファイル）／ Constraints（制約）／ Done when（完了条件）</b> の4要素で書くのが公式の型 <span class="tag off">公式</span>。複雑なタスクは Plan mode で先に計画させ、変更依頼だけでなく「テストを作らせ、実行させ、結果を確認させる」までを1タスクに含める。</p>
+  <pre># 汎用テンプレート（どのタスクにも使える骨格）
+Goal:        （何を達成するか。例: Intune 登録デバイス一覧を CSV 出力するスクリプトを作る）
+Context:     （対象ファイル・前提。例: src/powershell/ の既存スクリプトと templates/powershell-tool.ps1.tmpl を参照）
+Constraints: （禁止・固定条件。例: 変更系は -WhatIf 必須、機密情報を直書きしない、AzureAD モジュール禁止）
+Done when:   （完了条件。例: scripts/verify/test-powershell.ps1 がエラー0件で通り、
+              使い方を outputs/ に手順書として出力したら完了。自動リトライは最大3回まで）</pre>
+</section>
+
+<section>
+<h2><span class="no">5.</span>Codex への投入プロンプト集</h2>
+<p>ハーネス構築自体を Codex にやらせるためのプロンプト。いずれもコピペで使える形にしてある。「前提（制約）→ 作成対象 → 完了条件」を1回で欲張りすぎないのが鉄則 <span class="tag gem">Gemini調査</span>。出典はいずれも Gemini 調査の提示例で、公式の4要素型・現行仕様（Skills の配置、プロファイル別ファイル方式）と矛盾しないよう軽微に調整した。</p>
+
+<div class="prompt-head"><h3>プロンプト1: 初期スキャフォールド生成</h3><span class="model">推奨モデル: GPT-6.2 Sol ／ Phase 1</span></div>
+<pre>あなたは Microsoft 365 デバイス管理業務向けリポジトリのアーキテクトです。
+この空のリポジトリに、Codex が安全かつ低コストで稼働するための最小構成ハーネス（スキャフォールド）を作成してください。
+
+
+- 対象業務: Intune, Defender for Endpoint, Entra ID, PowerShell (Graph SDK), Power Automate, Power BI (PBIP/TMDL), Power Apps (.pa.yaml), Copilot Studio, 運用手順書作成
+- セキュリティ: テナントID(GUID)、秘密情報、実ユーザー情報はいかなるファイルにも直書きしない。
+- クレジット節約のため、最初から不要なダミーファイルを大量に作らず、最小限の骨格と検証スクリプトのみを作成する。
+
+
+1. 推奨ディレクトリ構造（docs/, templates/, scripts/verify/,.agents/skills/, src/powershell/, src/intune-entra-defender/, outputs/ 等）と、空フォルダ維持用の.gitkeep
+2..codex/config.toml（approval_policy = "on-request", sandbox_mode = "workspace-write", web_search = "cached"）
+3. scripts/verify/test-docs-links.py（AGENTS.md が 150 行以下であること、および docs/ 内の Markdown リンク切れを検査するスクリプト）
+4. scripts/verify/test-json-valid.py（リポジトリ内の JSON 構文エラーと、UUID/シークレットらしき文字列の混入を警告する簡易チェッカー）
+
+
+- 作成したファイルをツリー形式で報告すること。
+- python scripts/verify/test-docs-links.py と test-json-valid.py を実行し、両方とも終了コード 0 で通ることを確認すること。</pre>
+
+<div class="prompt-head"><h3>プロンプト2: AGENTS.md と知識基盤（docs/）の生成</h3><span class="model">推奨モデル: GPT-6.2 Sol ／ Phase 1〜2</span></div>
+<pre>現在のリポジトリ構成を確認したうえで、ルートの AGENTS.md と基本の docs/ ファイルを作成してください。
+
+
+- ルートの AGENTS.md は必ず 80〜120 行以内に収め、細かい仕様は書かず「全体地図・絶対禁止事項・検証コマンド・docs/ へのリンク」だけを書くこと。
+- 以下の知識ファイルを docs/ に作成すること（各ファイル 50 行以内の簡潔な構造化 Markdown）:
+1. docs/glossary.md: M365 デバイス管理の基本用語と、環境区分（検証/本番）および機密マスク記号（&lt;TENANT_ID&gt; 等）の定義
+2. docs/naming-conventions.md: PowerShell 関数（承認済み動詞）、Intune ポリシー、Entra グループの命名プレフィックス規約（仮の標準案として編集しやすい表形式）
+3. docs/architecture.md: src/, templates/, outputs/ の責務分離ルール
+
+
+- scripts/verify/test-docs-links.py を実行し、行数制限（150行以下）とリンク整合性がパスすることを確認して結果を報告すること。</pre>
+
+<div class="prompt-head"><h3>プロンプト3: 部品（スキル＋テンプレート＋検証スクリプト）の生成</h3><span class="model">推奨モデル: GPT-6.2 Sol ／ Phase 2</span></div>
+<pre>M365 PowerShell スクリプト開発を標準化するため、Agent Skill とテンプレート、検証スクリプトを 1 セット作成してください。
+
+
+1..agents/skills/ps-graph-script/SKILL.md
+- フロントマター（name: ps-graph-script, description: Microsoft Graph SDK や Intune/Defender 系 PowerShell スクリプトを新規作成・修正し、静的解析と単体テストを通すときに使用する）を含めること。
+- 手順として「① templates/powershell-tool.ps1.tmpl をコピー → ② ロジック実装（-WhatIf 必須、非推奨モジュール禁止） → ③ Pester モックテスト作成 → ④ scripts/verify/test-powershell.ps1 実行」を明記すること。
+2. templates/powershell-tool.ps1.tmpl
+- [CmdletBinding(SupportsShouldProcess = $true)]、パラメータブロック、標準エラーハンドリング、実行結果サマリ出力を含む雛形。
+3. scripts/verify/test-powershell.ps1
+- PSScriptAnalyzer（インストール済みの場合）および Pester を実行し、重大なエラーがあれば終了コード 1 を返すスクリプト（未インストール時は警告を出して構文チェックのみ行うフォールバック付き）。
+
+
+- 作成した3ファイルの内容が相互に矛盾しないこと（パス名やコマンド名の一致）。
+- リテイクは最大2回までとし、テスト実行が困難な環境であればその旨を明記して完了すること。</pre>
+
+<div class="callout green">
+<p><b>追加の部品は「発生したタイミング」で同じ型で頼む。</b> intune-json-diff、kql-hunt-author、ops-runbook-gen などのスキルや領域別 AGENTS.md は、実際のタスクが発生したときにプロンプト3の型で1つずつ作らせる。最初から全部作らせると、使わない部品の生成で初期クレジットを食う <span class="tag gem">Gemini調査</span>。</p>
+</div>
+</section>
+
+<section>
+<h2><span class="no">6.</span>ステップバイステップ導入手順</h2>
+<p>会社 PC でのセットアップから初回タスクまで。所要クレジットの目安は §9 の Phase 1（約30〜50クレジット）を想定。</p>
+<ol>
+<li><b>契約形態の確認</b>: 自社契約がクレジット制か USD トークン課金制かを確認する（前提が変わるため）。あわせてワークスペース設定で Codex が有効か、Codex Cloud が必要なら管理者に有効化を依頼する（既定オフ）<span class="tag off">公式</span>。</li>
+<li><b>Codex の導入</b>: 会社 PC に Codex（CLI / アプリ）を入れ、ChatGPT Enterprise アカウントでサインインする。開始モデルや Fast Mode の可否はワークスペース設定で管理されている場合がある <span class="tag off">公式</span>。</li>
+<li><b>個人設定の配置</b>: <code>~/.codex/config.toml</code> に既定値（approval_policy = "on-request"、sandbox_mode = "workspace-write"、web_search = "cached"）を置き、<code>~/.codex/AGENTS.md</code> に個人共通ルール（回答は日本語、機密情報をファイルに書かない等）を数行だけ書く。</li>
+<li><b>プロファイルの用意</b>: 用途別に <code>~/.codex/audit.config.toml</code>（read-only）など、<b>別ファイル方式</b>でプロファイルを作る <span class="tag off">公式</span>。</li>
+<li><b>業務リポジトリの作成</b>: 作業用フォルダを作成し Git リポジトリとして初期化する（社内ポリシーに従い、置き場所とリモートの有無を決める）。この時点ではまだ中身は空でよい。</li>
+<li><b>スキャフォールド生成</b>: リポジトリで Codex を起動し、<b>プロンプト1</b>（§5）を投入する。生成されたツリーと検証スクリプトの実行結果（終了コード 0）を確認する。</li>
+<li><b>AGENTS.md と docs/ の生成</b>: 続けて<b>プロンプト2</b>を投入する。生成された AGENTS.md を人間が読み、禁止事項と検証コマンドが実態に合っているかを確認・微修正する（ここは人の目を通す）。</li>
+<li><b>初回タスク（小さく実務で）</b>: 実在の小さな作業（例: 既存 PowerShell スクリプトのコメント整備や、エクスポート JSON 1件の設計書化）を4要素型で依頼し、Plan → 実装 → 検証 → 報告の流れと消費クレジットを体感する。</li>
+<li><b>PowerShell スキルの整備（Phase 2）</b>: 1週目のうちに<b>プロンプト3</b>で ps-graph-script スキル一式を作る。以後のスクリプト作業はこのスキル経由に寄せる。</li>
+<li><b>運用開始と棚卸し</b>: 日次で使用状況（設定 → 使用状況と請求 → 分析）を確認する習慣をつけ、月1回は Luna で AGENTS.md / docs の棚卸し（doc-gardening）を回す。ミスが再発したら AGENTS.md への1行追加かリンター化で還元する。</li>
+</ol>
+<div class="callout warn">
+<p><b>認証分離の鉄則:</b> Codex を実行するターミナルでは、原則として <code>Connect-MgGraph</code> 等で<b>本番テナントにサインインした状態にしない</b>。スクリプト生成と Pester モック検証まではオフラインで完結させ、本番実行は人間が別ターミナルで行う <span class="tag gem">Gemini調査</span>。</p>
+</div>
+</section>
+
+<section>
+  <h2><span class="no">7.</span>活用例（M365 デバイス管理・領域別）</h2>
+  <p>M365 Copilot / Copilot Cowork はテナント内データの横断検索と Office 文書内支援が強みだが、<b>ローカルでのコード実行・検証ループと、リポジトリ全体をまたぐ複数ファイルの一括整合は守備範囲外</b>。Codex の活用はその空白に絞るのが原則 <span class="tag off">公式</span><span class="tag gem">Gemini調査</span>。</p>
+
+  <h3>7-1. PowerShell スクリプト開発（Graph SDK / Intune / Defender）</h3>
+  <p><b>Copilot では難しかった点 →</b> 生成したスクリプトを手元で実行してエラーを見て直すループが回せず、断片的なコード提示で終わる。<br>
+  <b>Codex でのやり方 →</b> テンプレート雛形（-WhatIf 必須・スコープ最小化・構造化ログ）を起点に実装させ、<b>Pester の Mock で Graph 応答をダミー化</b>してページネーション／リトライ／CSV 出力／-WhatIf 分岐をローカルで検証させ、PSScriptAnalyzer と合わせて「通るまで自己修正」させる。テナント接続なしでロジックを 100% 検証してから人間に渡す形が成立する <span class="tag gem">Gemini調査</span>。</p>
+
+  <h3>7-2. Intune / Defender / Entra の設定・自動化（JSON・KQL）</h3>
+  <p><b>Copilot では難しかった点 →</b> 複数の設定 JSON の依存関係を追えず、差分比較や整合性チェックが「読んで答える」レベルに留まる。<br>
+  <b>Codex でのやり方 →</b> サニタイズ済みエクスポート JSON をリポジトリに置き、①人間が読める設計書（Markdown 表）への一括変換、②検証／本番テナント間の条件付きアクセス JSON の差分抽出と影響範囲の整理、③Defender Advanced Hunting 用 KQL の作成・レビュー、を担当させる。差分抽出は LLM の暗算ではなく<b>正規化スクリプト（GUID・タイムスタンプ等のノイズ除去＋ソート）を書かせて機械的に</b>行わせるのがコツ <span class="tag gem">Gemini調査</span>。</p>
+
+  <h3>7-3. Power Automate（フロー定義 JSON）</h3>
+  <p><b>Copilot では難しかった点 →</b> フロー定義 JSON の構造を保ったままの改修や、式（Workflow Definition Language）の整合性維持ができない。<br>
+  <b>Codex でのやり方 →</b> ゼロから巨大なフロー JSON を書かせると接続参照（Connection References）の ID 不整合が起きやすいため <span class="tag est">推定</span>、既存フローの JSON を読ませて「式の修正」「並列分岐・エラー処理スコープの追加」「仕様書（Markdown ＋ Mermaid フロー図）の自動生成」を担当させるのが最も安定する。レビュー観点（無限ループ防止、エラー処理スコープ、接続参照のハードコード禁止、429 スロットリング対策）はチェックリストとして docs/ に置く <span class="tag gem">Gemini調査</span>。</p>
+
+  <h3>7-4. Power BI（PBIP / TMDL / DAX）</h3>
+  <p><b>Copilot では難しかった点 →</b> モデル全体（複数テーブル・メジャー・リレーションシップ）を横断する一貫した修正ができない。<br>
+  <b>Codex でのやり方 →</b> Power BI プロジェクト（.pbip）と TMDL はテキストベースでフォルダ保持されるためソース管理・AI 編集との相性が極めて高い <span class="tag off">公式</span>（Microsoft Learn: TMDL 概要）。「全メジャーへの /// 説明コメント追記と DAX 重複ロジックの共通化」「Power Query（M）の不要ステップ整理」など<b>複数 .tmdl ファイル横断のリファクタリングとデータ辞書の自動生成</b>をさせる。TMDL のインデント等の厳格な書式ルールは src/power-bi/AGENTS.md に明記し、編集後は Power BI Desktop で開いてエラー確認を人間が行う。</p>
+
+  <h3>7-5. Power Apps（Power Fx / キャンバスアプリ）</h3>
+  <p><b>Copilot では難しかった点 →</b> アプリ全体の画面遷移やコントロール依存関係を把握したうえでのレビューができない。<br>
+  <b>Codex でのやり方 →</b> まず公式制約の確認が必須: キャンバスアプリの現行ソース形式 *.pa.yaml は<b>読み取り専用（変更確認用）で、外部で編集しても読み込みには使われない</b>。外部編集・マージがサポートされるのは Power Platform Git 統合経由のみ <span class="tag off">公式</span>（Microsoft Learn）。したがって Codex の役割は「.pa.yaml 全体を読ませた画面遷移・依存関係の一覧化」「LookUp / ForAll 等のパフォーマンス静的レビュー」「<b>Power Apps Studio にコピペできる改善版 Power Fx 式と変更手順書</b>の提示」に限定する。この制約自体を src/power-apps/AGENTS.md に明記しておく。</p>
+
+  <h3>7-6. Copilot Studio（エージェント定義・トピック）</h3>
+  <p><b>Copilot では難しかった点 →</b> エージェント全体のトピック群を横断した整合性チェック（意図の重複、フォールバック漏れ）ができない。<br>
+  <b>Codex でのやり方 →</b> Power Platform CLI の <code>pac copilot</code>（init / clone / push）やソリューションのエクスポートでトピック YAML をローカルに展開し、網羅的チェックと「エージェント仕様書・問答一覧表」の自動生成をさせる。ただし公式警告として、ソリューションからのトピック直接編集・削除はインポート/エクスポート失敗のリスクがあり、<b>トピック名にピリオド「.」は使えない</b> <span class="tag off">公式</span>（Microsoft Learn）。制約は src/copilot-studio/AGENTS.md に明記する。</p>
+
+  <h3>7-7. 資料・マニュアル・手順書の生成</h3>
+  <p><b>Copilot では難しかった点 →</b> 実装したスクリプトや設定 JSON とパラメータ名まで一致した手順書を、根拠ファイルとセットで作ることができない。<br>
+  <b>Codex でのやり方 →</b> スクリプトを実装した<b>同じセッション内</b>で「今作ったスクリプトとテスト結果を元に、outputs/ に運用手順書を出力せよ」と連続指示する。キャッシュ入力の割引が効くうえ、パラメータ名の食い違いがゼロになる <span class="tag gem">Gemini調査</span>。章立ては templates/runbook.md.tmpl（目的 / 対象 / 前提権限 / 事前確認 / 手順（コマンド＋期待結果）/ 切り戻し / トラブルシュート）に固定し、生成は ops-runbook-gen スキルで「推測を混ぜず事実ベース」を義務付ける。</p>
+
+  <h3>対比表（要点）</h3>
+  <table>
+    <tr><th style="width:22%">比較観点</th><th style="width:36%">M365 Copilot / Copilot Cowork</th><th>ChatGPT Enterprise × Codex</th></tr>
+    <tr><td>リポジトリ全体の文脈保持</td><td>弱い（個別ドキュメント文脈が中心、ファイル間の依存追跡は不得手）</td><td><b>極めて強い</b>（リポジトリ全体を探索し AGENTS.md と docs/ を地図に横断参照）</td></tr>
+    <tr><td>ローカル実行・検証ループ</td><td>不可（生成コードを実行して自己修正できない）</td><td><b>可能</b>（サンドボックス内で PSScriptAnalyzer / Pester / pytest を実行し通るまで自律修正）</td></tr>
+    <tr><td>複数ファイルの一括整合</td><td>断片的（コード断片の提示が中心）</td><td><b>一括更新可能</b>（本体＋テスト＋docs＋手順書を1タスクで整合変更）</td></tr>
+    <tr><td>M365 テナントデータ直接参照</td><td><b>極めて強い</b>（Teams / Outlook / SharePoint / 会議文字起こしを権限範囲で横断検索）</td><td>不可（ローカル作業前提。人間がエクスポートして置く必要がある）</td></tr>
+    <tr><td>Office 文書への直接差し込み</td><td><b>強い</b>（Word / Excel / PowerPoint 内で直接編集）</td><td>テキスト / Markdown / HTML 生成は強いが、社内共有先への投稿は別途手順が必要</td></tr>
+  </table>
+  <p><b>分業の最適形:</b> 会議・メール・Teams からの要件吸い上げは Copilot で行い、Markdown 化した要件を Codex リポジトリに渡して実装・検証・文書化する。最終体裁（Word / PowerPoint 化）は再び Copilot 側で仕上げる <span class="tag gem">Gemini調査</span>。</p>
+</section>
+
+<section>
+  <h2><span class="no">8.</span>Dots 活用例</h2>
+  <div class="callout">
+    <p><b>前提（確定事項）:</b> Dots（ChatGPT dots）は OpenAI が ChatGPT 内で提供する常時稼働型エージェント機能（2026-09-29 DevDay 発表、Enterprise ではデフォルト有効）<span class="tag off">公式</span>。<b>M365 に接続できないのは製品の一律制約ではなく、こちらの環境で有効化されていないため</b>であることをユーザー本人が確認済み。したがって以下の活用例は「現状の接続不可」を前提に成立するものとし、<b>環境側で有効化されれば前提が変わり、活用範囲は広がる</b>。</p>
+  </div>
+  <ul>
+    <li><b>公開情報の定時ウォッチ</b>: 「毎朝、Microsoft Learn の Intune What's New、Windows Release Health、Defender 関連ブログ、PowerShell Gallery の主要モジュール更新を確認し、デバイス管理に影響する変更だけ要約して通知」を定期タスク化する。すべて公開 Web 上の公式情報で、テナントへのログインが不要なため現状でも成立する。</li>
+    <li><b>技術調査の下ごしらえ（Codex クレジットの温存）</b>: KQL 構文や TMDL 仕様など、リポジトリ操作を伴わない純粋な Web 調査を dot に先行させ、要約 Markdown を人間が docs/ に保存してから Codex に渡す。調査と実装で担当を分けることで 1,000 クレジットを実装側に寄せられる。</li>
+    <li><b>汎用ドキュメントの草案</b>: 接続を前提としない IT ポリシー雛形、社内啓発アナウンス文のドラフト、会議前の論点整理。</li>
+  </ul>
+  <div class="callout warn">
+    <p><b>Dots の課金と枠の注意</b> <span class="tag off">公式</span>: Enterprise では 2027-01-13 まで dot 自体は無料だが、<b>2027-01-14 から有効な dot ごとに課金開始</b>（具体額は非公開）。また dot が Codex タスクを開始した場合、その利用は<b>既存の Codex 枠（この 1,000 クレジット）で数えられる</b>。リポジトリ作業は原則として人間がモデルを明示指定して Codex で直接実行する方が予算管理しやすく、不要な dot は 1/13 までに管理者と棚卸ししておくこと。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">9.</span>1,000 クレジット配分計画</h2>
+  <p>消費の仕組みはトークン従量（モデル別の「100万トークンあたりクレジット」× 実トークン量）で、ローカル／クラウド／自動化／コードレビューすべて同じ計算式。今朝の調査レポート（同サイトの Codex クレジット調査）の換算を引用する <span class="tag off">公式</span>。</p>
+  <table>
+    <tr><th>モデル</th><th class="num">入力</th><th class="num">キャッシュ入力</th><th class="num">出力</th><th>位置づけ</th></tr>
+    <tr><td>GPT-6 Luna</td><td class="num">2.5</td><td class="num">0.25</td><td class="num">12.5</td><td>軽量（Sol の 1/20）。定型整形・棚卸し用</td></tr>
+    <tr><td>GPT-6.1 Terra</td><td class="num">25</td><td class="num">1.25</td><td class="num">125</td><td>中位（Sol の半額）。軽めの実装用</td></tr>
+    <tr><td>GPT-6.2 Sol</td><td class="num">50</td><td class="num">2.5</td><td class="num">250</td><td>現行の主力。<b>典型タスク 2〜15 クレジット</b>（公式目安）</td></tr>
+    <tr><td>GPT-6.2 / 6.3 Astra</td><td class="num">200</td><td class="num">10</td><td class="num">1,000</td><td>最上位（Sol の約4倍単価）。難所専用</td></tr>
+  </table>
+  <p class="small">単位: クレジット / 100万トークン。キャッシュ入力は Sol で入力の 1/20 と安く、同一リポジトリでの継続作業ほど消費が下がる構造。Fast モードは消費 2 倍、Ultrafast はさらに高倍率（公式料金ページ）。1,000 クレジット ≒ Sol の典型タスク約 67〜500 回分（公式目安ベース）。</p>
+
+  <h3>配分案（推奨ポートフォリオ）</h3>
+  <table>
+    <tr><th>フェーズ / 用途</th><th>推奨モデル</th><th>想定単価目安</th><th class="num">回数目安</th><th class="num">枠</th><th class="num">割合</th></tr>
+    <tr><td>① 初期ハーネス構築（スキャフォールド・最小 AGENTS.md・検証スクリプト）</td><td>GPT-6.2 Sol</td><td>約5〜10 / 回</td><td class="num">約10〜15回</td><td class="num"><b>100</b></td><td class="num">10%</td></tr>
+    <tr><td>② 日常の実装・改修（PowerShell + Pester、KQL、JSON 分析）</td><td>GPT-6.2 Sol（軽微は Terra）</td><td>約4〜10 / 回</td><td class="num">約50〜100回</td><td class="num"><b>500</b></td><td class="num">50%</td></tr>
+    <tr><td>③ 定型整形・手順書化・棚卸し（テンプレート流し込み、JSON→表変換、doc-gardening）</td><td>GPT-6 Luna</td><td>約0.5〜1.5 / 回</td><td class="num">約100〜200回</td><td class="num"><b>150</b></td><td class="num">15%</td></tr>
+    <tr><td>④ 高難度設計・原因究明（複雑な認証設計、難解なデバッグ、全体レビュー）</td><td>Astra</td><td>約15〜30 / 回</td><td class="num">約5〜10回</td><td class="num"><b>150</b></td><td class="num">15%</td></tr>
+    <tr><td>⑤ 安全バッファ（リテイク・想定外消費の吸収）</td><td>—</td><td>—</td><td class="num">—</td><td class="num"><b>100</b></td><td class="num">10%</td></tr>
+    <tr><td colspan="3"><b>合計（約165〜325タスク相当）</b></td><td class="num"></td><td class="num"><b>1,000</b></td><td class="num"><b>100%</b></td></tr>
+  </table>
+  <p class="small">配分案と単価目安は Gemini 調査の提示を、公式レート表と今朝の換算（Sol 典型タスク 2〜15 クレジット、Luna 約1クレジット/メッセージ級、単価比 Luna : Terra : Sol : Astra ≒ 1 : 10 : 20 : 80）で裏付けたもの <span class="tag gem">Gemini調査</span><span class="tag off">公式</span>。</p>
+
+  <h3>構築の段階（最小構成 → 段階的拡張）</h3>
+  <ul>
+    <li><b>Phase 1（初日・約30〜50クレジット）</b>: ルート AGENTS.md（30〜60行）、ディレクトリ骨格、.codex/config.toml、scripts/verify/test-json-valid.py のみ。</li>
+    <li><b>Phase 2（1週目・約50クレジット）</b>: 最頻の PowerShell スキル（ps-graph-script）と templates/powershell-tool.ps1.tmpl、test-powershell.ps1 を整備。</li>
+    <li><b>Phase 3（運用しながら順次）</b>: タスクが発生したタイミングで intune-json-diff、kql-hunt-author、ops-runbook-gen や領域別 AGENTS.md を1つずつ追加。</li>
+  </ul>
+
+  <h3>浪費パターンと回避策</h3>
+  <table>
+    <tr><th style="width:28%">浪費パターン</th><th style="width:32%">なぜ浪費するか</th><th>回避策</th></tr>
+    <tr><td>巨大な生 JSON（数万行）をそのまま読ませる</td><td>入力トークンが数十万〜数百万に跳ね上がる</td><td>先に Python スクリプトを書かせて必要項目・スキーマだけ抽出させ、その要約だけを読ませる</td></tr>
+    <tr><td>Astra + Ultrafast の常用</td><td>標準 Sol の約4倍 × 高倍率で溶ける</td><td>既定プロファイルを Sol（Standard）に固定する</td></tr>
+    <tr><td>「エラーが出たら直して」の無制限ループ</td><td>失敗のたびに大量のコンテキストを再送し続ける</td><td>指示に「自動リトライは最大3回まで。直らなければ原因と仮説を報告して停止せよ」を明記</td></tr>
+    <tr><td>最初から完璧なハーネス一式を作らせる</td><td>使わないスキルやテンプレートの生成で初期枠を食う</td><td>最小構成から始め、必要になった部品だけ順次追加（Phase 制）</td></tr>
+    <tr><td>dot 経由で Codex を無計画に起動</td><td>dot の起動分も同じ 1,000 クレジットプールを消費する</td><td>リポジトリ作業は人間がモデル指定して直接実行。dot は公開情報の収集・要約に限定</td></tr>
+  </table>
+  <div class="callout warn">
+    <p><b>プールの性質に注意</b> <span class="tag off">公式</span>: Enterprise のクレジットは契約レベルの共有プールで、超過制限（overage limit）は既定で上限なし＝尽きても利用は止まらず契約課金に流れうる。「設定 → 使用状況と請求 → 分析」で消費を日次確認し、想定外の枯渇に早く気づける状態にしておくこと。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">10.</span>公式情報と Gemini 調査の食い違い（公式を優先した点）</h2>
+  <table>
+    <tr><th style="width:24%">論点</th><th style="width:36%">Gemini 調査の記述</th><th>公式一次情報（本レポートの採用形）</th></tr>
+    <tr><td><b>プロファイルの置き方</b></td><td>config.toml 内に <code>[profiles.xxx]</code> テーブルを書く形式で例示</td><td><b>プロファイルは <code>~/.codex/&lt;name&gt;.config.toml</code> の別ファイル方式</b>が現行仕様。本レポートの例はすべて別ファイル方式に直した</td></tr>
+    <tr><td><b>繰り返し作業の部品化</b></td><td>Skills 中心の記述（カスタムプロンプトへの言及なし）</td><td>Skills が正解である点は一致。加えて<b>カスタムプロンプトは deprecated で後継が Skills</b>（<code>~/.codex/prompts/</code> は存続記載のみ）であることを明示した</td></tr>
+    <tr><td><b>自動実行の名称</b></td><td>「定期実行」等の一般表現</td><td>現行名称は <b>Scheduled tasks</b>（旧 Automations）。本レポートでは現行名称に統一した</td></tr>
+    <tr><td><b>キャッシュ入力の単価</b></td><td>「キャッシュ済み入力は通常入力の 1/20」と一般化</td><td>1/20 は <b>Sol の場合</b>（50 → 2.5）。モデルにより率は異なる（Luna は 1/10）ため、本レポートではモデル別表記にした</td></tr>
+    <tr><td><b>Dots と M365 接続</b></td><td>依頼前提どおり「接続不可の制約下での活用」を提示</td><td>接続できない理由は<b>こちらの環境で有効化されていないため</b>（ユーザー確認済み）。製品の一律制約ではないため、レポートでは確定前提として明記し「有効化されれば前提が変わる」を添えた</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="no">11.</span>失敗パターンと注意点</h2>
+  <table>
+    <tr><th style="width:26%">失敗パターン</th><th style="width:34%">リスク</th><th>防止策</th></tr>
+    <tr><td>機密情報・テナント情報の混入</td><td>エクスポート JSON やログに含まれる Tenant ID、シークレット、UPN、端末名がリポジトリやクラウド側に残る</td><td>test-json-valid.py（pre-commit フック推奨）で GUID・JWT・secret キーを自動検知。実データは匿名化してから src/ に置く</td></tr>
+    <tr><td>承認なしの破壊的操作</td><td>削除コマンドや本番向け Graph API の変更系呼び出しを誤実行</td><td>approval_policy = "on-request" と workspace-write を維持。本番認証済みセッションを開いたまま Codex を動かさない</td></tr>
+    <tr><td>共有プールの想定外枯渇</td><td>他メンバーや自動ループで気づかぬうちに枠を超過（超過制限は既定で上限なし）</td><td>使用状況の日次チェック。Astra / Fast の安易な利用を避け、リトライ上限を指示に組み込む</td></tr>
+    <tr><td>Web 検索経由のプロンプトインジェクション</td><td>外部ページに仕込まれた悪意ある指示を読んでローカルコマンドを実行</td><td>web_search = "cached"（既定）を維持し live を避ける</td></tr>
+    <tr><td>AGENTS.md の肥大化・陳腐化</td><td>500行超で古いルールと新仕様が矛盾し、指示が埋もれる</td><td>行数上限を機械チェックし、詳細は docs/ へ。月1回の棚卸し（doc-gardening）</td></tr>
+    <tr><td>「非編集形式」への過信</td><td>.pa.yaml を直接書き換えて反映できると思込み手戻りが発生</td><td>領域別 AGENTS.md に公式制約（.pa.yaml は読み取り専用、トピック名「.」禁止等）を明記し、最終反映は人間が握る</td></tr>
+  </table>
+  <h3>会社 PC での最低限のセキュリティ運用（チェックリスト）</h3>
+  <ol>
+    <li><b>認証分離</b>: Codex を実行するターミナルでは本番テナントにサインインした状態にしない（生成・モック検証はオフライン完結、本番実行は人間の別ターミナル）。</li>
+    <li><b>入力サニタイズ</b>: 会社データをリポジトリに入れる前に、ローカルのサニタイズ処理で PII・テナント固有 ID を置換する。</li>
+    <li><b>Dots の管理確認</b>: 2027-01-14 の課金開始に備え、試用する dot の数と範囲を 2027-01-13 までに管理者と確認する。</li>
+    <li><b>管理者制御の活用</b>: 可能なら requirements.toml で danger-full-access 等の危険設定を組織として禁止する <span class="tag off">公式</span>。</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="no">12.</span>出典と未確認事項</h2>
+  <h3>主な出典（確認日: 2026-12-15）</h3>
+  <ul>
+    <li>OpenAI 公式ドキュメント（Codex: AGENTS.md / config.toml / Skills / Scheduled tasks / プロンプト指針 / Enterprise 管理）― ハーネス骨格・階層・32KiB 上限・プロファイル別ファイル方式・カスタムプロンプト deprecated 等の一次情報</li>
+    <li>OpenAI「Harness engineering: leveraging Codex in an agent-first world」― AGENTS.md を地図化する実践、機械的強制の優先（Gemini 調査経由で参照）</li>
+    <li>OpenAI Help Center（ChatGPT レートカード: Business / Enterprise / Edu のクレジット制料金）― モデル別単価、Sol 典型タスク 2〜15 クレジット</li>
+    <li>OpenAI「Bringing dots to more people in ChatGPT」― dots の提供形態、2027-01-14 からの課金、dot 起動の Codex タスクは既存枠で計上</li>
+    <li>Microsoft Learn（TMDL 概要 / キャンバスアプリのソースコードファイル（pa.yaml）/ Copilot Studio のソリューション経由エクスポート・インポート）― 領域別の公式制約</li>
+    <li>本サイト掲載の「ChatGPT Enterprise × Codex クレジット調査レポート」（2026-12-15）― 消費の仕組みと 1,000 クレジット換算</li>
+    <li>Web Gemini 網羅調査（2026-12-15）― 構成案・領域別適用・配分案・構築プロンプト・失敗パターンの実践知部分</li>
+  </ul>
+  <h3>未確認・要確認事項</h3>
+  <ul>
+    <li><span class="tag unk">未確認</span> 自社契約がクレジット制か USD トークン課金制か（配分計画の前提。契約側で確認が必要）</li>
+    <li><span class="tag unk">未確認</span> 自社テナントで Codex Cloud が有効化されているか、開始モデル / Fast Mode のワークスペース設定の現状</li>
+    <li><span class="tag unk">未確認</span> Dots の 2027-01-14 以降の課金単価（公式非公開）</li>
+    <li><span class="tag unk">未確認</span> M365 管理業務に特化した公式の AGENTS.md 例・MCP サーバー・プロンプト例は一次情報に存在しない（本レポートの業務別設計は汎用仕様の読み替え）</li>
+    <li><span class="tag est">推定</span> Power Automate のフロー JSON をゼロから生成させる場合の不整合リスク、配分案の回数目安（単価は公式、消費量はタスク内容で変動）</li>
+  </ul>
+</section>
+
+<footer>
+  ChatGPT Enterprise × Codex ハーネス構築レポート ／ 確認日 2026-12-15 ／ 本レポートは公開情報に基づく設計提案であり、自社契約・テナント設定の確認事項（§12）を含みます。
+</footer>
+
+</div>
+</body>
+</html>
