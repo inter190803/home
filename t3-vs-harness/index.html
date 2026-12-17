@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T3 Code vs Harness ― スマホからAIエージェントを操作するなら、どっち？</title>
+<meta name="description" content="スマホからAIエージェントを操作する2つの選択肢、T3 Code と Harness（Autonomous）を、Antigravity中心の自宅運用の実務観点で一次情報から比較した資料。">
+<style>
+  :root{
+    --ink:#101828; --ink2:#344054; --mut:#667085; --line:#e4e7ec;
+    --bg:#ffffff; --bg2:#f8fafc; --card:#ffffff;
+    --t3:#2563eb; --t3bg:#eff6ff;
+    --hn:#7c3aed; --hnbg:#f5f3ff;
+    --good:#067647; --warn:#b54708; --bad:#b42318;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.75; font-size:16px;}
+  a{color:var(--t3); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,#0b1226 0%,#1e2a5a 55%,#3b2a6d 100%); color:#fff; padding:72px 0 64px;}
+  .hero .eyebrow{display:inline-block; font-size:13px; letter-spacing:.14em; font-weight:700;
+    border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 14px; color:#dbe4ff;}
+  .hero h1{font-size:clamp(28px,4.4vw,46px); line-height:1.35; font-weight:800; margin:22px 0 18px;}
+  .hero h1 .hl-t3{color:#93c5fd;} .hero h1 .hl-hn{color:#c4b5fd;}
+  .hero p.lead{font-size:clamp(15px,2vw,18px); color:#e2e8f0; max-width:860px;}
+  .hero .cta{margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;}
+  .hero .cta a{display:inline-block; padding:12px 26px; border-radius:999px; font-weight:700; font-size:15px;}
+  .hero .cta a.primary{background:#fff; color:#1e2a5a;}
+  .hero .cta a.ghost{border:1px solid rgba(255,255,255,.5); color:#fff;}
+  .hero .cta a:hover{text-decoration:none; opacity:.88;}
+  .verdict{margin-top:34px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--radius); padding:20px 24px; max-width:860px;}
+  .verdict b{color:#fff;}
+  .verdict p{color:#dbe4ff; font-size:15px;}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0 8px;}
+  .kicker{font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--t3); text-transform:uppercase;}
+  h2{font-size:clamp(23px,3vw,32px); font-weight:800; line-height:1.4; margin:8px 0 14px;}
+  .sub{color:var(--ink2); max-width:880px;}
+  .note-box{background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:16px 20px; font-size:14.5px; color:#713f12; margin-top:22px;}
+  .note-box b{color:#92400e;}
+
+  /* pain cards */
+  .grid{display:grid; gap:18px;}
+  .grid.c4{grid-template-columns:repeat(4,1fr);}
+  .grid.c2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:900px){.grid.c4{grid-template-columns:repeat(2,1fr);} .grid.c2{grid-template-columns:1fr;}}
+  @media(max-width:560px){.grid.c4{grid-template-columns:1fr;}}
+  .pain{background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .pain .ic{width:40px;height:40px;border-radius:10px;background:#fee4e2;color:var(--bad);
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .pain h3{font-size:16.5px; margin-bottom:6px;}
+  .pain p{font-size:14.5px; color:var(--ink2);}
+
+  /* product cards */
+  .prod{border:1px solid var(--line); border-radius:20px; padding:30px; background:var(--card);
+    box-shadow:0 6px 24px rgba(16,24,40,.05);}
+  .prod.t3{border-top:6px solid var(--t3);}
+  .prod.hn{border-top:6px solid var(--hn);}
+  .prod .tag{display:inline-block; font-size:12.5px; font-weight:700; padding:3px 12px; border-radius:999px;}
+  .prod.t3 .tag{background:var(--t3bg); color:var(--t3);}
+  .prod.hn .tag{background:var(--hnbg); color:var(--hn);}
+  .prod h3{font-size:24px; font-weight:800; margin:12px 0 2px;}
+  .prod .maker{color:var(--mut); font-size:14px; margin-bottom:14px;}
+  .prod p{color:var(--ink2); font-size:15.5px;}
+  .prod ul{margin:16px 0 0 0; list-style:none;}
+  .prod ul li{padding:7px 0 7px 26px; position:relative; font-size:15px; color:var(--ink2); border-top:1px dashed var(--line);}
+  .prod ul li::before{content:""; position:absolute; left:2px; top:15px; width:9px; height:9px; border-radius:50%;}
+  .prod.t3 ul li::before{background:var(--t3);}
+  .prod.hn ul li::before{background:var(--hn);}
+  .prod ul li b{color:var(--ink);}
+  .badge-installed{display:inline-block; background:#dcfae5; color:var(--good); font-weight:700;
+    font-size:12.5px; padding:3px 12px; border-radius:999px; margin-left:8px; vertical-align:middle;}
+  .badge-notyet{display:inline-block; background:#f2f4f7; color:var(--mut); font-weight:700;
+    font-size:12.5px; padding:3px 12px; border-radius:999px; margin-left:8px; vertical-align:middle;}
+
+  /* table */
+  .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); margin-top:26px;}
+  table{border-collapse:collapse; width:100%; min-width:820px; font-size:14.8px;}
+  th,td{padding:14px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);}
+  thead th{background:#0b1226; color:#fff; font-size:15.5px;}
+  thead th.axis{background:#1d2939;}
+  tbody th{width:170px; background:var(--bg2); font-weight:700; color:var(--ink); white-space:nowrap;}
+  tbody td{width:calc((100% - 170px)/2); color:var(--ink2);}
+  tbody tr:last-child th, tbody tr:last-child td{border-bottom:none;}
+  .win{font-weight:700; color:var(--ink);}
+  .mark{font-weight:800;}
+  .m-good{color:var(--good);} .m-mid{color:var(--warn);} 
+  td .small{display:block; font-size:13.5px; color:var(--mut); margin-top:3px;}
+
+  /* recommend */
+  .rec{border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; background:var(--card);}
+  .rec + .rec{margin-top:18px;}
+  .rec .q{font-size:15px; color:var(--mut); font-weight:700;}
+  .rec h3{font-size:20px; margin:4px 0 8px;}
+  .rec h3 .pick-t3{color:var(--t3);} .rec h3 .pick-hn{color:var(--hn);}
+  .rec p{color:var(--ink2); font-size:15.5px;}
+  .rec ul{margin:10px 0 0 20px; color:var(--ink2); font-size:15px;}
+
+  /* summary */
+  .summary{background:linear-gradient(135deg,#0b1226,#3b2a6d); color:#fff; border-radius:20px; padding:38px 40px; margin-top:26px;}
+  .summary h3{font-size:24px; margin-bottom:12px;}
+  .summary p{color:#e2e8f0; font-size:16px; max-width:900px;}
+  .summary .next{margin-top:20px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    border-radius:12px; padding:16px 20px; font-size:15px; color:#dbe4ff;}
+  .summary .next b{color:#fff;}
+
+  .plain-box{border:1px solid var(--line); border-radius:var(--radius); padding:24px 28px; background:var(--bg2); margin-top:22px;}
+  .plain-box h3{font-size:18px; margin-bottom:10px;}
+  .plain-box ul{margin-left:20px; color:var(--ink2); font-size:15px;}
+  .plain-box p{color:var(--ink2); font-size:15px;}
+
+  footer{margin-top:70px; border-top:1px solid var(--line); padding:34px 0 60px; color:var(--mut); font-size:13.5px;}
+  footer h4{color:var(--ink2); font-size:14px; margin-bottom:8px;}
+  footer ul{margin:0 0 18px 18px;}
+  footer li{margin:3px 0; word-break:break-all;}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">比較資料 ― スマホ × AIエージェント操作</span>
+    <h1>結論 ― Antigravityをスマホで操るなら<span class="hl-t3">T3 Code</span>。<br>
+    複数マシンの管制塔を狙うなら<span class="hl-hn">Harness</span>。</h1>
+    <p class="lead">どちらも無料・オープンソースで、料金の差はありません。差がつくのは「スマホからどこまで完結できるか」と「いまの自宅運用との噛み合わせ」。自宅PC（Zorin OS / Intel N100）常時稼働＋Tailscale＋Pixel、というあなたの前提で、一次情報をもとに比べました。</p>
+    <div class="cta">
+      <a class="primary" href="#compare">比較表を見る</a>
+      <a class="ghost" href="#recommend">用途別のおすすめへ</a>
+    </div>
+    <div class="verdict">
+      <p><b>あなたの環境での答え：</b> 本命は <b>T3 Code</b>。Antigravityへの公式対応（ACP統合）が深く、スマホで「投げる・見る・承認する・差分を見る・コミットする」まで完結し、しかも自宅PCには導入済みです。Harnessは、将来 Claude Code / Codex の複数マシン運用が主役になったときに再評価する候補、という位置づけが妥当です。</p>
+    </div>
+    <div class="note-box" style="background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.25); color:#e2e8f0;">
+      <b style="color:#fff;">比較対象の特定について：</b> 「ハーネスエージェント」という名称の製品は確認できませんでした。本資料では、スマホからAIエージェントを操作する実在の製品のうち最も該当する、Autonomous社の <b style="color:#fff;">「Harness」</b>（オープンソース：openharness）を指すものとして比較しています。同名の別製品「Worse Harness」については末尾に補足しました。
+    </div>
+  </div>
+</header>
+
+<!-- ===================== PAIN ===================== -->
+<section>
+  <div class="wrap">
+    <div class="kicker">課題</div>
+    <h2>エージェントは、外出中に止まる</h2>
+    <p class="sub">自宅PCでエージェントを回す運用が軌道に乗るほど、「PCの前にいない時間」がボトルネックになります。スマホ操作レイヤーに求められるのは、派手な機能ではなく次の4つです。</p>
+    <div class="grid c4" style="margin-top:26px;">
+      <div class="pain">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>承認待ちで数時間止まる</h3>
+        <p>エージェントは権限の確認で手を止めます。気づくのが帰宅後では、半日が消えます。</p>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+        <h3>SSHでは「覗く」だけ</h3>
+        <p>ターミナルアプリでCUIを眺めることはできても、承認・差分確認・指示の追加入力は苦行です。</p>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>通知がなければ気づけない</h3>
+        <p>完了・失敗・承認待ちがプッシュで届いて初めて、外出先が「作業場」になります。</p>
+      </div>
+      <div class="pain">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>差分を見ずに進めたくない</h3>
+        <p>「何を変えたか」を確認してから取り込む。その一手間をスマホで済ませられるかが分かれ目です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="kicker">両者の紹介</div>
+    <h2>似て非なる2つの「リモコン」</h2>
+    <p class="sub">どちらも「手持ちのエージェント契約（サブスクリプション）をそのまま使う」BYOS型で、本体は無料です。ただし設計思想が正反対に近いところがあります。</p>
+    <div class="grid c2" style="margin-top:26px;">
+      <div class="prod t3">
+        <span class="tag">スマホ起点の軽量コントロールパネル</span><span class="badge-installed">自宅PCに導入済み</span>
+        <h3>T3 Code</h3>
+        <div class="maker">Ping Labs / T3 Tools, Inc. ― MITライセンス・無料</div>
+        <p>エージェントCLIそのものではなく、既存のエージェントCLIを裏側で駆動する「制御プレーン」。ホストPCで常駐サーバーが動き、スマホ・Web・デスクトップが同じスレッドをリアルタイムに操作します。</p>
+        <ul>
+          <li><b>Antigravityは公式サポート</b>：Google公式のACPエージェントを直接駆動。既存の <b>agy</b> を指定でき、スキル・ルール・MCP等の設定も共有</li>
+          <li><b>スマホで完結</b>：新規タスク、監視、承認カード、差分レビュー、コミット、ターミナルまでネイティブアプリで操作可能</li>
+          <li><b>接続はマルチルート</b>：Tailscale／LAN直結と公式中継「T3 Connect」の併用・自動切替に対応</li>
+          <li><b>あなたの環境では導入済み</b>：v0.1.16をsystemd常駐化し、Tailscale経由の疎通（HTTP 200）まで確認済み。残りはサインインと権限設定のみ</li>
+          <li>注意：<b>プッシュ通知にはT3 Connectの有効化が必須</b>。権限の初期値はFull accessのため、<b>Supervisedへの変更が前提</b></li>
+        </ul>
+      </div>
+      <div class="prod hn">
+        <span class="tag">全マシンを束ねる管制塔</span><span class="badge-notyet">未導入</span>
+        <h3>Harness</h3>
+        <div class="maker">Autonomous ― MITライセンス・ソフトウェア無料（専用ハードウェアは別売）</div>
+        <p>エージェントをtmuxセッション（＝harness）で走らせ、ラップせずにトランスクリプトと各社のフックで把握する「コマンドセンター」。デスクトップアプリが主役で、スマホはそのコンパニオンという設計です。</p>
+        <ul>
+          <li><b>複数マシン×複数エージェント</b>：自宅・職場・クラウドの全マシンのエージェントを1つの画面に集約。各harnessにworktreeを割り当て</li>
+          <li><b>スマホアプリあり</b>：iOS「Autonomous Harness」／Android「OpenHarness」。監視、返答、承認、開始・停止、音声入力に対応</li>
+          <li><b>接続は自前のE2E暗号化</b>：WebRTC直通→Cloudflare TURN→リレーの順に自動選択。Tailscaleもポート開放も不要</li>
+          <li><b>対応エージェントは14種以上</b>：Claude Code、Codex、Cursor、OpenCode、Pi、Hermes、Devin、Amp、GitHub Copilot、<b>Antigravity</b> ほか</li>
+          <li>注意：Antigravity統合はtmux／フック型で、<b>構造化連携の深さは未確認</b>。音声入力はE2E暗号化の対象外（Deepgramで文字起こし）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARE ===================== -->
+<section id="compare">
+  <div class="wrap">
+    <div class="kicker">比較表</div>
+    <h2>スマホ操作の実務で比べる</h2>
+    <p class="sub">凡例：<span class="mark m-good">◎</span> 強み ／ <span class="mark m-good">○</span> 対応 ／ <span class="mark m-mid">△</span> 条件付き・未確認あり。仕様は2026-12-17時点の公式情報に基づきます。</p>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th class="axis">比較軸</th><th>T3 Code</th><th>Harness（Autonomous）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>対応エージェント</th>
+            <td>組み込み9種（Claude Code、Codex、Grok Build、Antigravity、OpenCode、Kiro、Pi、Muse Code、fx）＋ACP拡張</td>
+            <td>14種以上（Claude Code、Codex、Cursor、OpenCode、Pi、Hermes、Command Code、Devin、Muse Code、Amp、Antigravity、GitHub Copilot、Grok Build、Kilo Code）</td>
+          </tr>
+          <tr>
+            <th>Antigravity対応</th>
+            <td><span class="mark m-good">◎</span> <span class="win">公式ACP統合</span>。Google公式エージェントを直接駆動し、既存agyの指定、スキル・ルール・MCP設定の共有、利用枠表示まで対応</td>
+            <td><span class="mark m-good">○</span> 対応リストに掲載あり。ただし方式はtmuxセッション＋トランスクリプト／フック読み取り型で、承認カード等の構造化連携の深さは<span class="win">未確認</span></td>
+          </tr>
+          <tr>
+            <th>スマホアプリ</th>
+            <td>ネイティブアプリ（iOS App Store／Android Google Play）</td>
+            <td>ネイティブアプリ（iOS「Autonomous Harness」／Android「OpenHarness」）</td>
+          </tr>
+          <tr>
+            <th>新規タスク投入</th>
+            <td><span class="mark m-good">○</span> プロジェクト追加、モデル・思考レベル選択、Worktree切替、音声入力、画像・PDF等の添付までスマホで可能</td>
+            <td><span class="mark m-good">○</span> マシンとエージェントを選んで開始。音声入力（長押しトーク）対応</td>
+          </tr>
+          <tr>
+            <th>監視</th>
+            <td><span class="mark m-good">○</span> スレッド一覧、ツール呼び出しログ、サブエージェント状況（読み取り）、利用枠、ホストの負荷警告と高負荷エージェントの強制停止</td>
+            <td><span class="mark m-good">○</span> ライブのターミナル画面をそのまま表示（スクロールバック共有）。「あなた待ち」のバッジ表示</td>
+          </tr>
+          <tr>
+            <th>追加指示</th>
+            <td><span class="mark m-good">○</span> 追加入力のキュー送信・ステアリング、Stop、スレッド途中での別モデルへの切替（Context handoff）</td>
+            <td><span class="mark m-good">○</span> ターミナルへの送信・キー入力、質問への回答バンド。ターミナル操作が前提の設計</td>
+          </tr>
+          <tr>
+            <th>承認／拒否</th>
+            <td><span class="mark m-good">◎</span> <span class="win">権限モード（Supervised／Auto-accept edits／Auto／Full access）＋承認カード</span>。フィードバック付き拒否も可。サブエージェントの承認も親に集約</td>
+            <td><span class="mark m-good">○</span> スマホからのコマンド承認に対応。エージェント側の権限モードに乗る形で、制御プレーン側の専用モード設計ではない</td>
+          </tr>
+          <tr>
+            <th>差分確認</th>
+            <td><span class="mark m-good">○</span> <span class="win">「Review changes」でファイル別・ターン別の差分レビュー</span>、確認済みチェックまで対応</td>
+            <td><span class="mark m-mid">△</span> スマホ専用の差分レビューUIは未確認。ターミナル表示が中心（デスクトップ側の機能とは別）</td>
+          </tr>
+          <tr>
+            <th>コミット</th>
+            <td><span class="mark m-good">○</span> スマホからCommit可能<span class="small">※確認なしで即コミットされる仕様のため、スマホ操作時は要注意</span></td>
+            <td><span class="mark m-mid">△</span> スマホからのコミット専用UIは未確認（ターミナル経由のgit操作は可能）</td>
+          </tr>
+          <tr>
+            <th>プッシュ通知</th>
+            <td><span class="mark m-mid">△</span> 完了・失敗・承認待ちの通知＋Android 16以降のLive Updatesに対応。ただし<span class="win">T3 Connectのサインインと「Publish agent activity」の有効化が必須</span>で、Tailscale直結のみでは届かない</td>
+            <td><span class="mark m-good">○</span> APNs／FCMプッシュとローカル通知に対応（公式リリース記録および一次情報ベースの調査による）。アカウントへのログインが前提</td>
+          </tr>
+          <tr>
+            <th>接続方式</th>
+            <td>Tailscale／LAN直結とT3 Connect中継の併用・自動切替<span class="small">あなたの既存のTailscale前提とそのまま噛み合う</span></td>
+            <td>自前経路（WebRTC直通→Cloudflare TURN→リレー）。デーモンが外向きに接続するためポート開放不要<span class="small">Tailscaleは不要になるが、既存前提とは別系統の接続になる</span></td>
+          </tr>
+          <tr>
+            <th>権限・セキュリティ</th>
+            <td>ペアリングコードで端末を紐付け（失効・権限スコープ指定可）。コードや資格情報はT3のサーバーへ送らない設計（公式FAQ）。テレメトリは無効化可能<span class="small">あなたの環境では無効化済み。通知有効化時はプロジェクト名・スレッドタイトル等がリレーに送られる</span></td>
+            <td><span class="win">E2E暗号化</span>（ChaCha20-Poly1305、X25519、Ed25519のピン留め）でリレーは中身を読めない。マシンごとにリモートパスワード<span class="small">例外：音声入力はサーバー側で文字起こしされE2E対象外。エージェント名や直近プロンプトがルーティングモデルに送られる場合がある</span></td>
+          </tr>
+          <tr>
+            <th>セットアップと運用負荷</th>
+            <td><span class="mark m-good">◎</span> CLI導入＋<code>t3 service install</code>で常駐化。<span class="win">あなたの環境は導入・常駐・Tailscale疎通まで完了済み</span>で、残作業はサインイン、Supervised設定、スマホのペアリングのみ</td>
+            <td>CLI導入＋<code>harness login</code>＋リモートパスワード設定＋<code>harness start</code>。Linuxではtmuxが前提。常駐デーモン型で、アプリを閉じてもエージェントは動き続ける<span class="small">あなたの環境では未導入（新規セットアップが必要）</span></td>
+          </tr>
+          <tr>
+            <th>料金</th>
+            <td>本体無料（MIT）・BYOS。T3 Connectはホスト3台まで無料（4台以上は有料プラン連携）</td>
+            <td>ソフトウェア無料（MIT）・BYOS。有料ソフトウェアプランの記載は公式に見当たらない。専用ハードウェアは別売（Device $149／Pro $299／Server $1,499〜）</td>
+          </tr>
+          <tr>
+            <th>既存の直接agy運用との関係</th>
+            <td><span class="win">補完レイヤー</span>。認証プロファイルは既存の端末agyと分離され、直接agy運用には干渉しない。T3側の作業はWorktree分離が前提で、利用枠は同一アカウントの共通プールから消費</td>
+            <td><span class="win">置き換え寄り</span>。エージェントをHarness経由（tmuxセッション）で起動する設計が前提で、直接agyのheadlessセッションをそのまま取り込むことはできない</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECOMMEND ===================== -->
+<section id="recommend">
+  <div class="wrap">
+    <div class="kicker">用途別のおすすめ</div>
+    <h2>「どう使いたいか」で答えが決まる</h2>
+    <div style="margin-top:22px;">
+      <div class="rec">
+        <div class="q">ケース1 ― Antigravityを、外出先のスマホだけで回し切りたい</div>
+        <h3>おすすめ： <span class="pick-t3">T3 Code</span></h3>
+        <p>この用途では差ははっきりしています。</p>
+        <ul>
+          <li>Antigravityへの統合が公式ACPで最も深く、モデル選択・利用枠・設定共有まで揃う</li>
+          <li>承認カード、差分レビュー、コミットまでスマホの専用UIで完結する</li>
+          <li>自宅PCへの導入とTailscale疎通が完了済みで、今日からでも残作業（サインイン等）だけで使い始められる</li>
+        </ul>
+      </div>
+      <div class="rec">
+        <div class="q">ケース2 ― Claude CodeやCodexを、自宅・職場・クラウドの複数マシンで束ねたい</div>
+        <h3>おすすめ： <span class="pick-hn">Harness</span></h3>
+        <p>「全マシン・全エージェントを1つの管制塔で」という設計はHarnessの独壇場です。</p>
+        <ul>
+          <li>マシンをまたいだセッション一覧、相互メッセージ、エージェント自身による別エージェントの起動まで視野に入った設計</li>
+          <li>接続はE2E暗号化の自前経路で完結し、Tailscale等の追加構成がいらない</li>
+          <li>スマホは「見守りと返答」に割り切った作りで、外出先の軽い介入には十分</li>
+        </ul>
+      </div>
+      <div class="rec">
+        <div class="q">ケース3 ― 止まったらすぐ気づきたい（通知を最重視）</div>
+        <h3>おすすめ： <span class="pick-t3">T3 Code</span>（条件付き） ／ Harnessも可</h3>
+        <p>どちらもプッシュ通知に対応しますが、条件の置き方が違います。T3 CodeはTailscale直結だけでは通知が届かず、T3 Connectの有効化（＋通知用にプロジェクト名等がリレーへ送られることの許容）が前提。Harnessはアカウント運用が前提でプッシュに対応します。Antigravityの「承認待ち」を通知で受けてそのまま承認まで進めたいなら、承認カードとセットのT3 Codeが実務的です。</p>
+      </div>
+      <div class="rec">
+        <div class="q">ケース4 ― いまの直接agyハーネス（Muse経由の運用）を壊したくない</div>
+        <h3>おすすめ： <span class="pick-t3">T3 Code</span></h3>
+        <p>T3 Codeは既存の直接agy運用と認証プロファイルを分離して共存できる「補完レイヤー」として設計され、あなたの環境でもその前提で導入済みです。Harnessはエージェントの起動経路そのものをHarness側に寄せる設計のため、導入は「移行」の判断になります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUMMARY ===================== -->
+<section>
+  <div class="wrap">
+    <div class="kicker">まとめ</div>
+    <h2>入口は1つに絞るのが正解</h2>
+    <div class="summary">
+      <h3>あなたの環境では、T3 Codeが本命。Harnessは「次の主役候補」として温存。</h3>
+      <p>Zorin OS（N100・メモリ約12GB）の常時稼働PC、Tailscale、Antigravity中心、Pixelから操作――この前提では、公式ACP統合・スマホ完結のUI・軽量な常駐・導入済みという4点でT3 Codeが明確に先行します。Harnessの強み（複数マシンの管制、E2E暗号化、エージェント間連携）は本物ですが、それが効くのはClaude Code／Codexの複数マシン運用が主役になってから。併用自体は可能でも、スマホ操作の入口が2つになると「どこで何が動いているか」が曖昧になるため、主を1つに決めることを勧めます。</p>
+      <div class="next">
+        <b>次の一歩：</b> T3 Code側の残作業は3つだけです ― ①Web UIでAntigravityにサインイン、②PermissionsをSupervisedに変更、③Pixelにアプリを入れてペアリング（プッシュ通知が欲しい場合のみT3 Connectを有効化）。Harnessを試す場合は、本番リポジトリではなくテスト用フォルダでCLIだけを触るのが安全です。
+      </div>
+    </div>
+
+    <div class="plain-box">
+      <h3>未確認事項（推測で埋めていない点）</h3>
+      <ul>
+        <li>HarnessのAntigravity連携の深さ（承認の構造化表示、利用枠表示、設定共有の有無）― 対応リストへの掲載は確認済みだが、公式ドキュメント上の詳細は確認できなかった</li>
+        <li>Harnessのスマホアプリにおける差分レビュー専用UI・コミット操作の可否</li>
+        <li>Harnessのリレー／アカウントの料金体系（2026-12-17時点で公式に有料ソフトウェアプランの記載なし。将来の変更は未確認）</li>
+        <li>両製品とも、あなたのPixel 10 Pro実機での最終挙動は未検証（T3 Codeはサインイン後のスレッド実行、Harnessは未導入）</li>
+        <li>同名の別製品「Worse Harness」のプッシュ通知の有無</li>
+      </ul>
+    </div>
+
+    <div class="plain-box">
+      <h3>補足：もう1つの「Harness」― Worse Harness</h3>
+      <p>同じ「Harness」を名乗る別製品として、<b>Worse Harness</b>（GitHub: rraahh133/Worse、Apache-2.0）もあります。Rust製のネイティブデスクトップアプリで、Claude Code／Codex／AntigravityをACPで統合し、利用枠のフェイルオーバーやサブエージェント連携を備え、スマホ向けにはアプリ内蔵のモバイルWebクライアント（QRコード／8文字コードでペアリング、端末ごとのトークン認証）を配信します。Antigravity対応という点では目を引きますが、2026-11-14に公開されたばかりの小規模プロジェクト（2026-12-17時点でスター12件）で、プッシュ通知の有無も未確認のため、本比較の対象からは外しました。今後の成熟次第で再評価の余地があります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <h4>出典（一次情報を優先）</h4>
+    <ul>
+      <li>T3 Code 公式リポジトリ・ドキュメント： <a href="https://github.com/pingdotgg/t3code">github.com/pingdotgg/t3code</a>（Install／Antigravity Provider／Permission modes／Remote access／Mobile notifications／FAQ）</li>
+      <li>T3 Code 公式サイト： <a href="https://t3.codes/">t3.codes</a></li>
+      <li>先行調査レポート（T3 Code・Orca徹底調査、2026-12-15）： <a href="https://inter190803.github.io/home/t3-orca-report/">inter190803.github.io/home/t3-orca-report/</a></li>
+      <li>自宅環境の導入記録： T3 Code セットアップ記録（2026-12-16、v0.1.16導入・systemd常駐・Tailscale疎通確認）</li>
+      <li>Harness 公式リポジトリ： <a href="https://github.com/autonomous-ai/openharness">github.com/autonomous-ai/openharness</a>（README／mobile RELEASE）</li>
+      <li>Harness 公式ドキュメント： <a href="https://harness.autonomous.ai/llms.txt">harness.autonomous.ai/llms.txt</a>、<a href="https://harness.autonomous.ai/download">ダウンロードページ</a>、<a href="https://www.autonomous.ai/harness">autonomous.ai/harness</a></li>
+      <li>Harness の二次情報（一次情報ベースの調査・レビュー）： <a href="https://podium.do/compare/agents/products/harness-by-autonomous/">Podium</a>、<a href="https://getshipradar.com/articles/harness-autonomous-review/">Ship Radar レビュー</a></li>
+      <li>Worse Harness 公式リポジトリ： <a href="https://github.com/rraahh133/Worse">github.com/rraahh133/Worse</a></li>
+    </ul>
+    <p>調査日：2026-12-17。仕様・料金は各公式ページの同日時点の記載に基づきます。製品名「ハーネスエージェント」については冒頭の注記をご覧ください。</p>
+  </div>
+</footer>
+
+</body>
+</html>
