@@ -284,6 +284,7 @@
         <h1 style="margin:0; font-size:20px; font-weight:800; letter-spacing:-0.02em;">練習スケジュール</h1>
         <div style="font-size:12px; color:#475569; margin-top:2px;">イトマンSS堺校 ／ 吉田クラス・知念Aクラス</div>
       </div>
+      <span id="current-date-badge" style="font-size:12px; font-weight:800; color:#9a3412;"></span>
     </div>
     <div style="display:flex; gap:8px; margin:12px 0 4px 0; flex-wrap:wrap;">
         <button type="button" class="month-btn" data-key="2026-12" style="padding:8px 18px; border-radius:999px; border:2px solid #0369a1; font-size:14px; font-weight:800; cursor:pointer; background:#fff; color:#0369a1;">2026年12月</button>
@@ -292,6 +293,9 @@
   </div>
 
   <div class="month-section" id="sec-2026-12">
+    <div style="margin:4px 0 10px 0; font-size:12px;">
+      <a href="schedule-2026-12.pdf" target="_blank" rel="noopener" style="color:#0369a1; font-weight:700; text-decoration:underline;">📄 元のPDF（2026年12月度 練習予定表）で確認する</a>
+    </div>
     <section class="pickup-section">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0; font-size:13px; font-weight:800; display:flex; align-items:center; gap:6px;">2026年12月のピックアップ</h2>
@@ -577,6 +581,9 @@
   </div>
 
   <div class="month-section" id="sec-2027-01">
+    <div style="margin:4px 0 10px 0; font-size:12px;">
+      <a href="schedule-2027-01.pdf" target="_blank" rel="noopener" style="color:#0369a1; font-weight:700; text-decoration:underline;">📄 元のPDF（2027年1月度 練習予定表）で確認する</a>
+    </div>
     <section class="pickup-section">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0; font-size:13px; font-weight:800; display:flex; align-items:center; gap:6px;">2027年1月のピックアップ</h2>
@@ -941,21 +948,17 @@
       return v.split(' / ').join(' ／ ');
     }
     function cardHTML(m, entry, label) {
-      const yOff = entry.yoshida === 'OFF', cOff = entry.chinen === 'OFF';
-      const yStyle = yOff ? 'color:#64748b;' : 'color:#0f172a;';
-      const cStyle = cOff ? 'color:#64748b;' : 'color:#0f172a;';
       let banner = '';
-      if (entry.event) {
-        banner = '<div class="pickup-event-banner"><div style="font-weight:800;">🏆 ' + entry.event + '</div>' +
-          (entry.note ? '<div style="font-size:10px; color:#b45309; margin-top:2px;">' + entry.note + '</div>' : '') + '</div>';
-      } else if (entry.note) {
-        banner = '<div class="pickup-event-banner"><div style="font-size:10px; color:#b45309;">' + entry.note + '</div></div>';
+      if (entry.event || entry.note) {
+        banner = '<div class="pickup-event-banner">' +
+          (entry.event ? '<div style="font-weight:800;">🏆 ' + entry.event + '</div>' : '') +
+          (entry.note ? '<div style="font-size:10px; color:#b45309; margin-top:2px;">備考：' + entry.note + '</div>' : '') + '</div>';
       }
-      return '<div class="pickup-card"><div><div style="font-weight:800; color:#9a3412; font-size:12px;">' + label + '</div></div>' +
+      return '<div class="pickup-card"><div><div style="font-weight:800; color:#9a3412; font-size:12px;">' + label + '</div>' + banner + '</div>' +
         '<div class="pickup-class-grid">' +
-        '<div class="box-yoshida"><span style="display:block; font-size:10px; font-weight:700; color:#0369a1;">🔵 吉田クラス</span><span style="font-size:13px; font-weight:800; ' + yStyle + '">' + plainText(entry.yoshida) + '</span></div>' +
-        '<div class="box-chinen"><span style="display:block; font-size:10px; font-weight:700; color:#be185d;">🌸 知念Aクラス</span><span style="font-size:13px; font-weight:800; ' + cStyle + '">' + plainText(entry.chinen) + '</span></div>' +
-        '</div>' + banner + '</div>';
+        '<div class="box-yoshida"><span style="display:block; font-size:10px; font-weight:700; color:#0369a1;">🔵 吉田クラス</span><span style="font-size:12.5px; font-weight:800; color:#0f172a;">' + plainText(entry.yoshida) + '</span></div>' +
+        '<div class="box-chinen"><span style="display:block; font-size:10px; font-weight:700; color:#be185d;">🌸 知念Aクラス</span><span style="font-size:12.5px; font-weight:800; color:#0f172a;">' + plainText(entry.chinen) + '</span></div>' +
+        '</div></div>';
     }
     function renderPickup(key) {
       const m = MONTHS[key];
@@ -974,7 +977,7 @@
           const e2 = m.data[d2 - 1];
           l2 = '🗓️ 翌日：' + m.short + d2 + '日(' + e2.dow + ')';
         }
-        status.textContent = '表示中: ' + m.short + d1 + '日';
+        status.textContent = '表示中: ' + m.short + d1 + '日(' + e1.dow + ')';
       } else {
         d1 = 1; d2 = 2;
         l1 = m.short + '1日(' + m.data[0].dow + ')';
@@ -984,6 +987,27 @@
       let html = cardHTML(m, m.data[d1 - 1], l1);
       if (d2 && d2 <= m.data.length) html += cardHTML(m, m.data[d2 - 1], l2);
       grid.innerHTML = html;
+      applyFocus(key);
+    }
+    function applyFocus(key) {
+      const m = MONTHS[key];
+      const now = new Date();
+      if (!(now.getFullYear() === m.year && (now.getMonth() + 1) === m.month)) return;
+      const d1 = now.getDate(), d2 = d1 + 1;
+      const sec = document.getElementById('sec-' + key);
+      sec.querySelectorAll('.schedule-table tbody tr').forEach(row => {
+        const d = parseInt(row.getAttribute('data-day'), 10);
+        const firstCell = row.querySelector('td');
+        if (d === d1) {
+          row.classList.add('row-today');
+          if (firstCell && !firstCell.querySelector('.day-tag')) firstCell.insertAdjacentHTML('beforeend', '<span class="day-tag tag-today">今日</span>');
+        } else if (d === d2) {
+          row.classList.add('row-tomorrow');
+          if (firstCell && !firstCell.querySelector('.day-tag')) firstCell.insertAdjacentHTML('beforeend', '<span class="day-tag tag-tomorrow">明日</span>');
+        }
+      });
+      const badge = document.getElementById('current-date-badge');
+      if (badge) badge.textContent = '本日: ' + m.short + d1 + '日(' + m.data[d1 - 1].dow + ')';
     }
     function showMonth(key) {
       ORDER.forEach(k => {
@@ -994,11 +1018,11 @@
       });
       renderPickup(key);
     }
-    // fill table cells
+    // fill table cells (schedule table only — the meets table has no data-day rows)
     ORDER.forEach(key => {
       const m = MONTHS[key];
       const sec = document.getElementById('sec-' + key);
-      sec.querySelectorAll('tbody tr').forEach(tr => {
+      sec.querySelectorAll('.schedule-table tbody tr').forEach(tr => {
         const day = parseInt(tr.getAttribute('data-day'), 10);
         const e = m.data[day - 1];
         tr.querySelector('.cell-yoshida').innerHTML = cellHTML(e.yoshida);
